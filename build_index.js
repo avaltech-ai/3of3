@@ -430,6 +430,21 @@ const htmlContent = `<!DOCTYPE html>
       .animate-ping, .animate-pulse, .animate-bounce, .animate-pulse-subtle { animation: none !important; }
       html { scroll-behavior: auto !important; }
     }
+    /* 歌曲播放視窗盡量放大：寬度撐滿，但受畫面高度限制，讓 16:9 影片＋標題列＋控制列整個放得進畫面。
+       扣掉的高度＝遮罩上下內距＋面板上下內距＋標題列＋控制列＋間距（手機 12rem、平板以上 11rem）；加回的是面板左右內距 */
+    .song-player-panel {
+      width: 100%;
+      max-width: calc((100vh - 12rem) * 16 / 9 + 1.5rem);
+      max-width: calc((100dvh - 12rem) * 16 / 9 + 1.5rem);
+      max-height: 100%;
+      overflow-y: auto;
+    }
+    @media (min-width: 640px) {
+      .song-player-panel {
+        max-width: calc((100vh - 11rem) * 16 / 9 + 2.5rem);
+        max-width: calc((100dvh - 11rem) * 16 / 9 + 2.5rem);
+      }
+    }
     /* 小按鈕的點擊範圍至少 24×24px（2.5.8） */
     .tap-min { min-height: 24px; min-width: 24px; }
     .aspect-square {
@@ -2843,8 +2858,8 @@ const htmlContent = `<!DOCTYPE html>
   </div>
 
   <!-- ==================== 唱跳音符 玻璃播放視窗 ==================== -->
-  <div id="songPlayerModal" role="dialog" aria-modal="true" aria-labelledby="songPlayerTitle" class="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-6 select-none hidden" style="background: rgba(15,23,42,0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);" onclick="handleSongPlayerBackdrop(event)">
-    <div class="w-full max-w-3xl rounded-3xl border border-white/30 shadow-2xl p-3 sm:p-5 text-white flex flex-col gap-3" style="background: linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.08)); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="songPlayerTitle">
+  <div id="songPlayerModal" role="dialog" aria-modal="true" aria-labelledby="songPlayerTitle" class="fixed inset-0 z-60 flex items-center justify-center p-2 sm:p-4 select-none hidden" style="background: rgba(15,23,42,0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);" onclick="handleSongPlayerBackdrop(event)">
+    <div id="songPlayerPanel" class="song-player-panel rounded-3xl border border-white/30 shadow-2xl p-3 sm:p-5 text-white flex flex-col gap-3" style="background: linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.08)); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="songPlayerTitle">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2 min-w-0 flex-wrap">
           <span id="songPlayerCategory" class="text-[0.6875rem] font-extrabold px-2.5 py-0.5 rounded-full shrink-0"></span>
