@@ -70,5 +70,18 @@ console.log('G. 320px 英文介面首頁不左右晃動');
   ok(/<div class="flex items-center gap-3 max-\[359px\]:gap-2 min-w-0">\s*<div class="w-14 text-center shrink-0">/.test(html) && /<span class="shrink-0 text-xs font-bold text-slate-500">\$\{isEn \? 'View/.test(html), '本月列表：文字區可縮、「View」不縮');
 }
 
+console.log('H. 橫向手機播放器、幼小銜接英文、相簿編輯視窗');
+{
+  const i = html.indexOf('@media (max-height: 480px) and (min-width: 540px)'), b = i < 0 ? '' : html.slice(i, i + 1100);
+  ok(/#songPlayerPanel \{ display: grid; grid-template: "video head" auto "video ctl" 1fr/.test(b), '橫向手機：影片在左、標題與按鈕在右');
+  ok(/100vw - 15rem/.test(b) && /\(100vh - 2\.5rem\) \* 16 \/ 9/.test(b), '影片大小同時受畫面高度與寬度限制，右側留 15rem 給按鈕');
+  ok(/#songPlayerPanel button \{ white-space: nowrap; flex-shrink: 0; \}/.test(html), '播放器按鈕不會被擠成直排');
+  const p = html.slice(html.indexOf('<div id="songPlayerPanel"'), html.indexOf('<div id="photoViewerModal"'));
+  ok(!/sm:flex-nowrap/.test(p), '控制列放不下時換行');
+  ok(/state\.lang === 'en' \? ' tr-en' : ''/.test(html) && /\.tr-item\.tr-en \{ flex-wrap: wrap; \}/.test(html) && /\.tr-item\.tr-en > \.tr-main \{ flex-basis: 100%; \}/.test(html), '幼小銜接：小手機英文介面，標籤換到下一行');
+  ok((html.match(/className = 'tr-main flex items-start gap-2\.5 flex-1 min-w-0/g) || []).length === 2, '有勾選框與沒有勾選框的項目用同一種排法');
+  ok(/id="editAlbumModal"[\s\S]{0,300}max-h-\[92vh\] overflow-y-auto/.test(html), '編輯相簿視窗不高過畫面、可捲動');
+}
+
 console.log('\n結果：' + pass + ' 通過，' + fail + ' 失敗');
 process.exit(fail ? 1 : 0);

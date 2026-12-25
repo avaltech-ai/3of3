@@ -266,6 +266,22 @@
         max-width: calc((100dvh - 11rem) * 16 / 9 + 2.5rem);
       }
     }
+    /* 橫向手機（畫面很矮）：影片在左、標題與按鈕在右，全部放得進畫面、不用捲動（2026-12-25） */
+    @media (max-height: 480px) and (min-width: 540px) {
+      #songPlayerModal { padding: 0.5rem; }
+      #songPlayerPanel { display: grid; grid-template: "video head" auto "video ctl" 1fr / min((100vh - 2.5rem) * 16 / 9, 100vw - 15rem) minmax(0, 1fr); gap: 0.6rem 0.75rem; max-width: none; padding: 0.75rem; align-items: start; }
+      #songPlayerPanel > :nth-child(1) { grid-area: head; align-items: flex-start; }
+      #songPlayerPanel > :nth-child(2) { grid-area: video; align-self: center; }
+      #songPlayerPanel > :nth-child(3) { grid-area: ctl; justify-content: flex-start; padding: 0; }
+      #songPlayerTitle { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    }
+    #songPlayerPanel button { white-space: nowrap; flex-shrink: 0; }
+    /* 幼小銜接：最窄的手機＋英文，「Together」等標籤換到下一行，文字才有空間 */
+    @media (max-width: 359px) {
+      .tr-item.tr-en { flex-wrap: wrap; }
+      .tr-item.tr-en > .tr-main { flex-basis: 100%; }
+      .tr-item.tr-en > .tr-tag { margin-left: auto; }
+    }
     /* 後台列表：手機改成卡片式，操作鈕不用往右滑就看得到（2026-12-25） */
     #adminDashboard [id$="FormCard"], #adminDashboard [id$="FormWrap"], #spAdminFormContainer, #docEditModal { scroll-margin-top: 8.5rem; }
     @media (max-width: 767px) {
@@ -8087,7 +8103,7 @@ video {
       </div>
 
       <!-- 播放器底部控制列 (包含隊列上一首/下一首、隨機、循環與下載) -->
-      <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 px-1 pt-1">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 px-1 pt-1">
         <!-- 播放控制：上一首 / 下一首 -->
         <div id="songPlayerNavControls" class="flex items-center gap-1.5 sm:gap-2">
           <button type="button" id="btnPlayerPrev" onclick="playPrevSongInQueue()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1 tap-bounce cursor-pointer" title="上一首" data-i18n-title="ui.playerPrev">
@@ -8165,7 +8181,7 @@ video {
 
   <!-- ==================== 編輯相簿 Modal (ALBUM MODAL) ==================== -->
   <div id="editAlbumModal" role="dialog" aria-modal="true" aria-label="編輯活動相簿資訊" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5 hidden">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 relative border border-slate-200">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 relative border border-slate-200 max-h-[92vh] overflow-y-auto">
       <button onclick="closeEditAlbumModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-base tap-bounce">
         ✕
       </button>
@@ -21195,9 +21211,9 @@ video {
         visible.forEach(function(it) {
           const meta = TR_KIND_META[it.kind] || TR_KIND_META['一起'];
           const li = document.createElement('li');
-          li.className = 'tr-item bg-white rounded-2xl border border-slate-200/80 px-3 py-2 flex items-start gap-2.5';
+          li.className = 'tr-item bg-white rounded-2xl border border-slate-200/80 px-3 py-2 flex items-start gap-2.5' + (state.lang === 'en' ? ' tr-en' : '');
           li.setAttribute('data-kind', it.kind);
-          const textSpan = document.createElement('span'); textSpan.className = 'flex-1 text-sm text-slate-700 leading-snug pt-0.5'; textSpan.textContent = tx(it.text);
+          const textSpan = document.createElement('span'); textSpan.className = 'flex-1 min-w-0 break-words text-sm text-slate-700 leading-snug pt-0.5'; textSpan.textContent = tx(it.text);
           if (meta.checkable) {
             const cb = document.createElement('input');
             cb.type = 'checkbox'; cb.className = 'tr-check mt-0.5 w-5 h-5 accent-emerald-500 shrink-0 cursor-pointer';
@@ -21211,11 +21227,12 @@ video {
               updateTransitionProgress();
             });
             if (cb.checked) { textSpan.classList.add('line-through', 'text-slate-400'); }
-            const lab = document.createElement('label'); lab.className = 'flex items-start gap-2.5 flex-1 cursor-pointer';
+            const lab = document.createElement('label'); lab.className = 'tr-main flex items-start gap-2.5 flex-1 min-w-0 cursor-pointer';
             lab.appendChild(cb); lab.appendChild(textSpan); li.appendChild(lab);
           } else {
             const dot = document.createElement('span'); dot.className = 'w-5 h-5 mt-0.5 shrink-0 flex items-center justify-center text-sm'; dot.setAttribute('aria-hidden', 'true'); dot.innerHTML = stickerSvg(meta.sticker, 'sticker-sm w-4 h-4');
-            li.appendChild(dot); li.appendChild(textSpan);
+            const row = document.createElement('div'); row.className = 'tr-main flex items-start gap-2.5 flex-1 min-w-0';
+            row.appendChild(dot); row.appendChild(textSpan); li.appendChild(row);
           }
           const tag = document.createElement('span');
           tag.className = 'tr-tag text-[0.6875rem] font-black px-2 py-0.5 rounded-full whitespace-nowrap shrink-0 mt-0.5 ' + meta.chip;
