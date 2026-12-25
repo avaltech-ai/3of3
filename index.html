@@ -298,6 +298,23 @@
     @media (prefers-reduced-motion: reduce) {
       .forest-peach { animation: none; }
     }
+    /* 圖章冊（遊戲化第二階段）：每日圖章六種底色輪流、節日／活動章金色外圈；拿到時彈一下 */
+    .stamp-badge { width: 2.75rem; height: 2.75rem; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; border: 2.5px solid #E07A6E; flex: none; }
+    .stamp-badge-lg { width: 4.5rem; height: 4.5rem; }
+    .stamp-c0 { background: #FFE4DE; border-color: #E07A6E; }
+    .stamp-c1 { background: #E3F1D9; border-color: #5E8F4B; }
+    .stamp-c2 { background: #DDE8F8; border-color: #4A6FA5; }
+    .stamp-c3 { background: #FFF3C9; border-color: #C99A1E; }
+    .stamp-c4 { background: #F3E3F7; border-color: #A24BB0; }
+    .stamp-c5 { background: #DDF2EF; border-color: #2F8A83; }
+    .stamp-gold { background: #FFF6CC; border-color: #B88A1E; box-shadow: 0 0 0 3px #FBE7A1; }
+    .stamp-slot-empty { width: 2.75rem; height: 2.75rem; border-radius: 9999px; border: 2px dashed #D9C4A3; background: #FBF4E6; display: inline-block; }
+    .stamp-ready { border-style: dashed !important; border-color: #E07A6E !important; }
+    @keyframes stamp-pop { 0% { transform: scale(0.4) rotate(-12deg); opacity: 0.2; } 70% { transform: scale(1.12) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+    .stamp-pop { animation: stamp-pop 0.6s ease-out both; }
+    @media (prefers-reduced-motion: reduce) {
+      .stamp-pop { animation: none; }
+    }
     /* 小按鈕的點擊範圍至少 24×24px（2.5.8） */
     .tap-min { min-height: 24px; min-width: 24px; }
     .aspect-square {
@@ -1384,8 +1401,16 @@ video {
   height: 0.875rem;
 }
 
+.h-3\/5 {
+  height: 60%;
+}
+
 .h-4 {
   height: 1rem;
+}
+
+.h-4\/5 {
+  height: 80%;
 }
 
 .h-5 {
@@ -1568,12 +1593,20 @@ video {
   width: 75%;
 }
 
+.w-3\/5 {
+  width: 60%;
+}
+
 .w-32 {
   width: 8rem;
 }
 
 .w-4 {
   width: 1rem;
+}
+
+.w-4\/5 {
+  width: 80%;
 }
 
 .w-40 {
@@ -1883,6 +1916,10 @@ video {
 
 .justify-between {
   justify-content: space-between;
+}
+
+.justify-items-center {
+  justify-items: center;
 }
 
 .gap-0\.5 {
@@ -3885,6 +3922,10 @@ video {
   accent-color: #f59e0b;
 }
 
+.accent-amber-600 {
+  accent-color: #d97706;
+}
+
 .accent-emerald-500 {
   accent-color: #10b981;
 }
@@ -5418,6 +5459,16 @@ video {
               <h2 id="forestBoardTitle" data-i18n="forest.boardTitle" class="absolute -top-3 left-4 m-0 text-xs font-black text-white px-2.5 py-0.5 rounded-lg" style="background:#8A5A2B">森林公告板</h2>
               <ul id="forestBoardList" aria-labelledby="forestBoardTitle" class="list-none m-0 p-0"></ul>
             </div>
+            <div id="stampRow" class="grid grid-cols-2 gap-2">
+              <button type="button" id="stampTodayBtn" onclick="stampClaimToday()" class="flex items-center gap-2 bg-white border-2 border-amber-200 rounded-2xl p-2 text-left tap-bounce min-w-0">
+                <span id="stampTodayIcon" class="shrink-0 flex items-center justify-center w-10 h-10" aria-hidden="true"><svg class="sticker w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#6B4A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="9.5" width="17" height="11" rx="1.8" fill="#FF7A85"/><rect x="2.8" y="6.8" width="18.4" height="4" rx="1.4" fill="#FED7D7"/><path d="M12 6.8v13.7" stroke="#FBBF24" stroke-width="2.2"/><path d="M12 6.8c-1-3.2-4.8-3.4-4.8-1.2 0 1.6 3 1.4 4.8 1.2Zm0 0c1-3.2 4.8-3.4 4.8-1.2 0 1.6-3 1.4-4.8 1.2Z" fill="#FBBF24"/></svg></span>
+                <span class="min-w-0"><span id="stampTodayTitle" class="block text-sm font-black text-slate-800 whitespace-nowrap" data-i18n="stamp.todayTitle">今日圖章</span><span id="stampTodaySub" class="block text-xs text-slate-600 break-words">點一下拆開</span></span>
+              </button>
+              <button type="button" id="stampBookBtn" onclick="openStampBook()" class="flex flex-col justify-center gap-1.5 bg-white border-2 border-amber-200 rounded-2xl p-2 text-left tap-bounce min-w-0">
+                <span class="flex items-center justify-between gap-1 flex-wrap"><span class="text-sm font-black text-slate-800" data-i18n="stamp.bookBtn">我的圖章冊</span><span id="stampBookCount" class="text-xs font-bold text-slate-600">0 / 20</span></span>
+                <span id="stampBookBar" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" class="block h-2.5 rounded-full bg-amber-100 overflow-hidden"><span id="stampBookFill" class="block h-full rounded-full bg-peach-500" style="width:0%"></span></span>
+              </button>
+            </div>
           </div>
           <nav id="forestMap" aria-label="森林小路地圖" data-i18n-aria="forest.mapLabel" class="forest-map rounded-2xl">
             <svg class="forest-path md:hidden absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -6205,6 +6256,10 @@ video {
                   </div>
                   <input type="text" id="eventForm-calendarPrompt" placeholder="如：牙齒塗氟（未填則月曆格不顯示）" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:border-peach-500 focus:outline-none">
                 </div>
+              </div>
+              <div class="flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2">
+                <input type="checkbox" id="eventForm-stamp" class="mt-0.5 w-4 h-4 accent-amber-600 shrink-0 cursor-pointer">
+                <label for="eventForm-stamp" class="text-xs text-slate-700 cursor-pointer"><span class="font-bold">發特殊章</span>（家長在活動期間打開網站，可以在圖章冊拿到這個活動的限定圖章）</label>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
@@ -7546,6 +7601,33 @@ video {
     </div>
   </div>
 
+  <!-- 圖章冊（遊戲化第二階段，2026-12-25）：今天拿到的、本月進度、特別圖章、以前各月。紀錄只存在這台裝置 -->
+  <div id="stampBookModal" role="dialog" aria-modal="true" aria-labelledby="stampBookTitle" class="fixed inset-0 z-60 modal-backdrop flex items-center justify-center p-3 sm:p-5 hidden" onclick="if(event.target===this)closeStampBook()">
+    <div class="rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-amber-100 flex flex-col gap-4 max-h-[88vh] overflow-y-auto" style="background:#FFFCF5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span aria-hidden="true"><svg class="sticker w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#6B4A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7.4C8 4.6 2.8 7.6 3.4 13 3.9 17.6 7.6 20.8 12 20.8s8.1-3.2 8.6-7.8C21.2 7.6 16 4.6 12 7.4Z" fill="#FDA4AF"/><path d="M13.2 5.4c1.6-1.8 4.2-2 5.6-.8-.8 2.2-3.6 3-5.6.8Z" fill="#34D399"/><path d="M11 6c-1.4-1.6-3.6-1.8-5-.6.6 2 3.2 2.8 5 .6Z" fill="#34D399"/><g class="d" fill="#6B4A44" stroke="none"><circle cx="9" cy="14.2" r=".9"/><circle cx="15" cy="14.2" r=".9"/></g><path class="d" d="M10.8 16.4q1.2 1 2.4 0" stroke-width="1.3"/><g class="d" fill="#FF7A85" stroke="none" opacity=".6"><circle cx="7.4" cy="16" r="1.3"/><circle cx="16.6" cy="16" r="1.3"/></g></svg></span>
+          <h2 id="stampBookTitle" data-i18n="stamp.bookTitle" class="m-0 text-lg font-black text-slate-800">我的圖章冊</h2>
+        </div>
+        <button type="button" onclick="closeStampBook()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold tap-bounce shrink-0" title="關閉" data-i18n-title="ui.close" aria-label="關閉" data-i18n-aria="ui.close">✕</button>
+      </div>
+      <div id="stampNewBox" class="hidden rounded-2xl p-3 text-center" style="background:#FFF1E6"></div>
+      <section>
+        <h3 id="stampMonthTitle" class="m-0 mb-2 text-sm font-black text-slate-800"></h3>
+        <div id="stampMonthGrid" class="grid grid-cols-5 gap-2 justify-items-center"></div>
+      </section>
+      <section>
+        <h3 class="m-0 mb-2 text-sm font-black text-slate-800" data-i18n="stamp.special">特別圖章</h3>
+        <ul id="stampSpecialList" class="list-none m-0 p-0 space-y-2"></ul>
+      </section>
+      <section>
+        <h3 class="m-0 mb-2 text-sm font-black text-slate-800" data-i18n="stamp.past">以前的月份</h3>
+        <div id="stampPastMonths" class="flex flex-wrap gap-2"></div>
+      </section>
+      <p class="m-0 text-xs text-slate-600" data-i18n="stamp.note">圖章只存在這台手機或電腦，換裝置會重新開始。</p>
+    </div>
+  </div>
+
   <div id="calendarSubscribeModal" role="dialog" aria-modal="true" aria-labelledby="calSubTitle" class="fixed inset-0 z-60 modal-backdrop flex items-center justify-center p-3 sm:p-5 hidden select-none" onclick="if(event.target===this)closeCalendarSubscribe()">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative border border-slate-100 flex flex-col gap-3 max-h-[88vh] overflow-y-auto" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="calSubTitle">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100">
@@ -7819,6 +7901,25 @@ video {
           adminActive: '管理員已登入',
           logout: '登出',
           syncing: '雲端資料同步中...'
+        },
+        stamp: {
+          todayTitle: '今日圖章',
+          todayOpen: '點一下拆開',
+          todayMany: '可以拆 {n} 個！',
+          todayGot: '今天拿到：{name}',
+          bookTitle: '我的圖章冊',
+          bookBtn: '我的圖章冊',
+          newTitle: '今天拿到的圖章',
+          monthTitle: '{m}：{n} / {goal} 枚',
+          full: '集滿了！',
+          special: '特別圖章',
+          specialEmpty: '節日和特殊活動的時候來看看，會有限定圖章喔！',
+          past: '以前的月份',
+          pastEmpty: '這是第一個月，加油！',
+          pastItem: '{m}：{n} 枚',
+          event: '活動章',
+          unit: '枚',
+          note: '圖章只存在這台手機或電腦，換裝置會重新開始。'
         },
         forest: {
           title: '桃子森林',
@@ -8197,6 +8298,25 @@ video {
           adminActive: 'Admin Active',
           logout: 'Logout',
           syncing: 'Syncing...'
+        },
+        stamp: {
+          todayTitle: 'Daily stamp',
+          todayOpen: 'Tap to open',
+          todayMany: '{n} stamps to open!',
+          todayGot: 'Got today: {name}',
+          bookTitle: 'My stamp book',
+          bookBtn: 'My stamp book',
+          newTitle: 'New stamps today',
+          monthTitle: '{m}: {n} / {goal}',
+          full: 'Full!',
+          special: 'Special stamps',
+          specialEmpty: 'Come back on holidays and special events for limited stamps!',
+          past: 'Earlier months',
+          pastEmpty: 'This is your first month. Keep going!',
+          pastItem: '{m}: {n}',
+          event: 'Event stamp',
+          unit: 'stamps',
+          note: 'Stamps are saved only on this phone or computer. A new device starts over.'
         },
         forest: {
           title: 'Peach Forest',
@@ -16064,7 +16184,8 @@ video {
         categoryMinor: catMinorInput,
         timeLocation: document.getElementById('eventForm-timeLocation').value,
         description: document.getElementById('eventForm-description').value,
-        theme: themeVal
+        theme: themeVal,
+        stamp: !!document.getElementById('eventForm-stamp').checked
       };
 
       if (!eventData.date || !eventData.title || !eventData.target) {
@@ -16130,6 +16251,7 @@ video {
       document.getElementById('eventForm-categoryMinor').value = '';
       document.getElementById('eventForm-timeLocation').value = '';
       document.getElementById('eventForm-description').value = '';
+      document.getElementById('eventForm-stamp').checked = false;
       setEventFormMode('new');
     }
 
@@ -16226,14 +16348,15 @@ video {
     // 表單上方有橫幅與顏色標示目前模式；編輯模式有「更新原活動」與「另存為新活動」兩顆鈕；
     // 有未儲存的內容時，切換到別筆或清空前會先確認；更新原活動前會列出將被修改的欄位。
     const eventFormState = { mode: 'new', baseId: '', baseTitle: '', baseDate: '', baseline: null };
-    const EVENT_FORM_FIELDS = [['date', '日期'], ['endDate', '結束日期'], ['title', '活動名稱'], ['calendarPrompt', '行事曆提示'], ['target', '適用對象'], ['categoryMajor', '類別（大項）'], ['categoryMinor', '類別（細項）'], ['timeLocation', '時間／地點'], ['description', '詳細說明']];
+    const EVENT_FORM_FIELDS = [['date', '日期'], ['endDate', '結束日期'], ['title', '活動名稱'], ['calendarPrompt', '行事曆提示'], ['target', '適用對象'], ['categoryMajor', '類別（大項）'], ['categoryMinor', '類別（細項）'], ['timeLocation', '時間／地點'], ['description', '詳細說明'], ['stamp', '發特殊章']];
 
     function eventFormSnapshot() {
       const v = id => (document.getElementById(id) || {}).value || '';
       return {
         date: v('eventForm-date'), endDate: v('eventForm-endDate'), title: v('eventForm-title'), calendarPrompt: v('eventForm-calendarPrompt'),
         target: String(getCheckedValues('eventForm-target') || ''), categoryMajor: v('eventForm-categoryMajor'), categoryMinor: v('eventForm-categoryMinor'),
-        timeLocation: v('eventForm-timeLocation'), description: v('eventForm-description')
+        timeLocation: v('eventForm-timeLocation'), description: v('eventForm-description'),
+        stamp: (document.getElementById('eventForm-stamp') || {}).checked ? 'Y' : ''
       };
     }
 
@@ -16245,6 +16368,7 @@ video {
         const k = p[0];
         if (String(a[k] || '') === String(b[k] || '')) return;
         if (k === 'description') out.push({ label: p[1], from: '（原內容）', to: '（已修改）' });
+        else if (k === 'stamp') out.push({ label: p[1], from: a[k] ? '有' : '沒有', to: b[k] ? '有' : '沒有' });
         else out.push({ label: p[1], from: show(a[k]), to: show(b[k]) });
       });
       return out;
@@ -16346,6 +16470,7 @@ video {
 
       document.getElementById('eventForm-timeLocation').value = ev.timeLocation || ev['時間地點'] || '';
       document.getElementById('eventForm-description').value = ev.description || ev['詳細說明'] || '';
+      document.getElementById('eventForm-stamp').checked = eventStampOn(ev);
     }
 
     function deleteEventInAdmin(id) {
@@ -19167,6 +19292,7 @@ video {
         li.appendChild(b); list.appendChild(li);
       });
       forestSyncSimpleBtn();
+      renderStampRow();
     }
     function forestOpenItem(key) {
       const it = forestItems.filter(function(x) { return x.key === key; })[0];
@@ -19184,6 +19310,160 @@ video {
       if (tg.tab) { switchTab(tg.tab); window.scrollTo({ top: 0, behavior: smoothBehavior() }); return; }
       const el = document.getElementById(tg.scroll);
       if (el) el.scrollIntoView({ behavior: smoothBehavior(), block: 'start' });
+    }
+
+    // ==================== 圖章冊（遊戲化第二階段，2026-12-25）====================
+    // 每天第一次打開：「今日圖章」點一下拆開，從 24 款隨機拿一個（不跟上一次一樣）；節慶期間另有節日章（每個節日每年一次）；
+    // 後台勾「發特殊章」的活動，活動期間另有活動章（每個活動一次）。紀錄只存在這台裝置（localStorage），不上傳。
+    const STAMP_KEY = 'nobel_a_stamps';
+    const STAMP_MAX = 1000;
+    const STAMP_MONTH_GOAL = 20;
+    const STAMP_POOL = [['star', '星星', 'Star'], ['heart', '愛心', 'Heart'], ['sprout', '小芽', 'Sprout'], ['apple', '蘋果', 'Apple'], ['teddy', '小熊', 'Teddy bear'], ['pinwheel', '風車', 'Pinwheel'], ['bouquet', '花束', 'Bouquet'], ['cakeSlice', '蛋糕', 'Cake'], ['cookie', '餅乾', 'Cookie'], ['watermelon', '西瓜', 'Watermelon'], ['broccoli', '花椰菜', 'Broccoli'], ['fish', '小魚', 'Fish'], ['tree', '大樹', 'Tree'], ['blossom', '小花', 'Blossom'], ['maple', '楓葉', 'Maple leaf'], ['fullMoon', '月亮', 'Moon'], ['snowman', '雪人', 'Snowman'], ['palette', '調色盤', 'Palette'], ['dice', '骰子', 'Dice'], ['abc', 'ABC', 'ABC'], ['hearts', '好多愛心', 'Hearts'], ['confetti', '彩帶', 'Confetti'], ['gift', '禮物', 'Gift'], ['peach', '桃子', 'Peach']];
+    function stampsRead(store) {
+      try {
+        const v = JSON.parse(store.getItem(STAMP_KEY) || '{}');
+        const items = v && Array.isArray(v.items) ? v.items.filter(function(x) { return x && typeof x.id === 'string' && typeof x.date === 'string' && typeof x.icon === 'string'; }) : [];
+        return { items: items };
+      } catch (e) { return { items: [] }; }
+    }
+    function stampsWrite(store, data) {
+      try { store.setItem(STAMP_KEY, JSON.stringify({ items: (data && data.items) || [] })); } catch (e) {}
+    }
+    function eventStampOn(ev) {
+      if (!ev) return false;
+      const v = ev.stamp;
+      return v === true || v === 1 || /^(y|true|是|1|✓)$/i.test(String(v === undefined || v === null ? '' : v).trim());
+    }
+    function stampAvailable(today, todayEvents, data, fest) {
+      const have = Object.create(null);
+      ((data && data.items) || []).forEach(function(x) { if (x && x.id) have[x.id] = true; });
+      const out = [{ id: 'd:' + today, kind: 'daily' }];
+      if (fest && fest.key) out.push({ id: 'f:' + fest.key + ':' + String(today).slice(0, 4), kind: 'fest', key: fest.key });
+      (todayEvents || []).forEach(function(ev) {
+        if (!eventStampOn(ev)) return;
+        const title = String(ev.title || '').trim();
+        out.push({ id: 'e:' + (ev.id || title), kind: 'event', title: title });
+      });
+      return out.filter(function(x) { return !have[x.id]; });
+    }
+    function stampPickDaily(data, rnd) {
+      const items = (data && data.items) || [];
+      let lastIcon = '';
+      for (let i = items.length - 1; i >= 0; i--) { if (items[i].kind === 'daily') { lastIcon = items[i].icon; break; } }
+      const pool = STAMP_POOL.map(function(p) { return p[0]; }).filter(function(n) { return n !== lastIcon; });
+      const r = Math.min(0.999999, Math.max(0, Number(rnd()) || 0));
+      return pool[Math.floor(r * pool.length)];
+    }
+    function stampClaim(data, avail, today, rnd) {
+      const items = ((data && data.items) || []).slice();
+      const got = [];
+      (avail || []).forEach(function(a) {
+        let it;
+        if (a.kind === 'daily') it = { id: a.id, kind: 'daily', date: today, icon: stampPickDaily({ items: items }, rnd) };
+        else if (a.kind === 'fest') it = { id: a.id, kind: 'fest', date: today, icon: a.key, title: a.key };
+        else it = { id: a.id, kind: 'event', date: today, icon: 'star', title: a.title || '' };
+        items.push(it); got.push(it);
+      });
+      while (items.length > STAMP_MAX) items.shift();
+      return { data: { items: items }, got: got };
+    }
+    function stampMonthItems(data, ym) {
+      return ((data && data.items) || []).filter(function(x) { return String(x.date).slice(0, 7) === ym; });
+    }
+    function stampMonthSummary(data, ym) {
+      const cnt = Object.create(null);
+      ((data && data.items) || []).forEach(function(x) { const k = String(x.date).slice(0, 7); if (k !== ym) cnt[k] = (cnt[k] || 0) + 1; });
+      return Object.keys(cnt).sort().reverse().map(function(k) { return { ym: k, n: cnt[k] }; });
+    }
+    function stampName(item) {
+      const en = state.lang === 'en';
+      if (item.kind === 'fest') { const f = FESTIVALS[item.icon]; return f ? (en ? f.en : f.zh) : ''; }
+      if (item.kind === 'event') return tx(item.title || '') || t('stamp.event');
+      const p = STAMP_POOL.filter(function(x) { return x[0] === item.icon; })[0];
+      return p ? (en ? p[2] : p[1]) : '';
+    }
+    function stampMonthLabel(ym) {
+      const m = Number(String(ym).slice(5, 7));
+      return state.lang === 'en' ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + String(ym).slice(0, 4) : String(ym).slice(0, 4) + ' 年 ' + m + ' 月';
+    }
+    function stampBadgeHtml(item, big) {
+      const name = stampName(item);
+      let inner, cls;
+      if (item.kind === 'fest' && Object.prototype.hasOwnProperty.call(FESTIVALS, item.icon)) {
+        inner = '<img src="festival/' + item.icon + '-sticker.svg" alt="" class="w-4/5 h-4/5">'; cls = 'stamp-gold';
+      } else if (item.kind === 'daily') {
+        const idx = STAMP_POOL.map(function(p) { return p[0]; }).indexOf(item.icon);
+        inner = stickerSvg(idx >= 0 ? item.icon : 'star', 'w-3/5 h-3/5'); cls = 'stamp-c' + (idx >= 0 ? idx % 6 : 0);
+      } else {
+        inner = stickerSvg('star', 'w-3/5 h-3/5'); cls = 'stamp-gold';
+      }
+      return '<span class="stamp-badge ' + cls + (big ? ' stamp-badge-lg' : '') + '" role="img" aria-label="' + esc(name) + '" title="' + esc(name) + '">' + inner + '</span>';
+    }
+    function renderStampRow() {
+      const btn = document.getElementById('stampTodayBtn');
+      if (!btn) return;
+      const today = getTodayDateStr();
+      const data = stampsRead(localStorage);
+      const avail = stampAvailable(today, getEventsForDate(today), data, festivalOn(today));
+      const icon = document.getElementById('stampTodayIcon'), sub = document.getElementById('stampTodaySub');
+      document.getElementById('stampTodayTitle').textContent = t('stamp.todayTitle');
+      btn.classList.toggle('stamp-ready', avail.length > 0);
+      if (avail.length) {
+        icon.innerHTML = stickerSvg('gift', 'w-8 h-8');
+        sub.textContent = avail.length > 1 ? t('stamp.todayMany').replace('{n}', avail.length) : t('stamp.todayOpen');
+      } else {
+        const got = data.items.filter(function(x) { return x.date === today && x.kind === 'daily'; })[0];
+        icon.innerHTML = got ? stampBadgeHtml(got) : stickerSvg('gift', 'w-8 h-8');
+        sub.textContent = got ? t('stamp.todayGot').replace('{name}', stampName(got)) : '';
+      }
+      const n = stampMonthItems(data, today.slice(0, 7)).length;
+      document.getElementById('stampBookCount').textContent = n >= STAMP_MONTH_GOAL ? (n + ' ' + t('stamp.unit') + ' ' + t('stamp.full')) : (n + ' / ' + STAMP_MONTH_GOAL);
+      const bar = document.getElementById('stampBookBar');
+      bar.setAttribute('aria-valuenow', String(Math.min(n, STAMP_MONTH_GOAL)));
+      document.getElementById('stampBookFill').style.width = Math.min(100, Math.round(n / STAMP_MONTH_GOAL * 100)) + '%';
+    }
+    function stampClaimToday() {
+      const today = getTodayDateStr();
+      const data = stampsRead(localStorage);
+      const avail = stampAvailable(today, getEventsForDate(today), data, festivalOn(today));
+      if (!avail.length) { openStampBook(); return; }
+      const r = stampClaim(data, avail, today, Math.random);
+      stampsWrite(localStorage, r.data);
+      renderStampRow();
+      openStampBook(r.got);
+    }
+    function renderStampBook(got) {
+      const data = stampsRead(localStorage);
+      const ym = getTodayDateStr().slice(0, 7);
+      const nb = document.getElementById('stampNewBox');
+      if (got && got.length) {
+        nb.innerHTML = '<div class="text-sm font-black text-slate-800 mb-2">' + esc(t('stamp.newTitle')) + '</div><div class="flex flex-wrap justify-center gap-4">' +
+          got.map(function(it) { return '<div class="flex flex-col items-center gap-1 w-24"><span class="stamp-pop">' + stampBadgeHtml(it, true) + '</span><span class="text-xs font-bold text-slate-700 break-words text-center">' + esc(stampName(it)) + '</span></div>'; }).join('') + '</div>';
+        nb.classList.remove('hidden');
+      } else { nb.innerHTML = ''; nb.classList.add('hidden'); }
+      const month = stampMonthItems(data, ym).slice().sort(function(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+      document.getElementById('stampMonthTitle').textContent = t('stamp.monthTitle').replace('{m}', stampMonthLabel(ym)).replace('{n}', month.length).replace('{goal}', STAMP_MONTH_GOAL) + (month.length >= STAMP_MONTH_GOAL ? ' ' + t('stamp.full') : '');
+      let cells = '';
+      const slots = Math.max(STAMP_MONTH_GOAL, month.length);
+      for (let i = 0; i < slots; i++) cells += month[i] ? stampBadgeHtml(month[i]) : '<span class="stamp-slot-empty" aria-hidden="true"></span>';
+      document.getElementById('stampMonthGrid').innerHTML = cells;
+      const special = data.items.filter(function(x) { return x.kind !== 'daily'; }).slice().reverse();
+      document.getElementById('stampSpecialList').innerHTML = special.length ? special.map(function(it) {
+        return '<li class="flex items-center gap-3">' + stampBadgeHtml(it) + '<span class="flex-1 min-w-0 text-sm font-bold text-slate-800 break-words">' + esc(stampName(it)) + '</span><span class="shrink-0 text-xs text-slate-600">' + esc(Number(it.date.slice(5, 7)) + '/' + Number(it.date.slice(8, 10))) + '</span></li>';
+      }).join('') : '<li class="text-sm text-slate-600">' + esc(t('stamp.specialEmpty')) + '</li>';
+      const past = stampMonthSummary(data, ym);
+      document.getElementById('stampPastMonths').innerHTML = past.length ? past.map(function(p) {
+        return '<span class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">' + esc(t('stamp.pastItem').replace('{m}', stampMonthLabel(p.ym)).replace('{n}', p.n)) + '</span>';
+      }).join('') : '<span class="text-sm text-slate-600">' + esc(t('stamp.pastEmpty')) + '</span>';
+    }
+    function openStampBook(got) {
+      renderStampBook(got || []);
+      const m = document.getElementById('stampBookModal');
+      if (m) m.classList.remove('hidden');
+    }
+    function closeStampBook() {
+      const m = document.getElementById('stampBookModal');
+      if (m) m.classList.add('hidden');
     }
     // ==================== 後台「待辦提醒」====================
     function renderAdminReminders() {

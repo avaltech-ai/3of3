@@ -986,6 +986,8 @@ function getAppData() {
     }
 
     const events = eventsPublicView_(getSheetDataAsObjects_(ss.getSheetByName('Events')));
+    // 特殊活動章（遊戲化第二階段）：stamp 欄 Y＝家長在活動期間打開網站可以拿到這個活動的圖章；只有勾選的活動才帶 stamp: true，其餘不放（資料不變大）
+    events.forEach(function(e) { if (eventStamp_(e.stamp)) e.stamp = true; else delete e.stamp; });
     const menus = getSheetDataAsObjects_(ss.getSheetByName('Menus'));
     const spotlights = getSheetDataAsObjects_(ss.getSheetByName('Spotlight'));
     const docs = getSheetDataAsObjects_(ss.getSheetByName('Docs'));
@@ -3733,6 +3735,13 @@ function saveEvent(eventData, password) {
       }
     }
 
+    // 特殊活動章：stamp 欄（Y＝發特殊章）。只有前端有送 stamp 時才新增欄位、才改；舊版前端沒帶就保留原本的值
+    const stampSent = eventData.stamp !== undefined;
+    if (stampSent && headers.indexOf('stamp') === -1) {
+      sheet.getRange(1, headers.length + 1).setValue('stamp').setFontWeight('bold');
+      headers.push('stamp');
+    }
+
     const idIndex = headers.indexOf('id');
     const id = eventData.id || ('EV-' + Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyyMMddHHmmss'));
     const promptVal = (eventData.calendarPrompt || eventData['行事曆提示'] || '').trim();
@@ -3740,6 +3749,7 @@ function saveEvent(eventData, password) {
     let foundRow = -1;
     let existingCatMajor = '';
     let existingCatMinor = '';
+    let existingStamp = '';
     if (eventData.id) {
       for (let i = 1; i < data.length; i++) {
         if (String(data[i][idIndex]) === String(eventData.id)) {
@@ -3748,6 +3758,8 @@ function saveEvent(eventData, password) {
           if (majIdx > -1) existingCatMajor = String(data[i][majIdx] || '').trim();
           const minIdx = headers.indexOf('categoryMinor');
           if (minIdx > -1) existingCatMinor = String(data[i][minIdx] || '').trim();
+          const stIdx = headers.indexOf('stamp');
+          if (stIdx > -1 && stIdx < data[i].length) existingStamp = data[i][stIdx];
           break;
         }
       }
@@ -3770,6 +3782,7 @@ function saveEvent(eventData, password) {
       description: eventData.description || '',
       theme: eventData.theme || ''
     };
+    if (headers.indexOf('stamp') > -1) fieldMap.stamp = stampSent ? (eventStamp_(eventData.stamp) ? 'Y' : '') : existingStamp;
     // 舊版單一 category 欄位相容
     if (headers.indexOf('category') > -1 && headers.indexOf('categoryMajor') === -1) {
       fieldMap['category'] = inputCatMajor || existingCatMajor || '全園活動';
@@ -4063,6 +4076,13 @@ function docPinned_(v) {
   if (v === true || v === 1) return true;
   const t = String(v === undefined || v === null ? '' : v).trim().toLowerCase();
   return t === 'y' || t === 'true' || t === '是' || t === '1' || t === '✓';
+}
+
+/**
+ * 活動是否「發特殊章」：Events 工作表的 stamp 欄。判斷方式與文件釘選相同（Y／TRUE／是／1／✓）。
+ */
+function eventStamp_(v) {
+  return docPinned_(v);
 }
 
 /**
