@@ -187,7 +187,7 @@ console.log('I. 拆開與圖章冊視窗');
   ok(/openStampBook\(r\.got[,)]/.test(c), '拆開後打開圖章冊，秀出今天拿到的');
   ok(/if \(!avail\.length\) \{ openStampBook\(\); return; \}/.test(c), '今天的章都拿過了：直接打開圖章冊');
   ok(/<div id="stampBookModal" role="dialog" aria-modal="true" aria-labelledby="stampBookTitle"/.test(html), '圖章冊是對話框（role=dialog、名稱來自標題）');
-  const mi = html.indexOf('<div id="stampBookModal"'); const m = html.slice(mi, mi + 4000);
+  const mi = html.indexOf('<div id="stampBookModal"'); const m = html.slice(mi, mi + 12000);
   ok(/<h2 id="stampBookTitle"[^>]*data-i18n="stamp\.bookTitle"/.test(m), '視窗標題（中英）');
   ok(/<button type="button" onclick="closeStampBook\(\)"[^>]*aria-label="關閉"/.test(m), '關閉鈕（Esc 也會按到它）');
   ok(/id="stampNewBox"/.test(m) && /id="stampMonthGrid"/.test(m) && /id="stampSpecialList"/.test(m) && /id="stampPastMonths"/.test(m), '今天拿到、本月格子、特別圖章、以前各月');

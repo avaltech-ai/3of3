@@ -64,14 +64,14 @@ console.log('D. 獎狀圖 certSvg');
   ok(/font-family="[^"]*PingFang TC[^"]*Microsoft JhengHei[^"]*Noto Sans CJK TC/.test(svg), '用各平台內建的中文字型（圖片裡不能載入網路字型）');
 }
 
-console.log('E. 存成圖片 certDownload');
+console.log('E. 存成圖片 certRender／certDownload');
 {
-  const d = fn('certDownload');
-  ok(/certList\(stampsRead\(localStorage\), taskDoneRead\(localStorage\), state\.semesterTasks \|\| \[\]\)/.test(d), '只處理真的拿到的獎狀');
-  ok(/STICKER_SVG\.peachFace/.test(d) && /certSvg\(certTexts\(c, certNameRead\(localStorage\)\)/.test(d), '用可愛臉桃子與家長填的名字');
-  ok(/new Image\(\)/.test(d) && /canvas\.width = 1600/.test(d) && /canvas\.height = 1130/.test(d) && /toBlob\(/.test(d), 'SVG 畫到畫布再轉 PNG');
-  ok(/a\.download = /.test(d) && /\.png'/.test(d) && /URL\.revokeObjectURL/.test(d), '用下載連結存檔、用完釋放');
-  ok(/showToast\(t\('cert\.saveFail'\), '⚠️'\)/.test(d), '做不出來時提示');
+  const r = fn('certRender'), d = fn('certDownload');
+  ok(/certList\(stampsRead\(localStorage\), taskDoneRead\(localStorage\), state\.semesterTasks \|\| \[\]\)/.test(r) && /if \(!c\) return;/.test(r), '只處理真的拿到的獎狀');
+  ok(/STICKER_SVG\.peachFace/.test(r) && /certSvg\(certTexts\(c, certNameRead\(localStorage\)\)/.test(r), '用可愛臉桃子與家長填的名字');
+  ok(/new Image\(\)/.test(r) && /canvas\.width = 1600/.test(r) && /canvas\.height = 1130/.test(r), 'SVG 畫到 1600×1130 的畫布');
+  ok(/toBlob\(/.test(d) && /a\.download = certFileName\(c\) \+ '\.png'/.test(d) && /URL\.revokeObjectURL/.test(d), '轉 PNG、用下載連結存檔、用完釋放');
+  ok(/showToast\(t\('cert\.saveFail'\), '⚠️'\)/.test(r), '做不出來時提示');
 }
 
 console.log('F. 圖章冊裡的「我的獎狀」');
@@ -95,6 +95,39 @@ console.log('G. 拿到獎狀的時候');
   ok(/semesterAllDone/.test(tg) && /showToast\(t\('cert\.semToast'\), '🎉'\)/.test(tg), '學期任務全部完成：提示去圖章冊領學期獎狀');
   const r = fn('renderSemesterTasks');
   ok(/doneN === totalN/.test(r) && /onclick="openStampBook\(\)"/.test(r) && /t\('cert\.getCert'\)/.test(r), '任務頁全部完成時有「領桃子獎狀」按鈕');
+}
+
+console.log('I. 加入孩子的照片（選填）與列印（2026-12-25 使用者：家長可用 iPhone／iPad 相機幫小朋友拍照加入獎狀，自己決定要不要加，並可印出來）');
+{
+  const mi = html.indexOf('<div id="stampBookModal"'); const m = html.slice(mi, mi + 8000);
+  ok(/<input type="file" id="certPhotoInput" accept="image\/\*"[^>]*onchange="certPhotoPicked\(this\)"/.test(m), '選照片欄位：只收圖片；iPhone／iPad 會讓家長選「拍照」或「照片圖庫」');
+  ok(!/id="certPhotoInput"[^>]*capture=/.test(m), '不強制只能拍照（也可以選相簿裡的）');
+  ok(/<label for="certPhotoInput"[^>]*data-i18n="cert\.photoPick"/.test(m), '「拍照或選照片」按鈕（標籤）');
+  ok(/id="certPhotoThumb"/.test(m) && /<button type="button" id="certPhotoRemove"[^>]*onclick="certPhotoClear\(\)"/.test(m), '選好後顯示小圖，可以「不用照片」');
+  ok(/data-i18n="cert\.photoLabel"/.test(m), '說明：選填、只用在獎狀、不會上傳');
+  const pk = fn('certPhotoPicked');
+  ok(/URL\.createObjectURL/.test(pk) && /URL\.revokeObjectURL/.test(pk) && /certPhoto = /.test(pk), '照片只在這台裝置的記憶體裡處理（不上傳、不存檔）');
+  ok(/Math\.min\(img\.naturalWidth, img\.naturalHeight\)/.test(pk) && /width = 600/.test(pk), '裁成正方形（取中間）、縮成 600px');
+  ok(/input\.value = ''/.test(pk), '同一張照片可以重選');
+  ok(/showToast\(t\('cert\.photoFail'\), '⚠️'\)/.test(pk), '讀不到照片時提示');
+  ok(!/localStorage\.setItem\([^)]*certPhoto/.test(html) && !/callBackend\([^)]*certPhoto/.test(html), '照片不寫入 localStorage、不送到後端');
+  const certSvg = new Function(fn('certXml') + fn('certSvg') + '\nreturn certSvg;')();
+  const tx = { title: 'T', name: 'N', line1: 'L1', line2: 'L2', cheer: 'C', footer: 'F', issued: 'I' };
+  const noPhoto = certSvg(tx, '<circle cx="12" cy="12" r="5"/>', false), withPhoto = certSvg(tx, '<circle cx="12" cy="12" r="5"/>', true);
+  ok((noPhoto.match(/<circle cx="12" cy="12" r="5"\/>/g) || []).length === 5 && (withPhoto.match(/<circle cx="12" cy="12" r="5"\/>/g) || []).length === 4, '有照片：上方大桃子換成照片框（四角桃子保留）');
+  ok(/<circle cx="800" cy="190" r="124"/.test(withPhoto) && !/<circle cx="800" cy="190" r="124"/.test(noPhoto), '有照片：畫圓形相框');
+  ok(/y="380"/.test(noPhoto) && /y="440"/.test(withPhoto), '有照片：文字往下挪，不壓到照片');
+  const r = fn('certRender');
+  ok(/certSvg\(certTexts\(c, certNameRead\(localStorage\)\), STICKER_SVG\.peachFace \|\| '', !!certPhoto\)/.test(r), '畫獎狀時帶入「有沒有照片」');
+  ok(/ctx\.arc\(800, 190, 116, 0, Math\.PI \* 2\)/.test(r) && /ctx\.clip\(\)/.test(r) && /ctx\.drawImage\(certPhoto, 684, 74, 232, 232\)/.test(r), '照片直接畫在畫布上，裁成圓形放進相框');
+  ok(/certRender\(id, function\(canvas/.test(fn('certDownload')), '存成圖片用同一份畫法');
+  const pr = fn('certPrint');
+  ok(/certRender\(id, function\(canvas/.test(pr) && /trPrintArea\('<img class="cert-print" src="' \+ canvas\.toDataURL\('image\/png'\) \+ '" alt="">', 'landscape'/.test(pr), '列印：A4 橫式，只印獎狀');
+  ok(/#printTransitionArea img\.cert-print \{[^}]*max-height:\s*180mm/.test(html), '列印時獎狀放滿一頁');
+  const rc = fn('renderCertSection');
+  ok(/onclick="certPrint\(this\.dataset\.cert\)"/.test(rc) && /t\('cert\.print'\)/.test(rc), '每張獎狀有「列印」按鈕');
+  const zi = html.indexOf('        cert: {'), ei = html.indexOf('        cert: {', zi + 10);
+  ['photoLabel', 'photoPick', 'photoRemove', 'photoFail', 'print'].forEach(k => ok(new RegExp('\\b' + k + ": '").test(html.slice(zi, zi + 2600)) && new RegExp('\\b' + k + ": '").test(html.slice(ei, ei + 2600)), '中英：cert.' + k));
 }
 
 console.log('H. 中英文字');

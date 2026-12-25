@@ -337,6 +337,7 @@ const htmlContent = `<!DOCTYPE html>
       #printTransitionArea .habit-reward { border: 2px dashed #555; border-radius: 3mm; padding: 3mm 5mm; font-size: 11pt; page-break-inside: avoid; }
       #printTransitionArea .habit-reward b { font-size: 12pt; }
       #printTransitionArea .habit-reward .line { display: inline-block; min-width: 80mm; border-bottom: 1px solid #000; height: 7mm; vertical-align: bottom; }
+      #printTransitionArea img.cert-print { display: block; max-width: 100%; max-height: 180mm; width: auto; height: auto; margin: 0 auto; }
       #printMenuArea { display: block !important; color: #000; background: #fff; font-family: 'Noto Sans TC', sans-serif; }
       #printMenuArea h1 { font-size: 20pt; font-weight: 900; margin: 0 0 2mm; }
       #printMenuArea .print-sub { font-size: 11pt; color: #444; margin-bottom: 4mm; }
@@ -2940,6 +2941,15 @@ const htmlContent = `<!DOCTYPE html>
         <div id="certNameWrap" class="hidden mb-2">
           <label for="certName" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="cert.nameLabel">孩子的名字（只存在這台手機或電腦）</label>
           <input type="text" id="certName" maxlength="12" placeholder="例如：小桃" data-i18n-placeholder="cert.namePlaceholder" oninput="certNameSave(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-peach-500 focus:outline-none">
+          <div class="mt-3">
+            <span class="block text-xs font-bold text-slate-700 mb-1" data-i18n="cert.photoLabel">孩子的照片（選填，只用在獎狀上，不會上傳）</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <img id="certPhotoThumb" alt="" class="hidden w-14 h-14 rounded-full object-cover border-2 border-peach-400">
+              <input type="file" id="certPhotoInput" accept="image/*" class="sr-only peer" onchange="certPhotoPicked(this)">
+              <label for="certPhotoInput" data-i18n="cert.photoPick" class="inline-flex items-center px-3 py-1.5 rounded-full bg-white border-2 border-peach-400 text-peach-700 text-xs font-black cursor-pointer tap-bounce tap-min hover:bg-peach-50 peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-600">拍照或選照片</label>
+              <button type="button" id="certPhotoRemove" onclick="certPhotoClear()" data-i18n="cert.photoRemove" class="hidden px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold tap-bounce tap-min">不用照片</button>
+            </div>
+          </div>
         </div>
         <ul id="certList" class="list-none m-0 p-0 space-y-2"></ul>
       </section>
@@ -3249,7 +3259,12 @@ const htmlContent = `<!DOCTYPE html>
           semToast: '全部完成！到圖章冊領學期桃子獎狀',
           getCert: '領桃子獎狀',
           issued: '{d} 頒發',
-          saveFail: '圖片做不出來，請換個瀏覽器再試'
+          saveFail: '圖片做不出來，請換個瀏覽器再試',
+          photoLabel: '孩子的照片（選填，只用在獎狀上，不會上傳）',
+          photoPick: '拍照或選照片',
+          photoRemove: '不用照片',
+          photoFail: '讀不到這張照片，請換一張試試',
+          print: '列印'
         },
         stamp: {
           todayTitle: '今日圖章',
@@ -3673,7 +3688,12 @@ const htmlContent = `<!DOCTYPE html>
           semToast: 'All done! Get your semester Peach Certificate in the stamp book',
           getCert: 'Get Peach Certificate',
           issued: 'Issued {d}',
-          saveFail: 'Could not make the image. Please try another browser.'
+          saveFail: 'Could not make the image. Please try another browser.',
+          photoLabel: 'Photo of your child (optional, used only on the certificate, never uploaded)',
+          photoPick: 'Take or choose a photo',
+          photoRemove: 'No photo',
+          photoFail: 'Could not read this photo. Please try another one.',
+          print: 'Print'
         },
         stamp: {
           todayTitle: 'Daily stamp',
@@ -14888,7 +14908,7 @@ const htmlContent = `<!DOCTYPE html>
     function certXml(v) {
       return String(v === undefined || v === null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
-    function certSvg(tx, peach) {
+    function certSvg(tx, peach, hasPhoto) {
       const F = ' font-family="PingFang TC, Heiti TC, Microsoft JhengHei, Noto Sans CJK TC, Noto Sans TC, sans-serif" text-anchor="middle"';
       const pc = function(x, y, size) { return '<svg x="' + x + '" y="' + y + '" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="#6B4A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + peach + '</svg>'; };
       const text = function(y, size, weight, color, v) { return '<text x="800" y="' + y + '"' + F + ' font-size="' + size + '" font-weight="' + weight + '" fill="' + color + '">' + certXml(v) + '</text>'; };
@@ -14896,41 +14916,93 @@ const htmlContent = `<!DOCTYPE html>
         '<rect width="1600" height="1130" fill="#FFF8EC"/>' +
         '<rect x="30" y="30" width="1540" height="1070" rx="40" fill="none" stroke="#E07A6E" stroke-width="14"/>' +
         '<rect x="62" y="62" width="1476" height="1006" rx="26" fill="none" stroke="#E9C99A" stroke-width="5" stroke-dasharray="18 14"/>' +
-        pc(710, 92, 180) + pc(96, 96, 110) + pc(1394, 96, 110) + pc(96, 924, 110) + pc(1394, 924, 110) +
-        text(380, 112, 900, '#B03040', tx.title) +
-        text(505, 80, 700, '#4A3B2A', tx.name) +
-        '<line x1="480" y1="535" x2="1120" y2="535" stroke="#E9C99A" stroke-width="5" stroke-linecap="round"/>' +
-        text(635, 52, 400, '#4A3B2A', tx.line1) +
-        text(720, 60, 900, '#B03040', tx.line2) +
-        text(815, 44, 400, '#6B5843', tx.cheer) +
+        (hasPhoto ? '<circle cx="800" cy="190" r="124" fill="#FFE4DE" stroke="#E07A6E" stroke-width="10"/>' : pc(710, 92, 180)) +   // 有照片：上方換成圓形相框（照片之後直接畫在畫布上）
+        pc(96, 96, 110) + pc(1394, 96, 110) + pc(96, 924, 110) + pc(1394, 924, 110) +
+        text(hasPhoto ? 440 : 380, 112, 900, '#B03040', tx.title) +
+        text(hasPhoto ? 552 : 505, 80, 700, '#4A3B2A', tx.name) +
+        '<line x1="480" y1="' + (hasPhoto ? 580 : 535) + '" x2="1120" y2="' + (hasPhoto ? 580 : 535) + '" stroke="#E9C99A" stroke-width="5" stroke-linecap="round"/>' +
+        text(hasPhoto ? 668 : 635, 52, 400, '#4A3B2A', tx.line1) +
+        text(hasPhoto ? 748 : 720, 60, 900, '#B03040', tx.line2) +
+        text(hasPhoto ? 834 : 815, 44, 400, '#6B5843', tx.cheer) +
         text(960, 34, 700, '#6B5843', tx.footer) +
         text(1012, 30, 400, '#8A7660', tx.issued) +
         '</svg>';
     }
-    function certDownload(id) {
+    // 孩子的照片：家長自己選（iPhone／iPad 可直接拍照），只放在這次開啟的記憶體裡，不存檔、不上傳；關掉頁面就沒了
+    let certPhoto = null;
+    function certPhotoPicked(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = function() {
+        try {
+          const side = Math.min(img.naturalWidth, img.naturalHeight);
+          const cv = document.createElement('canvas');
+          cv.width = 600; cv.height = 600;
+          cv.getContext('2d').drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 600, 600);   // 取中間的正方形
+          certPhoto = cv;
+          const th = document.getElementById('certPhotoThumb');
+          if (th) { th.src = cv.toDataURL('image/jpeg', 0.8); th.classList.remove('hidden'); }
+          const rm = document.getElementById('certPhotoRemove'); if (rm) rm.classList.remove('hidden');
+        } catch (e) { showToast(t('cert.photoFail'), '⚠️'); }
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = function() { URL.revokeObjectURL(url); showToast(t('cert.photoFail'), '⚠️'); };
+      img.src = url;
+      input.value = '';   // 同一張照片可以重選
+    }
+    function certPhotoClear() {
+      certPhoto = null;
+      const th = document.getElementById('certPhotoThumb'); if (th) { th.removeAttribute('src'); th.classList.add('hidden'); }
+      const rm = document.getElementById('certPhotoRemove'); if (rm) rm.classList.add('hidden');
+      const pick = document.querySelector('label[for="certPhotoInput"]'); if (pick) { try { document.getElementById('certPhotoInput').focus(); } catch (e) {} }
+    }
+    // 把獎狀畫到畫布上（SVG → 畫布；有照片再把照片裁成圓形放進相框），畫好交給 done(canvas)
+    function certRender(id, done) {
       const c = certList(stampsRead(localStorage), taskDoneRead(localStorage), state.semesterTasks || []).filter(function(x) { return x.id === id; })[0];
       if (!c) return;
-      const svg = certSvg(certTexts(c, certNameRead(localStorage)), STICKER_SVG.peachFace || '');
+      const svg = certSvg(certTexts(c, certNameRead(localStorage)), STICKER_SVG.peachFace || '', !!certPhoto);
       const fail = function() { showToast(t('cert.saveFail'), '⚠️'); };
       const img = new Image();
       img.onload = function() {
         try {
           const canvas = document.createElement('canvas');
           canvas.width = 1600; canvas.height = 1130;
-          canvas.getContext('2d').drawImage(img, 0, 0);
-          canvas.toBlob(function(blob) {
-            if (!blob) { fail(); return; }
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = (state.lang === 'en' ? 'peach-certificate-' : '桃子獎狀-') + c.id.replace(/[^0-9A-Za-z\u4e00-\u9fff]+/g, '-') + '.png';
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
-          }, 'image/png');
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          if (certPhoto) {
+            ctx.save();
+            ctx.beginPath(); ctx.arc(800, 190, 116, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+            ctx.drawImage(certPhoto, 684, 74, 232, 232);
+            ctx.restore();
+          }
+          done(canvas, c);
         } catch (e) { fail(); }
       };
       img.onerror = fail;
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+    function certFileName(c) {
+      return (state.lang === 'en' ? 'peach-certificate-' : '桃子獎狀-') + c.id.replace(/[^0-9A-Za-z\u4e00-\u9fff]+/g, '-');
+    }
+    function certDownload(id) {
+      certRender(id, function(canvas, c) {
+        canvas.toBlob(function(blob) {
+          if (!blob) { showToast(t('cert.saveFail'), '⚠️'); return; }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = certFileName(c) + '.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
+        }, 'image/png');
+      });
+    }
+    function certPrint(id) {
+      certRender(id, function(canvas, c) {
+        trPrintArea('<img class="cert-print" src="' + canvas.toDataURL('image/png') + '" alt="">', 'landscape', certFileName(c));
+      });
     }
     function renderCertSection() {
       const list = document.getElementById('certList'), wrap = document.getElementById('certNameWrap');
@@ -14941,9 +15013,12 @@ const htmlContent = `<!DOCTYPE html>
       if (inp && document.activeElement !== inp) inp.value = certNameRead(localStorage);
       list.innerHTML = certs.length ? certs.map(function(c) {
         const label = c.kind === 'month' ? t('cert.monthItem', { m: stampMonthLabel(c.ym) }) : t('cert.semItem', { s: tn(c.semester) });
-        return '<li class="flex items-center gap-3 rounded-2xl bg-white border-2 border-amber-200 p-2.5"><span aria-hidden="true">' + stickerSvg('star', 'w-8 h-8') + '</span>' +
-          '<span class="flex-1 min-w-0 text-sm font-black text-slate-800 break-words">' + esc(label) + '</span>' +
-          '<button type="button" class="shrink-0 px-3 py-1.5 rounded-full bg-peach-600 hover:bg-peach-700 text-white text-xs font-black tap-bounce tap-min" aria-label="' + esc(t('cert.download') + '：' + label) + '" data-cert="' + esc(c.id) + '" onclick="certDownload(this.dataset.cert)">' + esc(t('cert.download')) + '</button></li>';
+        return '<li class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-white border-2 border-amber-200 p-2.5"><span aria-hidden="true">' + stickerSvg('star', 'w-8 h-8') + '</span>' +
+          '<span class="flex-1 min-w-[9rem] text-sm font-black text-slate-800 break-words">' + esc(label) + '</span>' +
+          '<span class="ml-auto flex gap-1.5">' +
+            '<button type="button" class="px-3 py-1.5 rounded-full bg-peach-600 hover:bg-peach-700 text-white text-xs font-black tap-bounce tap-min" aria-label="' + esc(t('cert.download') + '：' + label) + '" data-cert="' + esc(c.id) + '" onclick="certDownload(this.dataset.cert)">' + esc(t('cert.download')) + '</button>' +
+            '<button type="button" class="px-3 py-1.5 rounded-full bg-white border-2 border-peach-400 text-peach-700 text-xs font-black tap-bounce tap-min" aria-label="' + esc(t('cert.print') + '：' + label) + '" data-cert="' + esc(c.id) + '" onclick="certPrint(this.dataset.cert)">' + esc(t('cert.print')) + '</button>' +
+          '</span></li>';
       }).join('') : '<li class="text-sm text-slate-600">' + esc(t('cert.empty')) + '</li>';
     }
     // ==================== 後台「待辦提醒」====================
