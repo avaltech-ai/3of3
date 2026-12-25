@@ -42,7 +42,7 @@
   ];
   renderDocsList('全部');
   const dl = document.getElementById('docsList') || document.body;
-  const cards = [...document.querySelectorAll('#tabContent-docs h4')].filter(h => /新文件|舊文件/.test(h.textContent));
+  const cards = [...document.querySelectorAll('#tabContent-docs h3')].filter(h => /新文件|舊文件/.test(h.textContent));
   const badgeOf = t => { const h = cards.find(x => x.textContent === t); return h ? h.parentElement.querySelectorAll('.new-badge').length : -1; };
   ok(badgeOf('新文件') === 1 && badgeOf('舊文件') === 0, '文件：新文件有 NEW、舊文件沒有（' + badgeOf('新文件') + '／' + badgeOf('舊文件') + '）');
 

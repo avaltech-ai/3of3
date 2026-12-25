@@ -99,5 +99,20 @@ console.log('J. 手機月曆的圖示不被切掉');
 ok(/menuIcons = `<span class="inline-flex flex-wrap items-center gap-x-1\.5 gap-y-0\.5 max-w-full">/.test(html), '同一天有兩個以上圖示：格子放不下時換到下一行');
 ok(/@media \(max-width: 359px\) \{ #calendarGrid > div \{ padding-left: 2px;[^\n]*\.cal-dayhead \{ flex-wrap: wrap; \}/.test(html) && /html\.big-text \.cal-dayhead \{ flex-wrap: wrap; \}/.test(html) && /class="cal-dayhead flex/.test(html), '最窄的格子：日期旁的標記可換行');
 
+console.log('K. 全站文字下限');
+{
+  const tiny = [...new Set((html.match(/text-\[\d*\.?\d+(rem|px)\]/g) || []).filter(x => { const v = parseFloat(x.slice(6)); return (/rem/.test(x) ? v * 19 : v) < 13; }))];
+  ok(tiny.length === 0, '沒有小於 13px 的文字' + (tiny.length ? '（' + tiny.join('、') + '）' : ''));
+}
+
+console.log('L. 照片連結排序鈕、播放影音鈕');
+{
+  const k = html.indexOf('<div id="fullDriveLinksModal"'), m = html.slice(k, html.indexOf('id="fullDriveMonthlyLinksList"', k));
+  const sort = (m.match(/<button[^>]*id="btnToggleFullDriveSort"[^>]*>/) || [''])[0];
+  ok(/whitespace-nowrap/.test(sort) && /min-h-\[32px\]/.test(sort), '排序鈕不折行、至少 32px 高');
+  ok(m.indexOf('closeFullDriveLinksModal()"') > 0 && m.indexOf('closeFullDriveLinksModal()"') < m.indexOf('btnToggleFullDriveSort'), '排序鈕獨立放在標題列下方，不和標題搶寬度');
+  ok(/id="spotlightMediaHint" class="[^"]*min-h-\[32px\][^"]*"/.test(html), '「播放影音／放大查看」至少 32px 高');
+}
+
 console.log('\n結果：' + pass + ' 通過，' + fail + ' 失敗');
 process.exit(fail ? 1 : 0);

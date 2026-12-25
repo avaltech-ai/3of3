@@ -1323,6 +1323,10 @@ video {
   margin-bottom: 2rem;
 }
 
+.-ml-2 {
+  margin-left: -0.5rem;
+}
+
 .-mt-1 {
   margin-top: -0.25rem;
 }
@@ -3762,16 +3766,8 @@ video {
   line-height: 1;
 }
 
-.text-\[0\.625rem\] {
-  font-size: 0.625rem;
-}
-
 .text-\[0\.6875rem\] {
   font-size: 0.6875rem;
-}
-
-.text-\[11px\] {
-  font-size: 11px;
 }
 
 .text-\[15px\] {
@@ -5895,10 +5891,10 @@ video {
               </div>
             </div>
             <div class="mt-2 text-center w-full flex items-center justify-between px-1">
-              <button type="button" id="spotlightMediaHint" class="text-xs text-rose-500 font-bold flex items-center gap-1 cursor-pointer" onclick="openSpotlightModal()">
+              <button type="button" id="spotlightMediaHint" class="min-h-[32px] px-2 -ml-2 text-xs text-rose-500 font-bold flex items-center gap-1 cursor-pointer" onclick="openSpotlightModal()">
                 <span>🔍</span> <span data-i18n="cal.spotlightEnlarge">放大查看</span>
               </button>
-              <span id="spotlightDurationBadge" class="text-[0.625rem] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md" data-i18n="cal.spotlightSlideInterval">
+              <span id="spotlightDurationBadge" class="text-[0.6875rem] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md" data-i18n="cal.spotlightSlideInterval">
                 ⏱️ 5s 輪播
               </span>
             </div>
@@ -8088,16 +8084,17 @@ video {
             <p class="text-[0.6875rem] sm:text-xs text-slate-500 font-bold">點擊月份標籤，即可於新分頁開啟該月照片</p>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <button type="button" id="btnToggleFullDriveSort" onclick="toggleFullDriveSortOrder()" class="text-[0.6875rem] font-bold text-teal-600 hover:text-teal-800 bg-teal-50 hover:bg-teal-100 px-2.5 py-1 rounded-full transition-colors flex items-center gap-1 cursor-pointer tap-bounce" title="切換排序 (由新到舊 / 由舊到新)" data-i18n-title="ui.fullDriveSortTitle">
-            <span>⇅</span>
-            <span id="txtFullDriveSortOrder">由新到舊</span>
-          </button>
+        <div class="flex items-center gap-2 shrink-0">
           <button type="button" onclick="closeFullDriveLinksModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-base tap-bounce shrink-0 cursor-pointer" title="關閉" data-i18n-title="ui.close">
             ✕
           </button>
         </div>
       </div>
+
+      <button type="button" id="btnToggleFullDriveSort" onclick="toggleFullDriveSortOrder()" class="self-end whitespace-nowrap min-h-[32px] text-xs font-bold text-teal-700 hover:text-teal-800 bg-teal-50 hover:bg-teal-100 px-3 py-1 rounded-full transition-colors flex items-center gap-1 cursor-pointer tap-bounce" title="切換排序 (由新到舊 / 由舊到新)" data-i18n-title="ui.fullDriveSortTitle">
+        <span>⇅</span>
+        <span id="txtFullDriveSortOrder">由新到舊</span>
+      </button>
 
       <!-- 月份連結清單容器 (細實線分隔) -->
       <div id="fullDriveMonthlyLinksList" class="divide-y divide-slate-200/90 rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs">
@@ -12221,7 +12218,7 @@ video {
 
     function spotHistChip(text) {
       const c = document.createElement('span');
-      c.className = 'text-[0.625rem] font-bold text-rose-600 bg-rose-50 border border-rose-100 px-2 py-0.5 rounded-full';
+      c.className = 'text-[0.6875rem] font-bold text-rose-600 bg-rose-50 border border-rose-100 px-2 py-0.5 rounded-full';
       c.textContent = text;
       return c;
     }
@@ -13410,7 +13407,7 @@ video {
 
     function newBadgeHtml(updatedAt) {
       if (!isNewItem(updatedAt)) return '';
-      return '<span class="new-badge shrink-0 text-[0.625rem] font-extrabold tracking-wide text-white bg-rose-500 px-1.5 py-0.5 rounded-full leading-none shadow-xs" title="' + esc(t('ui.newBadgeTitle')) + '">' + esc(t('ui.newBadge')) + '</span>';
+      return '<span class="new-badge shrink-0 text-[0.6875rem] font-extrabold tracking-wide text-white bg-rose-500 px-1.5 py-0.5 rounded-full leading-none shadow-xs" title="' + esc(t('ui.newBadgeTitle')) + '">' + esc(t('ui.newBadge')) + '</span>';
     }
 
     function renderAlbumsList(albums) {
@@ -13570,7 +13567,7 @@ video {
           <div class="aspect-square rounded-2xl overflow-hidden bg-slate-100 group relative cursor-pointer tap-bounce border border-slate-200/80 shadow-xs" style="aspect-ratio: 1 / 1;" onclick="openPhotoViewerByIndex(${idx})">
             ${p.isVideo ? '<div class="absolute inset-0 flex items-center justify-center text-3xl text-slate-400 select-none">🎬</div>' : ''}
             <img src="${escUrl(thumbUrl)}" alt="${esc(p.name || t('ui.photoAlt'))}" loading="${idx < ALBUM_FIRST_BATCH ? 'eager' : 'lazy'}" class="relative w-full h-full object-cover transition-transform group-hover:scale-105 duration-200"${p.isVideo ? ' onerror="this.style.visibility=\'hidden\'"' : ''}>
-            ${p.isVideo ? '<div class="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-black/60 text-white text-[0.625rem] flex items-center justify-center pointer-events-none shadow">▶</div>' : ''}
+            ${p.isVideo ? '<div class="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-black/60 text-white text-[0.6875rem] flex items-center justify-center pointer-events-none shadow">▶</div>' : ''}
           </div>
         `);
       });
@@ -13929,7 +13926,7 @@ video {
         leftDiv.innerHTML = '<span class="w-8 h-8 rounded-full bg-teal-50 text-teal-600 border border-teal-200/70 flex items-center justify-center text-sm font-bold shrink-0 group-hover:bg-teal-100 group-hover:scale-105 transition-all">📅</span>' +
           '<div class="flex items-center gap-2">' +
             '<span class="font-black text-slate-800 text-sm sm:text-base group-hover:text-teal-700 transition-colors tracking-wide">' + esc(item.label) + '</span>' +
-            (isLatest ? '<span class="text-[0.625rem] font-black bg-teal-100 text-teal-700 px-2 py-0.5 rounded-full shrink-0">最新</span>' : '') +
+            (isLatest ? '<span class="text-[0.6875rem] font-black bg-teal-100 text-teal-700 px-2 py-0.5 rounded-full shrink-0">最新</span>' : '') +
           '</div>';
 
         const rightDiv = document.createElement('div');
@@ -15584,7 +15581,7 @@ video {
         let metaHtml = '<div class="flex items-center gap-1.5 flex-wrap w-full">' +
           '<span class="' + getSongCategoryBadgeClass(song.category) + ' text-[0.6875rem] font-extrabold px-2.5 py-0.5 rounded-full">' + songEsc(tn(song.category) || t('ui.songUncategorized')) + '</span>';
         if (formattedDur) {
-          metaHtml += '<span class="hidden sm:inline-flex items-center gap-1 text-[11px] sm:text-xs text-slate-600 font-semibold bg-slate-100/90 px-2 py-0.5 rounded-full">⏱️ ' + songEsc(formattedDur) + '</span>';
+          metaHtml += '<span class="hidden sm:inline-flex items-center gap-1 text-xs text-slate-600 font-semibold bg-slate-100/90 px-2 py-0.5 rounded-full">⏱️ ' + songEsc(formattedDur) + '</span>';
         }
         if (song.downloadUrl) {
           metaHtml += '<a href="' + (escUrl(song.downloadUrl) || '#') + '" target="_blank" rel="noopener noreferrer" title="' + esc(t('ui.songDownloadTitle')) + '" aria-label="' + esc(t('ui.songDownloadAria', { title: (song.title || '') })) + '" ' +
@@ -17933,7 +17930,7 @@ video {
         thumbsContainer.innerHTML += `
           <div class="aspect-square rounded-lg bg-teal-100 border border-teal-200 flex flex-col items-center justify-center text-teal-800 text-xs font-bold" style="aspect-ratio: 1 / 1;">
             <span>+${files.length - maxPreview}</span>
-            <span class="text-[0.625rem] text-teal-600">更多</span>
+            <span class="text-[0.6875rem] text-teal-600">更多</span>
           </div>
         `;
       }
@@ -19002,7 +18999,7 @@ video {
           '</div>' +
           '<div class="min-w-0 mb-2">' +
           '<h5 class="text-xs font-bold text-slate-800 truncate" title="' + esc(f.name) + '">' + esc(f.name) + '</h5>' +
-          '<div class="text-[0.625rem] text-slate-400">' + esc(f.updatedAt || 'Acticity') + '</div>' +
+          '<div class="text-[0.6875rem] text-slate-500">' + esc(f.updatedAt || 'Acticity') + '</div>' +
           '</div>' +
           '<button type="button" class="w-full py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs tap-bounce">' +
           '選取此張圖片' +
