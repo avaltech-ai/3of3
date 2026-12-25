@@ -191,6 +191,7 @@ const htmlContent = `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>桃子腳幼兒園 - 諾貝爾 A 班</title>
   <script>try { if (localStorage.getItem('nobel_a_big_text') === '1') document.documentElement.classList.add('big-text'); } catch (e) {}</script>
+  <script>try { if (localStorage.getItem('nobel_a_simple_mode') === '1') document.documentElement.classList.add('forest-simple'); } catch (e) {}</script>
   <!-- 手機裡還沒有任何資料（第一次開啟）：先顯示載入骨架，資料到了才顯示內容。initApp() 會依實際情況再設定一次 -->
   <script>try { if (!localStorage.getItem('nobel_a_cached_app_data')) document.documentElement.classList.add('app-loading'); } catch (e) {}</script>
   <!-- 季節主題色：依月份（春 3～5、夏 6～8、秋 9～11、冬 12～2）設定 data-season；規則與 seasonOf() 相同 -->
@@ -444,6 +445,39 @@ const htmlContent = `<!DOCTYPE html>
         max-width: calc((100vh - 11rem) * 16 / 9 + 2.5rem);
         max-width: calc((100dvh - 11rem) * 16 / 9 + 2.5rem);
       }
+    }
+    /* 森林首頁（遊戲化第一階段）：簡潔模式整塊收起；站點位置用百分比，手機是直向彎曲小路、電腦版是橫向小路 */
+    html.forest-simple #forestHome { display: none !important; }
+    #forestRestore { display: none; }
+    html.forest-simple #forestRestore { display: flex; }
+    .forest-home { background: #FBF4E6; border: 2px solid #EAD9BC; }
+    .forest-bubble { background: #FFFFFF; border: 2px solid #E6D3B3; border-radius: 1.1rem 1.1rem 1.1rem 0.3rem; }
+    .forest-board { background: #FFF6E3; border: 2.5px solid #B88A55; box-shadow: 0 3px 0 #D9B98A; }
+    .forest-map { position: relative; height: 290px; background: #EAF3DF; border: 2px solid #CFE0BB; overflow: hidden; }
+    .forest-path { pointer-events: none; }
+    /* 公告板、地圖捲到的目標：留出上方固定標頭的高度（手機約 112px），不被蓋住 */
+    #spotlightContainer, #todayCard, #todayCard .today-panel, #calendarSection { scroll-margin-top: 7.5rem; }
+    .forest-stop { position: absolute; transform: translate(-50%, -50%); min-width: 44px; min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: 0; padding: 0; cursor: pointer; color: #4A3B2A; }
+    .forest-stop-icon { width: 3rem; height: 3rem; border-radius: 9999px; background: #FFFFFF; border: 3px solid currentColor; display: flex; align-items: center; justify-content: center; }
+    .forest-stop-label { font-size: 0.75rem; font-weight: 900; color: #4A3B2A; background: #FBF4E6; padding: 0 0.4rem; border-radius: 0.4rem; white-space: nowrap; }
+    .forest-stop:hover .forest-stop-icon { background: #FFF6E3; }
+    .forest-stop[data-forest-go="calendar"] { left: 20%; top: 17%; color: #D0485A; }
+    .forest-stop[data-forest-go="menu"] { left: 77%; top: 22%; color: #C98A1E; }
+    .forest-stop[data-forest-go="albums"] { left: 49%; top: 50%; color: #0F766E; }
+    .forest-stop[data-forest-go="songs"] { left: 21%; top: 81%; color: #A21CAF; }
+    .forest-stop[data-forest-go="tasks"] { left: 78%; top: 81%; color: #4E7F3E; }
+    @media (min-width: 768px) {
+      .forest-map { height: 100%; min-height: 250px; }
+      .forest-stop[data-forest-go="calendar"] { left: 11%; top: 62%; }
+      .forest-stop[data-forest-go="menu"] { left: 30%; top: 30%; }
+      .forest-stop[data-forest-go="albums"] { left: 50%; top: 64%; }
+      .forest-stop[data-forest-go="songs"] { left: 70%; top: 30%; }
+      .forest-stop[data-forest-go="tasks"] { left: 89%; top: 62%; }
+    }
+    @keyframes forest-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .forest-peach { animation: forest-float 3s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .forest-peach { animation: none; }
     }
     /* 小按鈕的點擊範圍至少 24×24px（2.5.8） */
     .tap-min { min-height: 24px; min-width: 24px; }
@@ -706,6 +740,60 @@ const htmlContent = `<!DOCTYPE html>
     <section id="tabContent-home" class="space-y-6">
       ${skelHome()}
 
+      <!-- 0a. 森林首頁（遊戲化第一階段，2026-12-25）：可愛臉桃子打招呼、森林公告板（沒看過的標「新」）、森林小路地圖；「簡潔模式」可整塊收起。看過了、簡潔模式只記在這台裝置 -->
+      <div id="forestRestore" class="skel-data justify-end">
+        <button type="button" onclick="forestToggleSimple()" data-i18n="forest.restore" class="text-xs font-bold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-full tap-bounce tap-min">回到森林首頁</button>
+      </div>
+      <div id="forestHome" class="skel-data forest-home rounded-3xl p-3 sm:p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-black text-amber-900" data-i18n="forest.title">桃子森林</span>
+          <button type="button" id="forestSimpleBtn" onclick="forestToggleSimple()" aria-pressed="false" data-i18n="forest.simple" class="text-xs font-bold text-amber-900 bg-white hover:bg-amber-50 border border-amber-300 px-3 py-1.5 rounded-full tap-bounce tap-min">簡潔模式</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="space-y-3">
+            <div class="flex items-end gap-2">
+              <span class="forest-peach shrink-0" aria-hidden="true">${stickerSvg('peachFace', 'w-14 h-14')}</span>
+              <p id="forestGreeting" aria-live="polite" class="forest-bubble flex-1 m-0 px-3.5 py-2.5 text-base font-bold text-slate-800 leading-snug"></p>
+            </div>
+            <div class="forest-board relative rounded-2xl px-3.5 pt-4 pb-1.5 mt-2">
+              <h2 id="forestBoardTitle" data-i18n="forest.boardTitle" class="absolute -top-3 left-4 m-0 text-xs font-black text-white px-2.5 py-0.5 rounded-lg" style="background:#8A5A2B">森林公告板</h2>
+              <ul id="forestBoardList" aria-labelledby="forestBoardTitle" class="list-none m-0 p-0"></ul>
+            </div>
+          </div>
+          <nav id="forestMap" aria-label="森林小路地圖" data-i18n-aria="forest.mapLabel" class="forest-map rounded-2xl">
+            <svg class="forest-path md:hidden absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M20 17 C45 6 62 30 77 22 S72 48 49 50 S15 62 21 81 S62 96 78 81" fill="none" stroke="#E9C99A" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <path d="M20 17 C45 6 62 30 77 22 S72 48 49 50 S15 62 21 81 S62 96 78 81" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <svg class="forest-path hidden md:block absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M11 62 C18 40 23 28 30 30 S43 66 50 64 S62 28 70 30 S83 66 89 62" fill="none" stroke="#E9C99A" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <path d="M11 62 C18 40 23 28 30 30 S43 66 50 64 S62 28 70 30 S83 66 89 62" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <button type="button" class="forest-stop tap-bounce" data-forest-go="calendar" onclick="forestGo(this.dataset.forestGo)">
+              <span class="forest-stop-icon">${stickerSvg('cal', 'w-7 h-7')}</span>
+              <span class="forest-stop-label" data-i18n="forest.stopCalendar">冒險日曆</span>
+            </button>
+            <button type="button" class="forest-stop tap-bounce" data-forest-go="menu" onclick="forestGo(this.dataset.forestGo)">
+              <span class="forest-stop-icon">${stickerSvg('bowl', 'w-7 h-7')}</span>
+              <span class="forest-stop-label" data-i18n="forest.stopMenu">今日菜單</span>
+            </button>
+            <button type="button" class="forest-stop tap-bounce" data-forest-go="albums" onclick="forestGo(this.dataset.forestGo)">
+              <span class="forest-stop-icon">${stickerSvg('camera', 'w-7 h-7')}</span>
+              <span class="forest-stop-label" data-i18n="forest.stopAlbums">回憶寶箱</span>
+            </button>
+            <button type="button" class="forest-stop tap-bounce" data-forest-go="songs" onclick="forestGo(this.dataset.forestGo)">
+              <span class="forest-stop-icon">${stickerSvg('song', 'w-7 h-7')}</span>
+              <span class="forest-stop-label" data-i18n="forest.stopSongs">音樂島</span>
+            </button>
+            <button type="button" class="forest-stop tap-bounce" data-forest-go="tasks" onclick="forestGo(this.dataset.forestGo)">
+              <span class="forest-stop-icon">${stickerSvg('flag', 'w-7 h-7')}</span>
+              <span class="forest-stop-label" data-i18n="forest.stopTasks">學期任務</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+      <!-- /forestHome -->
+
       <!-- 0. 今天／明天小卡（家長最常看的：活動、提示、午餐與點心）；晚上 6 點後或放假日把「下一個上課日」放前面 -->
       <div id="todayCard" class="skel-data hidden grid grid-cols-1 md:grid-cols-2 gap-3" aria-live="polite"></div>
 
@@ -810,7 +898,7 @@ const htmlContent = `<!DOCTYPE html>
       </div>
 
       <!-- 2. 行事曆切換工具列與主要互動日曆 -->
-      <div class="skel-data bg-white rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+      <div id="calendarSection" class="skel-data bg-white rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
         
         <!-- 工具列：年月份切換、檢視模式切換、回到今天 -->
         <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-3 border-b border-slate-100">
@@ -3073,6 +3161,26 @@ const htmlContent = `<!DOCTYPE html>
           logout: '登出',
           syncing: '雲端資料同步中...'
         },
+        forest: {
+          title: '桃子森林',
+          simple: '簡潔模式',
+          restore: '回到森林首頁',
+          morning: '早安！',
+          afternoon: '午安！',
+          evening: '晚安！',
+          newN: '今天森林裡有 {n} 則新消息，一起去看看吧！',
+          noNew: '消息都看過囉，去森林小路逛逛吧！',
+          boardTitle: '森林公告板',
+          boardEmpty: '目前沒有新消息',
+          newBadge: '新',
+          spot: '焦點',
+          mapLabel: '森林小路地圖',
+          stopCalendar: '冒險日曆',
+          stopMenu: '今日菜單',
+          stopAlbums: '回憶寶箱',
+          stopSongs: '音樂島',
+          stopTasks: '學期任務'
+        },
         today: {
           today: '今天',
           tomorrow: '明天',
@@ -3430,6 +3538,26 @@ const htmlContent = `<!DOCTYPE html>
           adminActive: 'Admin Active',
           logout: 'Logout',
           syncing: 'Syncing...'
+        },
+        forest: {
+          title: 'Peach Forest',
+          simple: 'Simple view',
+          restore: 'Back to Peach Forest',
+          morning: 'Good morning!',
+          afternoon: 'Good afternoon!',
+          evening: 'Good evening!',
+          newN: 'There are {n} new notices in the forest today. Let\\'s take a look!',
+          noNew: 'You have read everything. Take a walk along the forest path!',
+          boardTitle: 'Forest notice board',
+          boardEmpty: 'No new notices right now',
+          newBadge: 'New',
+          spot: 'Spotlight',
+          mapLabel: 'Forest path map',
+          stopCalendar: 'Calendar',
+          stopMenu: 'Menu',
+          stopAlbums: 'Photo box',
+          stopSongs: 'Music isle',
+          stopTasks: 'Missions'
         },
         today: {
           today: 'Today',
@@ -3913,6 +4041,7 @@ const htmlContent = `<!DOCTYPE html>
         renderSelectedDayDetails(state.selectedDateStr);
       }
       try { renderTodayCard(); } catch (e) {}
+      try { renderForestHome(); } catch (e) {}
       try { renderMobileBottomNav(); } catch (e) {}
       initThemeFilters();
       renderThemes();
@@ -5656,6 +5785,7 @@ const htmlContent = `<!DOCTYPE html>
       renderSelectedDayDetails(state.selectedDateStr);
       // 首頁「今天／明天」小卡；已登入時一併更新後台待辦提醒
       try { renderTodayCard(); } catch (e) {}
+      try { renderForestHome(); } catch (e) {}
       try { renderMobileBottomNav(); } catch (e) {}
       try { applyCalDefaultMode(); } catch (e) {}
       if (state.adminPassword) { try { renderAdminReminders(); } catch (e) {} }
@@ -14285,6 +14415,116 @@ const htmlContent = `<!DOCTYPE html>
         todayCardTimer = setInterval(renderTodayCard, 10 * 60 * 1000);   // 開著頁面跨過晚上 6 點或午夜時自動更新
         document.addEventListener('visibilitychange', function() { if (!document.hidden) renderTodayCard(); });
       }
+    }
+    // ==================== 森林首頁（遊戲化第一階段，2026-12-25）====================
+    // 公告板＝今天／下一個上課日的活動＋焦點活動（現有資料，老師不用另外輸入）；沒在這台裝置點開過的標「新」
+    const FOREST_SEEN_KEY = 'nobel_a_forest_seen';
+    const FOREST_SEEN_MAX = 300;
+    const FOREST_SIMPLE_KEY = 'nobel_a_simple_mode';
+    let forestItems = [];
+    function forestBoardItems(spots, todayKey, todayEvents, nextKey, nextEvents, max) {
+      const lim = max || 4, out = [], titles = Object.create(null);
+      const push = function(it) { if (out.length >= lim || !it.title || titles[it.title]) return; titles[it.title] = true; out.push(it); };
+      [[todayKey, todayEvents, 'today'], [nextKey, nextEvents, 'next']].forEach(function(g) {
+        (g[1] || []).forEach(function(ev) {
+          const title = String((ev && ev.title) || '').trim();
+          push({ key: 'ev:' + ((ev && ev.id) || title) + '@' + g[0], kind: g[2], title: title, date: g[0] });
+        });
+      });
+      (spots || []).forEach(function(sp, i) {
+        const title = String((sp && sp.title) || '').trim();
+        push({ key: 'sp:' + ((sp && sp.id) || title), kind: 'spot', title: title, idx: i });
+      });
+      return out;
+    }
+    function forestSeenRead(store) {
+      try { const v = JSON.parse(store.getItem(FOREST_SEEN_KEY) || '[]'); return Array.isArray(v) ? v.filter(function(x) { return typeof x === 'string'; }) : []; } catch (e) { return []; }
+    }
+    function forestSeenAdd(store, key) {
+      const arr = forestSeenRead(store);
+      if (arr.indexOf(key) === -1) arr.push(key);
+      while (arr.length > FOREST_SEEN_MAX) arr.shift();
+      try { store.setItem(FOREST_SEEN_KEY, JSON.stringify(arr)); } catch (e) {}
+      return arr;
+    }
+    function forestNewCount(items, seen) {
+      const s = seen || [];
+      return (items || []).filter(function(it) { return s.indexOf(it.key) === -1; }).length;
+    }
+    function forestGreetingKey(hour) {
+      if (hour >= 5 && hour < 11) return 'morning';
+      if (hour >= 11 && hour < 18) return 'afternoon';
+      return 'evening';
+    }
+    function forestGoTarget(name) {
+      if (name === 'calendar') return { scroll: 'calendarSection' };
+      if (name === 'menu') return { scroll: 'todayCard' };
+      if (name === 'albums' || name === 'songs' || name === 'tasks') return { tab: name };
+      return null;
+    }
+    function forestIsSimple(store) {
+      try { return store.getItem(FOREST_SIMPLE_KEY) === '1'; } catch (e) { return false; }
+    }
+    function forestSetSimple(store, on, root) {
+      try { store.setItem(FOREST_SIMPLE_KEY, on ? '1' : '0'); } catch (e) {}
+      root.classList.toggle('forest-simple', !!on);
+      return !!on;
+    }
+    function forestSyncSimpleBtn() {
+      const b = document.getElementById('forestSimpleBtn');
+      if (b) b.setAttribute('aria-pressed', document.documentElement.classList.contains('forest-simple') ? 'true' : 'false');
+    }
+    function forestToggleSimple() {
+      const on = forestSetSimple(localStorage, !document.documentElement.classList.contains('forest-simple'), document.documentElement);
+      forestSyncSimpleBtn();
+      const next = on ? document.querySelector('#forestRestore button') : document.getElementById('forestSimpleBtn');   // 按的按鈕被收起來了：焦點移到另一顆
+      if (next && next.focus) next.focus();
+    }
+    function renderForestHome() {
+      const list = document.getElementById('forestBoardList'), gr = document.getElementById('forestGreeting');
+      if (!list || !gr) return;
+      const plan = todayCardPlan(new Date(), state.events || []);
+      forestItems = forestBoardItems(filterActiveSpotlights(state.spotlights), plan.today, getEventsForDate(plan.today), plan.next, getEventsForDate(plan.next));
+      const seen = forestSeenRead(localStorage);
+      const n = forestNewCount(forestItems, seen);
+      gr.textContent = t('forest.' + forestGreetingKey(new Date().getHours())) + ' ' + (n ? t('forest.newN').replace('{n}', n) : t('forest.noNew'));
+      list.innerHTML = '';
+      if (!forestItems.length) {
+        const li = document.createElement('li'); li.className = 'py-2 text-sm text-slate-600'; li.textContent = t('forest.boardEmpty'); list.appendChild(li);
+      }
+      forestItems.forEach(function(it, i) {
+        const li = document.createElement('li');
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'forest-item w-full flex items-center gap-2 py-2 text-left tap-bounce' + (i < forestItems.length - 1 ? ' border-b border-dashed border-amber-300' : '');
+        b.setAttribute('data-key', it.key);
+        b.onclick = function() { forestOpenItem(it.key); };
+        if (seen.indexOf(it.key) === -1) {
+          const nb = document.createElement('span'); nb.className = 'forest-new shrink-0 text-[0.6875rem] font-black text-white bg-peach-600 px-1.5 py-0.5 rounded-md'; nb.textContent = t('forest.newBadge'); b.appendChild(nb);
+        }
+        const ti = document.createElement('span'); ti.className = 'flex-1 min-w-0 text-sm font-bold text-slate-800 break-words'; ti.textContent = tx(it.title); b.appendChild(ti);
+        const wh = document.createElement('span'); wh.className = 'shrink-0 text-xs text-slate-600';
+        wh.textContent = it.kind === 'today' ? t('today.today') : it.kind === 'next' ? (plan.nextIsTomorrow ? t('today.tomorrow') : t('today.nextSchool')) : t('forest.spot');
+        b.appendChild(wh);
+        li.appendChild(b); list.appendChild(li);
+      });
+      forestSyncSimpleBtn();
+    }
+    function forestOpenItem(key) {
+      const it = forestItems.filter(function(x) { return x.key === key; })[0];
+      if (!it) return;
+      forestSeenAdd(localStorage, it.key);
+      renderForestHome();
+      let el = null;
+      if (it.kind === 'spot') { goToSpotlightSlide(it.idx); el = document.getElementById('spotlightContainer'); }
+      else el = document.querySelector('#todayCard [data-date="' + it.date + '"]') || document.getElementById('todayCard');
+      if (el) el.scrollIntoView({ behavior: smoothBehavior(), block: 'start' });
+    }
+    function forestGo(name) {
+      const tg = forestGoTarget(name);
+      if (!tg) return;
+      if (tg.tab) { switchTab(tg.tab); window.scrollTo({ top: 0, behavior: smoothBehavior() }); return; }
+      const el = document.getElementById(tg.scroll);
+      if (el) el.scrollIntoView({ behavior: smoothBehavior(), block: 'start' });
     }
     // ==================== 後台「待辦提醒」====================
     function renderAdminReminders() {
