@@ -59,5 +59,16 @@ console.log('F. 既有的 AWD 設計仍在');
   ok(/<link rel="manifest" href="manifest\.webmanifest">/.test(html), '可加到手機主畫面（PWA）');
 }
 
+console.log('G. 320px 英文介面首頁不左右晃動');
+{
+  const seg = (a, n) => { const k = html.indexOf(a); return k < 0 ? '' : html.slice(k, k + n); };
+  const g = seg('<div id="gameRow"', 6000), lab = g.match(/<span class="[^"]*" data-i18n="game\.(memory|timer)"/g) || [];
+  ok(lab.length === 2 && lab.every(x => /min-w-0/.test(x) && /break-keep/.test(x) && !/whitespace-nowrap/.test(x)), '小遊戲按鈕：英文在空格處換行，中文不折行');
+  ok(/<div id="gameRow" class="grid grid-cols-1 min-\[360px\]:grid-cols-2/.test(html), '最窄的手機上，兩個小遊戲按鈕上下排列（文字不會被擠成好幾行）');
+  const w = seg('<div id="weekViewContainer"', 5000);
+  ok(/<div class="flex items-center flex-wrap gap-x-3 gap-y-2">\s*<button type="button" onclick="printWeekMenu\(\)"/.test(w), '本週總覽的兩個按鈕放不下時換行');
+  ok(/<div class="flex items-center gap-3 max-\[359px\]:gap-2 min-w-0">\s*<div class="w-14 text-center shrink-0">/.test(html) && /<span class="shrink-0 text-xs font-bold text-slate-500">\$\{isEn \? 'View/.test(html), '本月列表：文字區可縮、「View」不縮');
+}
+
 console.log('\n結果：' + pass + ' 通過，' + fail + ' 失敗');
 process.exit(fail ? 1 : 0);

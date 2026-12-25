@@ -1567,6 +1567,10 @@ video {
   height: 100%;
 }
 
+.max-h-44 {
+  max-height: 11rem;
+}
+
 .max-h-48 {
   max-height: 12rem;
 }
@@ -2251,6 +2255,10 @@ video {
   word-break: break-all;
 }
 
+.break-keep {
+  word-break: keep-all;
+}
+
 .rounded {
   border-radius: 0.25rem;
 }
@@ -2679,6 +2687,11 @@ video {
 .border-violet-200 {
   --tw-border-opacity: 1;
   border-color: rgb(221 214 254 / var(--tw-border-opacity, 1));
+}
+
+.border-violet-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(196 181 253 / var(--tw-border-opacity, 1));
 }
 
 .border-violet-300\/80 {
@@ -4984,12 +4997,26 @@ video {
 }
 
 @media (max-width: 359px) {
+  .max-\[359px\]\:gap-2 {
+    gap: 0.5rem;
+  }
+
+  .max-\[359px\]\:p-2 {
+    padding: 0.5rem;
+  }
+
   .max-\[359px\]\:text-\[13px\] {
     font-size: 13px;
   }
 
   .max-\[359px\]\:text-\[14px\] {
     font-size: 14px;
+  }
+}
+
+@media (min-width: 360px) {
+  .min-\[360px\]\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -5699,14 +5726,14 @@ video {
                 <span id="stampBookBar" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" class="block h-2.5 rounded-full bg-amber-100 overflow-hidden"><span id="stampBookFill" class="block h-full rounded-full bg-peach-500" style="width:0%"></span></span>
               </button>
             </div>
-            <div id="gameRow" class="grid grid-cols-2 gap-2">
+            <div id="gameRow" class="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
               <button type="button" onclick="openGame('memory')" class="flex items-center gap-2 bg-white border-2 border-sky-200 rounded-2xl p-2 text-left tap-bounce min-w-0">
                 <span class="shrink-0 flex items-center justify-center w-10 h-10" aria-hidden="true"><svg class="sticker w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#6B4A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="3.6" fill="#FFFFFF"/><g fill="#EF4444" stroke="none"><circle cx="8.6" cy="8.6" r="1.4"/><circle cx="15.4" cy="8.6" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="8.6" cy="15.4" r="1.4"/><circle cx="15.4" cy="15.4" r="1.4"/></g></svg></span>
-                <span class="text-sm font-black text-slate-800 whitespace-nowrap" data-i18n="game.memory">翻牌記憶</span>
+                <span class="min-w-0 break-keep text-sm font-black text-slate-800 leading-tight" data-i18n="game.memory">翻牌記憶</span>
               </button>
               <button type="button" onclick="openGame('timer')" class="flex items-center gap-2 bg-white border-2 border-sky-200 rounded-2xl p-2 text-left tap-bounce min-w-0">
                 <span class="shrink-0 flex items-center justify-center w-10 h-10" aria-hidden="true"><svg class="sticker w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#6B4A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.6 4.2c-2.6 0-4 2.2-3.6 4.8.4 2.6 1.4 3.6 1.8 6 .3 2 .6 5 2 5 1.8 0 1.4-4.4 3.2-4.4h1.6c1.8 0 1.4 4.4 3.2 4.4 1.4 0 1.7-3 2-5 .4-2.4 1.4-3.4 1.8-6 .4-2.6-1-4.8-3.6-4.8-1.6 0-2.4.8-4.2.8S9.2 4.2 7.6 4.2Z" fill="#FFFFFF"/><path class="d" d="M7.6 7.4a2 2 0 0 1 1.6-1.4" stroke="#BFDBFE"/></svg></span>
-                <span class="text-sm font-black text-slate-800 whitespace-nowrap" data-i18n="game.timer">刷牙洗手</span>
+                <span class="min-w-0 break-keep text-sm font-black text-slate-800 leading-tight" data-i18n="game.timer">刷牙洗手</span>
               </button>
             </div>
             <button type="button" onclick="openStoryHouse()" class="w-full flex items-center gap-2 bg-white border-2 border-violet-200 rounded-2xl p-2 text-left tap-bounce">
@@ -6063,7 +6090,7 @@ video {
           <h4 class="text-base font-black text-slate-800 flex items-center gap-2">
             <svg class="sticker sticker-sm w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#6B4A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="4.5" width="15" height="17" rx="2.2" fill="#FBBF24"/><rect x="7" y="7.2" width="10" height="12" rx="1" fill="#FFFFFF"/><rect x="9" y="3" width="6" height="3.4" rx="1.2" fill="#A78BFA"/><path class="d" d="M9.3 11h5.4M9.3 13.8h5.4M9.3 16.6h3.4"/></svg> <span data-i18n="cal.weekOverviewTitle">本週生活與餐點總覽</span>
           </h4>
-          <div class="flex items-center gap-3 shrink-0 whitespace-nowrap">
+          <div class="flex items-center flex-wrap gap-x-3 gap-y-2">
             <button type="button" onclick="printWeekMenu()" id="btnPrintWeekMenu" class="text-xs text-slate-600 font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 tap-bounce flex items-center gap-1 cursor-pointer">
               <span>🖨️</span> <span data-i18n="cal.printWeekMenu">列印本週菜單</span>
             </button>
@@ -7899,8 +7926,23 @@ video {
           <div class="min-w-0"><div class="text-xs font-bold text-violet-800" data-i18n="story.nowPlaying">正在播放</div><div id="storyNowTitle" class="text-base font-black text-slate-800 break-words"></div></div>
         </div>
         <audio id="storyAudio" controls preload="none" class="w-full"></audio>
+        <div id="storyStepRow" class="hidden flex items-center justify-between gap-2 flex-wrap">
+          <button type="button" id="storyPrev" onclick="storyStep(-1)" data-i18n="story.prev" class="px-3 py-1.5 rounded-full bg-white border border-violet-300 text-violet-900 text-xs font-black tap-bounce tap-min disabled:opacity-40">上一則</button>
+          <span id="storyPos" class="text-xs font-bold text-slate-700"></span>
+          <button type="button" id="storyNext" onclick="storyStep(1)" data-i18n="story.next" class="px-3 py-1.5 rounded-full bg-white border border-violet-300 text-violet-900 text-xs font-black tap-bounce tap-min disabled:opacity-40">下一則</button>
+        </div>
         <div id="storyNowCredit"></div>
       </div>
+      <section id="storyQueue" class="hidden rounded-2xl bg-white border-2 border-violet-200 p-3 space-y-2" aria-labelledby="storyQueueTitle">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 id="storyQueueTitle" class="m-0 text-sm font-black text-slate-800"></h3>
+          <span class="flex items-center gap-2">
+            <button type="button" onclick="storyStart()" data-i18n="story.start" class="px-3 py-1.5 rounded-full bg-violet-700 hover:bg-violet-800 text-white text-xs font-black tap-bounce tap-min disabled:opacity-40">依序播放</button>
+            <button type="button" onclick="storyClear()" data-i18n="story.clear" class="px-3 py-1.5 rounded-full bg-white border border-violet-300 text-violet-900 text-xs font-black tap-bounce tap-min disabled:opacity-40">清空</button>
+          </span>
+        </div>
+        <ul id="storyQueueList" class="list-none m-0 p-0 space-y-1 max-h-44 overflow-y-auto"></ul>
+      </section>
       <div id="storyBody" class="space-y-5"></div>
     </div>
   </div>
@@ -8289,7 +8331,9 @@ video {
           title: '故事屋',
           open: '聽故事、英文小耳朵、更多好故事',
           tabs: '故事類別', tabZh: '華語故事', tabEn: '英文小耳朵', tabMore: '更多好故事',
-          zhTitle: '點「播放」直接聽',
+          queue: '播放列表（{n} 則）', start: '依序播放', clear: '清空', remove: '移除', addTo: '加入播放列表', addAll: '全部加入', pos: '第 {i}／{n} 則', prev: '上一則', next: '下一則',
+          queueDone: '播放列表播完了！', skipped: '這則暫時播不出來，先跳過',
+          zhTitle: '點「播放」直接聽，或按「＋」加入播放列表',
           esTitle: '英文短故事（適合初學）',
           enTitle: '伊索寓言（比較長）',
           enNote: '英文朗讀，每段約 4～7 分鐘，有好幾則寓言',
@@ -8810,7 +8854,9 @@ video {
           title: 'Story house',
           open: 'Stories, English fables and more',
           tabs: 'Story types', tabZh: 'Mandarin', tabEn: 'English', tabMore: 'More stories',
-          zhTitle: 'Tap Play to listen',
+          queue: 'Playlist ({n})', start: 'Play in order', clear: 'Clear', remove: 'Remove', addTo: 'Add to playlist', addAll: 'Add all', pos: '{i} of {n}', prev: 'Previous', next: 'Next',
+          queueDone: 'The playlist is finished!', skipped: 'This story cannot play now, skipping',
+          zhTitle: 'Tap Play to listen, or + to add to the playlist',
           esTitle: 'Short English stories (easy)',
           enTitle: 'Aesop fables (longer)',
           enNote: 'Read in English, about 4 to 7 minutes each, with several fables',
@@ -12977,15 +13023,15 @@ video {
       monthEvents.forEach(ev => {
         const isNobelA = (ev.target || '').includes('諾貝爾A班') || (ev.target || '').includes('諾貝爾 A') || (ev.target || '').includes('諾A');
         timeline.innerHTML += `
-          <div class="p-3 rounded-2xl bg-slate-50 hover:bg-peach-50 border border-slate-100 transition-colors flex items-center justify-between gap-3 cursor-pointer" tabindex="0" role="button" onclick="onDateClicked('${jsq(normalizeDate(ev.date))}')">
-            <div class="flex items-center gap-3">
+          <div class="p-3 max-[359px]:p-2 rounded-2xl bg-slate-50 hover:bg-peach-50 border border-slate-100 transition-colors flex items-center justify-between gap-3 max-[359px]:gap-2 cursor-pointer" tabindex="0" role="button" onclick="onDateClicked('${jsq(normalizeDate(ev.date))}')">
+            <div class="flex items-center gap-3 max-[359px]:gap-2 min-w-0">
               <div class="w-14 text-center shrink-0">
                 <div class="text-xs font-mono font-bold text-peach-600">${esc(normalizeDate(ev.date).slice(5))}</div>
                 ${ev.endDate ? `<div class="text-[0.6875rem] text-slate-500">${isEn ? 'To ' : '至'}${esc(normalizeDate(ev.endDate).slice(5))}</div>` : ''}
               </div>
-              <div>
+              <div class="min-w-0 break-words">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-xs font-bold ${isNobelA ? 'text-peach-600' : 'text-slate-800'}">${esc(tx(ev.title))}</span>
+                  <span class="min-w-0 text-xs font-bold ${isNobelA ? 'text-peach-600' : 'text-slate-800'}">${esc(tx(ev.title))}</span>
                   ${eventMinorBadgeHtml(ev)}
                   <div class="inline-flex items-center gap-1 flex-wrap">
                     ${renderTargetBadges(ev.target, 'sm')}
@@ -12994,7 +13040,7 @@ video {
                 <div class="text-xs text-slate-500 mt-0.5">${esc(tx(ev.description || ev.timeLocation)) || (isEn ? 'Wonderful Learning Experience' : '精彩生活體驗')}</div>
               </div>
             </div>
-            <span class="text-xs font-bold text-slate-500">${isEn ? 'View ➔' : '點此查看 ➔'}</span>
+            <span class="shrink-0 text-xs font-bold text-slate-500">${isEn ? 'View ➔' : '點此查看 ➔'}</span>
           </div>
         `;
       });
@@ -20831,7 +20877,7 @@ video {
           '<div class="p-2 flex-1 flex flex-wrap items-center justify-between gap-2"><span class="text-sm font-black text-slate-800 break-words min-w-0">' + esc(name) + (sub ? '<span class="block text-xs font-bold text-slate-600">' + esc(sub) + '</span>' : '') + '</span>' + storyPlayBtn(kind, i, name) + '</div></div>';
       }).join('') + '</div>';
     }
-    function storyPlayBtn(kind, i, label) { return '<button type="button" onclick="playStory(\'' + kind + '\', ' + i + ')" aria-label="' + esc(t('story.play') + '：' + label) + '" class="shrink-0 px-3 py-1.5 rounded-full bg-violet-700 hover:bg-violet-800 text-white text-xs font-black tap-bounce tap-min">' + esc(t('story.play')) + '</button>'; }
+    function storyPlayBtn(kind, i, label) { const item = (kind === 'en' ? STORY_AESOP : STORY_ZH)[i], key = kind + ':' + (item.id || item.n); return '<span class="min-w-0 inline-flex flex-wrap items-center gap-1.5"><button type="button" data-story-add="' + key + '" data-label="' + esc(label) + '" onclick="storyToggle(\'' + key + '\')" aria-pressed="false" class="tap-min"></button>' + '<button type="button" onclick="playStory(\'' + kind + '\', ' + i + ')" aria-label="' + esc(t('story.play') + '：' + label) + '" class="px-3 py-1.5 rounded-full bg-violet-700 hover:bg-violet-800 text-white text-xs font-black tap-bounce tap-min">' + esc(t('story.play')) + '</button></span>'; }
     function renderStoryHouse() {
       const body = document.getElementById('storyBody');
       if (!body) return;
@@ -20841,11 +20887,11 @@ video {
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
         b.className = 'shrink-0 whitespace-nowrap min-h-[44px] px-4 rounded-full border-2 text-sm font-black tap-bounce ' + (on ? 'bg-violet-700 border-violet-700 text-white' : 'bg-white border-violet-200 text-violet-900 hover:bg-violet-50');
       });
-      const head = function(title, note) { return '<h3 class="m-0 mb-1 text-sm font-black text-slate-800">' + esc(title) + '</h3>' + (note ? '<p class="m-0 mb-2 text-xs text-slate-600">' + esc(note) + '</p>' : ''); };
+      const head = function(title, note, all) { return '<div class="mb-2 flex items-center justify-between gap-2 flex-wrap"><h3 class="m-0 text-sm font-black text-slate-800">' + esc(title) + '</h3>' + (all ? '<button type="button" onclick="storyAddAll(\'' + all + '\')" class="px-3 py-1 rounded-full bg-white border border-violet-300 text-violet-900 text-xs font-black tap-bounce tap-min">' + esc(t('story.addAll')) + '</button>' : '') + '</div>' + (note ? '<p class="m-0 mb-2 text-xs text-slate-600">' + esc(note) + '</p>' : ''); };
       let h = '';
-      if (tab === 'zh') h = '<section>' + head(t('story.zhTitle'), '') + storyGrid('zh') + '</section>';
+      if (tab === 'zh') h = '<section>' + head(t('story.zhTitle'), '', 'zh') + storyGrid('zh') + '</section>';
       else if (tab === 'en') {
-        h = '<section>' + head(t('story.esTitle'), '') + storyGrid('es') + '</section><section>' + head(t('story.enTitle'), t('story.enNote')) + '<ul class="list-none m-0 p-0 space-y-2">';
+        h = '<section>' + head(t('story.esTitle'), '', 'es') + storyGrid('es') + '</section><section>' + head(t('story.enTitle'), t('story.enNote'), 'en') + '<ul class="list-none m-0 p-0 space-y-2">';
         STORY_AESOP.forEach(function(s, i) {
           const name = en ? s.en : s.zh;
           h += '<li class="flex items-center gap-2 rounded-2xl bg-white border-2 border-violet-100 p-2"><span class="shrink-0" aria-hidden="true">' + stickerSvg('headphones', 'w-7 h-7') + '</span><span class="flex-1 min-w-0 text-sm font-bold text-slate-800 break-words">' + esc(name) + '<span class="text-xs font-normal text-slate-600">（' + esc(s.len) + '）</span></span>' + storyPlayBtn('en', i, name) + '</li>';
@@ -20861,18 +20907,106 @@ video {
         h += '</div></section>';
       }
       body.innerHTML = h;
+      storySync();
     }
     // 切換類別：正在播放的故事繼續播
     function switchStoryTab(tab) {
       storyState.tab = tab;
       renderStoryHouse();
     }
-    function playStory(kind, i) {
+    // ---------- 播放列表：多選故事、依加入順序播，一則播完自動接下一則（只留在這次開啟網站期間） ----------
+    // 編號：zh:0008 華語、es:0008 英文短故事、en:32 伊索寓言。pos＝列表中目前播到第幾則
+    const storyQ = { list: [], pos: -1, cur: '', on: false };
+    function storyFind(key) {
+      const p = String(key).split(':'), src = p[0] === 'en' ? STORY_AESOP : (p[0] === 'zh' || p[0] === 'es') ? STORY_ZH : [];
+      const i = src.findIndex(function(s) { return (s.id || s.n) === p[1]; });
+      return i < 0 ? null : { kind: p[0], i: i, item: src[i] };
+    }
+    function storyName(kind, item) {
+      return state.lang === 'en' || kind === 'es' ? item.en : item.zh;
+    }
+    function storyToggle(key) {
+      const i = storyQ.list.indexOf(key);
+      if (i < 0) { if (storyFind(key)) storyQ.list.push(key); }
+      else {
+        storyQ.list.splice(i, 1);
+        if (i <= storyQ.pos) storyQ.pos--;   // 前面少一則，位置往前移；移除正在播的那則時，下一則就是它後面那則
+      }
+      storySync();
+    }
+    function storyAddAll(kind) {
+      (kind === 'en' ? STORY_AESOP : STORY_ZH).forEach(function(s) { const key = kind + ':' + (s.id || s.n); if (storyQ.list.indexOf(key) === -1) storyQ.list.push(key); });
+      storySync();
+    }
+    function storyPlayAt(pos) {
+      const f = storyFind(storyQ.list[pos]);
+      if (!f) return;
+      storyQ.on = true; storyQ.pos = pos; storyQ.cur = storyQ.list[pos];
+      playStory(f.kind, f.i, true);
+      storySync();
+    }
+    function storyStart() {
+      storyPlayAt(0);
+    }
+    function storyStep(d) {
+      const n = storyQ.pos + d;
+      if (n >= 0 && n < storyQ.list.length) storyPlayAt(n);
+    }
+    function storyClear() {
+      storyQ.list = []; storyQ.pos = -1; storyQ.cur = ''; storyQ.on = false;
+      storySync();
+    }
+    function storyEnded() {
+      const got = gameAward('story', ''); if (got) showToast(t('story.gotStamp'), '🎉');
+      if (!storyQ.on) return;
+      if (storyQ.pos + 1 < storyQ.list.length) { storyPlayAt(storyQ.pos + 1); return; }
+      storyQ.on = false; storyQ.cur = ''; storyQ.pos = -1;
+      showToast(t('story.queueDone'), '✅');
+      storySync();
+    }
+    // 原網站暫時連不上或改了網址：列表播放時跳過這則
+    function storyFailed() {
+      if (!storyQ.on) return;
+      showToast(t('story.skipped'), '⚠️');
+      if (storyQ.pos + 1 < storyQ.list.length) { storyPlayAt(storyQ.pos + 1); return; }
+      storyQ.on = false; storyQ.cur = '';
+      storySync();
+    }
+    // 只更新按鈕狀態與列表，不重畫故事卡片
+    function storySync() {
+      const n = storyQ.list.length, $ = function(id) { return document.getElementById(id); };
+      document.querySelectorAll('[data-story-add]').forEach(function(b) {
+        const i = storyQ.list.indexOf(b.getAttribute('data-story-add')), on = i >= 0;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.setAttribute('aria-label', t('story.addTo') + '：' + b.getAttribute('data-label'));
+        b.className = 'px-2.5 py-1.5 rounded-full border-2 text-xs font-black tap-bounce tap-min ' + (on ? 'bg-violet-100 border-violet-700 text-violet-900' : 'bg-white border-violet-300 text-violet-900 hover:bg-violet-50');
+        b.textContent = on ? '✓ ' + (i + 1) : '＋';
+      });
+      $('storyQueue').classList.toggle('hidden', n === 0);
+      $('storyQueueTitle').textContent = t('story.queue').replace('{n}', n);
+      const ul = $('storyQueueList'); ul.textContent = '';
+      storyQ.list.forEach(function(key, i) {
+        const f = storyFind(key), now = storyQ.on && storyQ.pos === i && storyQ.cur === key, name = storyName(f.kind, f.item);
+        const li = document.createElement('li'); li.className = 'flex items-center gap-2 rounded-xl px-2 py-1 ' + (now ? 'bg-violet-100' : 'bg-violet-50/60');
+        const tx1 = document.createElement('span'); tx1.className = 'flex-1 min-w-0 break-words text-xs text-slate-800 ' + (now ? 'font-black' : 'font-bold'); tx1.textContent = (i + 1) + '. ' + name;
+        if (now) li.setAttribute('aria-current', 'true');
+        const x = document.createElement('button'); x.type = 'button'; x.className = 'shrink-0 w-7 h-7 rounded-full bg-white border border-violet-200 text-slate-700 text-xs font-black tap-min'; x.textContent = '✕';
+        x.setAttribute('aria-label', t('story.remove') + '：' + name);
+        x.onclick = function() { storyToggle(key); const bs = ul.querySelectorAll('button'); (bs[Math.min(i, bs.length - 1)] || document.querySelector('[data-story-tab][aria-pressed="true"]')).focus(); };
+        li.appendChild(tx1); li.appendChild(x); ul.appendChild(li);
+      });
+      const inList = storyQ.on && storyQ.cur !== '';
+      $('storyStepRow').classList.toggle('hidden', !inList);
+      $('storyPos').textContent = inList ? t('story.pos').replace('{i}', storyQ.pos + 1).replace('{n}', n) : '';
+      $('storyPrev').disabled = storyQ.pos <= 0; $('storyNext').disabled = storyQ.pos + 1 >= n;
+    }
+    function playStory(kind, i, fromQueue) {
+      if (!fromQueue) { storyQ.on = false; storyQ.cur = ''; }
       const item = (kind === 'en' ? STORY_AESOP : STORY_ZH)[i];
       const audio = document.getElementById('storyAudio');
       if (!item || !audio) return;
       try { speechStop(); } catch (e) {}
-      const name = state.lang === 'en' || kind === 'es' ? item.en : item.zh;
+      const name = storyName(kind, item);
       audio.src = kind === 'es' ? item.mp3en : item.mp3;
       document.getElementById('storyNowTitle').textContent = name;
       const cv = document.getElementById('storyNowCover');
@@ -20881,7 +21015,7 @@ video {
       const box = document.getElementById('storyNow');
       box.classList.remove('hidden');
       try { const pr = audio.play(); if (pr && pr.catch) pr.catch(function() {}); } catch (e) {}
-      try { box.scrollIntoView({ behavior: smoothBehavior(), block: 'nearest' }); } catch (e) {}
+      if (!fromQueue) { try { box.scrollIntoView({ behavior: smoothBehavior(), block: 'nearest' }); } catch (e) {} storySync(); }
     }
     function openStoryHouse() {
       const m = document.getElementById('storyModal');
@@ -22098,7 +22232,7 @@ video {
       }
     }
     try { document.documentElement.classList.toggle('can-speak', speechSupported()); } catch (e) {}
-    try { document.getElementById('storyAudio').addEventListener('ended', function() { const got = gameAward('story', ''); if (got) showToast(t('story.gotStamp'), '🎉'); }); } catch (e) {}
+    try { document.getElementById('storyAudio').addEventListener('ended', storyEnded); document.getElementById('storyAudio').addEventListener('error', storyFailed); } catch (e) {}
     initDialogFocus();
     startControlNames();
     startStickerize();
