@@ -499,6 +499,33 @@ const htmlContent = `<!DOCTYPE html>
     @media (prefers-reduced-motion: reduce) {
       .stamp-pop { animation: none; }
     }
+    /* 全站可愛化（2026-12-25）：手機上子頁面標題縮成一列、篩選標籤一排可橫向滑動 */
+    @media (max-width: 639px) {
+      .page-head { padding: 0.75rem 1rem !important; flex-direction: row !important; align-items: center !important; gap: 0.5rem !important; }
+      .page-head p { display: none; }
+      .page-head .head-btn-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .pill-row { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
+      .pill-row::-webkit-scrollbar { display: none; }
+      .pill-row > * { flex-shrink: 0; }
+    }
+    /* 桃子陪你逛：空狀態由可愛臉桃子說話 */
+    .peach-empty-bubble { background: #FFFFFF; border: 2px solid #E6D3B3; border-radius: 1.1rem; }
+    .peach-empty-sub { line-height: 1.5; }
+    @keyframes peach-wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+    .peach-wave { animation: peach-wave 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+    @media (prefers-reduced-motion: reduce) {
+      .peach-wave { animation: none; }
+    }
+    /* 主題活動「小朋友看」：藏起課程目標表格，主題一句話放大、照片兩欄大圖 */
+    .theme-view-btn { color: #475569; }
+    .theme-view-btn[aria-pressed="true"] { background: #BF3345; color: #FFFFFF; }
+    .themes-kid .theme-goals { display: none; }
+    .themes-kid .theme-concept-label { display: none; }
+    .themes-kid .theme-concept-text { font-size: 1.15rem; font-weight: 800; color: #4A3B2A; background: #FFF6E3; border: 2px solid #E9C99A; border-radius: 1rem; padding: 0.6rem 0.9rem; }
+    .themes-kid .theme-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .themes-kid .theme-photos > div { border-radius: 1.1rem; }
+    /* 手機底部導覽列：目前頁面的圖示有桃色底 */
+    .mnav-btn[aria-current="page"] .mnav-icon { background: #FFE4DE; border-radius: 9999px; padding: 0.1rem 0.7rem; box-sizing: content-box; }
     /* 小按鈕的點擊範圍至少 24×24px（2.5.8） */
     .tap-min { min-height: 24px; min-width: 24px; }
     .aspect-square {
@@ -767,7 +794,10 @@ const htmlContent = `<!DOCTYPE html>
       <div id="forestHome" class="skel-data forest-home rounded-3xl p-3 sm:p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <span class="text-sm font-black text-amber-900" data-i18n="forest.title">桃子森林</span>
-          <button type="button" id="forestSimpleBtn" onclick="forestToggleSimple()" aria-pressed="false" data-i18n="forest.simple" class="text-xs font-bold text-amber-900 bg-white hover:bg-amber-50 border border-amber-300 px-3 py-1.5 rounded-full tap-bounce tap-min">簡潔模式</button>
+          <span class="flex items-center gap-1.5">
+            <button type="button" id="soundToggleBtn" onclick="toggleSound()" aria-pressed="false" class="text-xs font-bold text-amber-900 bg-white hover:bg-amber-50 border border-amber-300 px-3 py-1.5 rounded-full tap-bounce tap-min">音效：關</button>
+            <button type="button" id="forestSimpleBtn" onclick="forestToggleSimple()" aria-pressed="false" data-i18n="forest.simple" class="text-xs font-bold text-amber-900 bg-white hover:bg-amber-50 border border-amber-300 px-3 py-1.5 rounded-full tap-bounce tap-min">簡潔模式</button>
+          </span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div class="space-y-3">
@@ -1145,7 +1175,7 @@ const htmlContent = `<!DOCTYPE html>
     <!-- ==================== TAB 2: 活動影像相簿 (ALBUMS) ==================== -->
     <section id="tabContent-albums" class="space-y-6 hidden">
       <!-- 相簿區抬頭 -->
-      <div class="relative isolate overflow-hidden bg-gradient-to-r from-teal-50 via-sky-50 to-rose-50 p-5 rounded-3xl border border-teal-200/70 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="page-head relative isolate overflow-hidden bg-gradient-to-r from-teal-50 via-sky-50 to-rose-50 p-5 rounded-3xl border border-teal-200/70 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div class="festival-shadow" aria-hidden="true"></div>
         <div>
           <div class="flex items-center gap-2">
@@ -1161,7 +1191,7 @@ const htmlContent = `<!DOCTYPE html>
             <span>📂</span> <span data-i18n="albums.browseDrive">開啟 Google Drive 相簿</span>
           </a>
           <button onclick="refreshAlbums()" class="px-3 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700 shadow-sm tap-bounce flex items-center gap-1">
-            <span>🔄</span> <span data-i18n="albums.refreshBtn">重新整理</span>
+            <span>🔄</span> <span class="head-btn-text" data-i18n="albums.refreshBtn">重新整理</span>
           </button>
         </div>
       </div>
@@ -1178,7 +1208,7 @@ const htmlContent = `<!DOCTYPE html>
         </div>
 
         <!-- 活動類別氣泡按鈕（支援複選，預設全部） -->
-        <div id="albumCategoryPills" class="flex flex-wrap items-center gap-2 pt-0.5">
+        <div id="albumCategoryPills" class="pill-row flex flex-wrap items-center gap-2 pt-0.5">
           <!-- 由 JS 動態產生氣泡按鈕 -->
         </div>
 
@@ -1216,7 +1246,7 @@ const htmlContent = `<!DOCTYPE html>
     <!-- ==================== TAB: 唱跳音符 (SONGS) ==================== -->
     <section id="tabContent-songs" class="space-y-6 hidden">
       <!-- 唱跳音符抬頭 -->
-      <div class="relative isolate overflow-hidden bg-gradient-to-r from-pink-50 via-fuchsia-50 to-violet-50 p-5 rounded-3xl border border-fuchsia-200/70 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="page-head relative isolate overflow-hidden bg-gradient-to-r from-pink-50 via-fuchsia-50 to-violet-50 p-5 rounded-3xl border border-fuchsia-200/70 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div class="festival-shadow" aria-hidden="true"></div>
         <div>
           <div class="flex items-center gap-2">
@@ -1232,7 +1262,7 @@ const htmlContent = `<!DOCTYPE html>
             <span>📂</span> <span data-i18n="songs.browseDrive">開啟 Google Drive 音樂資料夾</span>
           </a>
           <button onclick="refreshSongs()" class="px-3 py-2 rounded-xl bg-fuchsia-600 text-white text-xs font-bold hover:bg-fuchsia-700 shadow-sm tap-bounce flex items-center gap-1">
-            <span>🔄</span> <span data-i18n="songs.refreshBtn">重新整理</span>
+            <span>🔄</span> <span class="head-btn-text" data-i18n="songs.refreshBtn">重新整理</span>
           </button>
         </div>
       </div>
@@ -1248,7 +1278,7 @@ const htmlContent = `<!DOCTYPE html>
         </div>
 
         <!-- 類別膠囊按鈕（可複選，預設全部） -->
-        <div id="songCategoryPills" class="flex flex-wrap items-center gap-2 pt-0.5">
+        <div id="songCategoryPills" class="pill-row flex flex-wrap items-center gap-2 pt-0.5">
           <!-- 由 JS 動態產生 -->
         </div>
 
@@ -1301,11 +1331,15 @@ const htmlContent = `<!DOCTYPE html>
           </p>
         </div>
         
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-2">
           <select id="themeSemesterFilter" aria-label="篩選學期" onchange="filterThemes()" class="bg-white border border-slate-200 text-slate-700 text-sm font-bold rounded-xl px-3 py-2 outline-none focus:border-rose-300 focus:ring-2 focus:ring-rose-100 transition-all cursor-pointer shadow-sm">
             <option value="all" data-i18n="themes.allSemesters">全部學期</option>
           </select>
-          <button onclick="toggleAllThemeCards()" id="toggleAllThemesBtn" class="bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-800 text-sm font-bold rounded-xl px-3 py-2 transition-all tap-bounce shadow-sm flex items-center gap-1">
+          <div id="themeViewToggle" role="group" aria-label="主題活動的看法" data-i18n-aria="themes.viewLabel" class="flex rounded-xl bg-white border border-slate-200 p-0.5 shadow-sm">
+            <button type="button" data-theme-view="kid" onclick="setThemeView('kid')" aria-pressed="true" data-i18n="themes.viewKid" class="theme-view-btn px-3 py-1.5 rounded-lg text-sm font-bold whitespace-nowrap tap-bounce">小朋友看</button>
+            <button type="button" data-theme-view="parent" onclick="setThemeView('parent')" aria-pressed="false" data-i18n="themes.viewParent" class="theme-view-btn px-3 py-1.5 rounded-lg text-sm font-bold whitespace-nowrap tap-bounce">家長看</button>
+          </div>
+          <button onclick="toggleAllThemeCards()" id="toggleAllThemesBtn" class="whitespace-nowrap bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-800 text-sm font-bold rounded-xl px-3 py-2 transition-all tap-bounce shadow-sm flex items-center gap-1">
             <span id="toggleAllThemesIcon">➕</span>
             <span id="toggleAllThemesText" data-i18n="themes.expandAll">全部展開</span>
           </button>
@@ -1314,13 +1348,14 @@ const htmlContent = `<!DOCTYPE html>
 
       <!-- 列表容器 -->
       ${skelTextList(3, 'border-amber-100')}
+      <p id="themeKidHint" data-i18n="themes.kidHint" class="skel-data -mt-3 text-xs font-bold text-amber-900">現在是「小朋友看」：只有照片和一句話。想看課程目標，請按「家長看」。</p>
       <div id="themesList" class="skel-data flex flex-col gap-4">
         <!-- JS 生成的主題卡片會在這裡 -->
       </div>
       
       <!-- 空狀態 -->
       <div id="themesEmptyState" class="skel-data hidden flex flex-col items-center justify-center py-16 bg-white/50 backdrop-blur rounded-3xl border border-slate-200 border-dashed">
-        <div class="mb-3 opacity-50 grayscale" aria-hidden="true">${stickerSvg('books', 'w-14 h-14')}</div>
+        <div class="mb-3 peach-wave" aria-hidden="true">${stickerSvg('peachFace', 'w-16 h-16')}</div>
         <p data-i18n="themes.empty" class="text-slate-500 font-bold">目前還沒有主題活動紀錄喔</p>
       </div>
     </section>
@@ -1348,7 +1383,7 @@ const htmlContent = `<!DOCTYPE html>
       <div id="tasksGroups" class="skel-data space-y-6"></div>
 
       <div id="tasksEmptyState" class="skel-data hidden flex flex-col items-center justify-center py-16 bg-white/50 backdrop-blur rounded-3xl border border-slate-200 border-dashed">
-        <div class="mb-3 opacity-50 grayscale" aria-hidden="true">${stickerSvg('target', 'w-14 h-14')}</div>
+        <div class="mb-3 peach-wave" aria-hidden="true">${stickerSvg('peachFace', 'w-16 h-16')}</div>
         <p data-i18n="tasks.empty" class="text-slate-500 font-bold">這學期的任務還在準備中，請稍後再來看看</p>
       </div>
     </section>
@@ -1393,7 +1428,7 @@ const htmlContent = `<!DOCTYPE html>
         </div>
         <div id="trPlanCards" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start"></div>
         <div id="trPlanEmpty" class="hidden flex flex-col items-center justify-center py-16 bg-white/50 rounded-3xl border border-slate-200 border-dashed">
-          <div class="mb-3 opacity-50 grayscale" aria-hidden="true">${stickerSvg('bag', 'w-14 h-14')}</div>
+          <div class="mb-3 peach-wave" aria-hidden="true">${stickerSvg('peachFace', 'w-16 h-16')}</div>
           <p data-i18n="transition.planEmpty" class="text-slate-500 font-bold">銜接計畫還在準備中，請稍後再來看看</p>
         </div>
       </div>
@@ -1401,7 +1436,7 @@ const htmlContent = `<!DOCTYPE html>
       <div id="trArticleView" class="skel-data hidden space-y-5">
         <div id="trArticleList" class="space-y-5"></div>
         <div id="trArticleEmpty" class="hidden flex flex-col items-center justify-center py-16 bg-white/50 rounded-3xl border border-slate-200 border-dashed">
-          <div class="mb-3 opacity-50 grayscale" aria-hidden="true">${stickerSvg('bookOpen', 'w-14 h-14')}</div>
+          <div class="mb-3 peach-wave" aria-hidden="true">${stickerSvg('peachFace', 'w-16 h-16')}</div>
           <p data-i18n="transition.articleEmpty" class="text-slate-500 font-bold">文章整理中，請稍後再來看看</p>
         </div>
       </div>
@@ -1410,7 +1445,7 @@ const htmlContent = `<!DOCTYPE html>
     <!-- ==================== TAB 3: 常用文件下載 (DOCS) ==================== -->
     <section id="tabContent-docs" class="space-y-6 hidden">
       <!-- 文件區抬頭 -->
-      <div class="relative isolate overflow-hidden bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 p-5 rounded-3xl border border-indigo-200/70 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="page-head relative isolate overflow-hidden bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 p-5 rounded-3xl border border-indigo-200/70 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div class="festival-shadow" aria-hidden="true"></div>
         <div>
           <div class="flex items-center gap-2">
@@ -1427,7 +1462,7 @@ const htmlContent = `<!DOCTYPE html>
 
       <!-- 文件分類與搜尋 -->
       <div class="skel-data bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-1.5 flex-wrap" id="docCategoryPills">
+        <div class="pill-row flex items-center gap-1.5 flex-wrap" id="docCategoryPills">
           <button onclick="filterDocs('全部')" class="doc-cat-btn px-3 py-1 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-xs">全部文件</button>
           <button onclick="filterDocs('保健用藥')" class="doc-cat-btn px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">保健用藥</button>
           <button onclick="filterDocs('學期行事曆')" class="doc-cat-btn px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">學期行事曆</button>
@@ -3286,6 +3321,13 @@ const htmlContent = `<!DOCTYPE html>
           unit: '枚',
           note: '圖章只存在這台手機或電腦，換裝置會重新開始。'
         },
+        sound: {
+          on: '音效：開',
+          off: '音效：關',
+          tile: '音效',
+          tileOn: '（開）',
+          tileOff: '（關）'
+        },
         forest: {
           title: '桃子森林',
           simple: '簡潔模式',
@@ -3397,6 +3439,10 @@ const htmlContent = `<!DOCTYPE html>
           allSemesters: '全部學期',
           expandAll: '全部展開',
           collapseAll: '全部折疊',
+          viewKid: '小朋友看',
+          viewParent: '家長看',
+          viewLabel: '主題活動的看法',
+          kidHint: '現在是「小朋友看」：只有照片和一句話。想看課程目標，請按「家長看」。',
           empty: '目前還沒有主題活動紀錄喔',
           activityGoal: '活動目標',
           courseGoal: '課程目標',
@@ -3715,6 +3761,13 @@ const htmlContent = `<!DOCTYPE html>
           unit: 'stamps',
           note: 'Stamps are saved only on this phone or computer. A new device starts over.'
         },
+        sound: {
+          on: 'Sound: on',
+          off: 'Sound: off',
+          tile: 'Sound',
+          tileOn: ' (on)',
+          tileOff: ' (off)'
+        },
         forest: {
           title: 'Peach Forest',
           simple: 'Simple view',
@@ -3826,6 +3879,10 @@ const htmlContent = `<!DOCTYPE html>
           allSemesters: 'All Semesters',
           expandAll: 'Expand All',
           collapseAll: 'Collapse All',
+          viewKid: 'For kids',
+          viewParent: 'For parents',
+          viewLabel: 'How to view themes',
+          kidHint: 'Kids view shows photos and one sentence. Tap For parents to see the learning goals.',
           empty: 'No theme records found yet',
           activityGoal: 'Activity Goals',
           courseGoal: 'Curriculum Goals',
@@ -8135,13 +8192,7 @@ const htmlContent = `<!DOCTYPE html>
       grid.innerHTML = '';
 
       if (!albums || albums.length === 0) {
-        grid.innerHTML = \`
-          <div class="col-span-full py-12 text-center text-slate-400 space-y-2">
-            <div class="text-4xl">📸</div>
-            <div class="text-sm font-bold">沒有符合條件的活動相簿</div>
-            <div class="text-xs">請嘗試調整關鍵字或活動類別標籤，或點擊「重設」。</div>
-          </div>
-        \`;
+        grid.innerHTML = peachEmptyHtml(state.lang === 'en' ? 'No matching albums' : '沒有符合條件的活動相簿', state.lang === 'en' ? 'Try other keywords or tags, or tap Reset.' : '換個關鍵字或類別試試，或點「重設」喔！', 'col-span-full');
         return;
       }
 
@@ -10255,11 +10306,7 @@ const htmlContent = `<!DOCTYPE html>
         const emptySub = ((state.songs || []).length === 0)
           ? (state.lang === 'en' ? 'Teachers can add songs in the admin panel.' : '請老師於管理後台新增歌曲。')
           : (state.lang === 'en' ? 'Try adjusting keywords or tags, or click Reset.' : '請嘗試調整關鍵字或類別標籤，或點擊「重設」。');
-        container.innerHTML = '<div class="py-12 text-center text-slate-400 space-y-2">' +
-          '<div class="text-4xl">🎵</div>' +
-          '<div class="text-sm font-bold">' + emptyTitle + '</div>' +
-          '<div class="text-xs">' + emptySub + '</div>' +
-          '</div>';
+        container.innerHTML = peachEmptyHtml(emptyTitle, emptySub);
         updateSongsBottomBarUI();
         return;
       }
@@ -14263,7 +14310,7 @@ const htmlContent = `<!DOCTYPE html>
       b.type = 'button';
       b.className = 'mnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 min-w-0 tap-bounce ' + (active ? 'text-peach-600' : 'text-slate-500') + (extra ? ' ' + extra : '');
       if (active) b.setAttribute('aria-current', 'page');
-      const i = iconNode(icon, 'w-[1.4rem] h-[1.4rem]'); i.className += ' text-xl leading-none ' + (active ? '' : 'opacity-80');
+      const i = iconNode(icon, 'mnav-icon w-[1.65rem] h-[1.65rem]'); i.className += ' text-xl leading-none ' + (active ? '' : 'opacity-80');
       const l = document.createElement('span'); l.className = 'text-[11px] font-bold leading-tight max-w-full truncate px-1'; l.textContent = text;
       b.appendChild(i); b.appendChild(l);
       b.onclick = onclick;
@@ -14304,6 +14351,7 @@ const htmlContent = `<!DOCTYPE html>
       });
       tools.appendChild(tile('🔠', t('nav.bigText'), function() { toggleBigText(); closeMobileMore(); }, isBigText()));
       tools.appendChild(tile('🌐', t('nav.langToggle'), function() { closeMobileMore(); toggleLanguage(); }, false));
+      tools.appendChild(tile('bell', t('sound.tile') + (soundOn(localStorage) ? t('sound.tileOn') : t('sound.tileOff')), function() { toggleSound(); closeMobileMore(); }, soundOn(localStorage)));
       const adm = tile('set', t('nav.admin'), function() { closeMobileMore(); switchTab('admin'); }, state.currentTab === 'admin'); adm.setAttribute('data-tab', 'admin'); tools.appendChild(adm);
       try { renderNewDots(); } catch (e) {}
       sheet.classList.remove('hidden');
@@ -14693,6 +14741,7 @@ const htmlContent = `<!DOCTYPE html>
         li.appendChild(b); list.appendChild(li);
       });
       forestSyncSimpleBtn();
+      syncSoundBtn();
       renderStampRow();
     }
     function forestOpenItem(key) {
@@ -14708,6 +14757,7 @@ const htmlContent = `<!DOCTYPE html>
     function forestGo(name) {
       const tg = forestGoTarget(name);
       if (!tg) return;
+      playSound('tap');
       if (tg.tab) { switchTab(tg.tab); window.scrollTo({ top: 0, behavior: smoothBehavior() }); return; }
       const el = document.getElementById(tg.scroll);
       if (el) el.scrollIntoView({ behavior: smoothBehavior(), block: 'start' });
@@ -14834,6 +14884,7 @@ const htmlContent = `<!DOCTYPE html>
       const before = stampMonthItems(data, today.slice(0, 7)).length;
       const r = stampClaim(data, avail, today, Math.random);
       stampsWrite(localStorage, r.data);
+      playSound('stamp');
       renderStampRow();
       openStampBook(r.got, before < STAMP_MONTH_GOAL && stampMonthItems(r.data, today.slice(0, 7)).length >= STAMP_MONTH_GOAL);
     }
@@ -15020,6 +15071,67 @@ const htmlContent = `<!DOCTYPE html>
             '<button type="button" class="px-3 py-1.5 rounded-full bg-white border-2 border-peach-400 text-peach-700 text-xs font-black tap-bounce tap-min" aria-label="' + esc(t('cert.print') + '：' + label) + '" data-cert="' + esc(c.id) + '" onclick="certPrint(this.dataset.cert)">' + esc(t('cert.print')) + '</button>' +
           '</span></li>';
       }).join('') : '<li class="text-sm text-slate-600">' + esc(t('cert.empty')) + '</li>';
+    }
+    // ==================== 全站可愛化（2026-12-25）====================
+    // 桃子陪你逛：沒有資料、找不到結果時，由可愛臉桃子說話
+    function peachEmptyHtml(title, sub, extraCls) {
+      return '<div class="peach-empty ' + (extraCls || '') + ' py-10 flex flex-col items-center gap-3 text-center">' +
+        '<span class="peach-wave" aria-hidden="true">' + stickerSvg('peachFace', 'w-16 h-16') + '</span>' +
+        '<div class="peach-empty-bubble px-4 py-2.5 max-w-sm"><div class="text-sm font-black text-slate-800">' + esc(title) + '</div>' +
+        (sub ? '<div class="peach-empty-sub text-xs text-slate-600 mt-1">' + esc(sub) + '</div>' : '') + '</div></div>';
+    }
+    // 主題活動兩種看法：小朋友看（預設）／家長看；記在這台裝置
+    const THEME_VIEW_KEY = 'nobel_a_theme_view';
+    function themeViewRead(store) {
+      try { return store.getItem(THEME_VIEW_KEY) === 'parent' ? 'parent' : 'kid'; } catch (e) { return 'kid'; }
+    }
+    function setThemeView(v, noSave) {
+      v = v === 'parent' ? 'parent' : 'kid';
+      const list = document.getElementById('themesList');
+      if (list) list.classList.toggle('themes-kid', v === 'kid');
+      document.querySelectorAll('[data-theme-view]').forEach(function(b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-view') === v ? 'true' : 'false'); });
+      const hint = document.getElementById('themeKidHint');
+      if (hint) hint.classList.toggle('hidden', v !== 'kid');
+      if (!noSave) { try { localStorage.setItem(THEME_VIEW_KEY, v); } catch (e) {} }
+    }
+    // 可愛音效：預設關閉；用瀏覽器內建合成音（不用音檔），失敗就安靜
+    const SOUND_KEY = 'nobel_a_sound';
+    const SOUND_NOTES = { tap: [660], done: [784, 1047], stamp: [523, 659, 784, 1047] };
+    let soundCtx = null;
+    function soundOn(store) {
+      try { return store.getItem(SOUND_KEY) === '1'; } catch (e) { return false; }
+    }
+    function playSound(kind) {
+      if (!soundOn(localStorage)) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        soundCtx = soundCtx || new AC();
+        if (soundCtx.state === 'suspended' && soundCtx.resume) soundCtx.resume();
+        (SOUND_NOTES[kind] || SOUND_NOTES.tap).forEach(function(f, i) {
+          const o = soundCtx.createOscillator(), g = soundCtx.createGain();
+          const t0 = soundCtx.currentTime + i * 0.09;
+          o.type = 'sine'; o.frequency.value = f;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(0.16, t0 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+          o.connect(g); g.connect(soundCtx.destination);
+          o.start(t0); o.stop(t0 + 0.25);
+        });
+      } catch (e) {}
+    }
+    function syncSoundBtn() {
+      const b = document.getElementById('soundToggleBtn');
+      if (!b) return;
+      const on = soundOn(localStorage);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? t('sound.on') : t('sound.off');
+    }
+    function toggleSound() {
+      const on = !soundOn(localStorage);
+      try { localStorage.setItem(SOUND_KEY, on ? '1' : '0'); } catch (e) {}
+      syncSoundBtn();
+      if (on) playSound('tap');
     }
     // ==================== 後台「待辦提醒」====================
     function renderAdminReminders() {
@@ -15580,6 +15692,7 @@ const htmlContent = `<!DOCTYPE html>
         const list = (state.semesterTasks || []).filter(function(x) { return x.semester === tk.semester; });
         return list.length > 0 && list.every(function(x) { return !!d[taskKey(x)]; });
       })();
+      if (on) playSound('done');
       if (semesterAllDone) showToast(t('cert.semToast'), '🎉');
       else if (on) showToast(t('tasks.doneToast'), '🎉');
     }
@@ -15620,7 +15733,7 @@ const htmlContent = `<!DOCTYPE html>
         let goalsHtml = '';
         if (theme.goals && theme.goals.length > 0) {
           goalsHtml = \`
-            <div class="mt-4 border border-rose-100 rounded-xl overflow-hidden shadow-sm">
+            <div class="theme-goals mt-4 border border-rose-100 rounded-xl overflow-hidden shadow-sm">
               <table class="w-full text-sm text-left text-slate-600 bg-white">
                 <thead class="text-xs text-slate-700 bg-rose-50/50">
                   <tr>
@@ -15644,7 +15757,7 @@ const htmlContent = `<!DOCTYPE html>
         let imagesHtml = '';
         if (photosList.length > 0) {
           imagesHtml = \`
-            <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="theme-photos mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3">
               \${photosList.map(url => {
                 const thumb = getPhotoDisplayUrl(url, false);
                 return thumb ? \`
@@ -15684,8 +15797,8 @@ const htmlContent = `<!DOCTYPE html>
             <!-- 卡片內容區 -->
             <div id="theme-content-\${esc(theme.id)}" class="theme-card-content p-4 border-t border-slate-100 \${isExpanded ? '' : 'hidden'}">
               <div class="mb-2">
-                <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">\${state.lang === 'en' ? 'Theme Concept' : '主題概念'}</h4>
-                <div class="text-slate-700 text-sm leading-relaxed whitespace-pre-wrap font-medium">\${themeConcept ? songEsc(themeConcept) : (state.lang === 'en' ? 'None' : '無')}</div>
+                <h4 class="theme-concept-label text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">\${state.lang === 'en' ? 'Theme Concept' : '主題概念'}</h4>
+                <div class="theme-concept-text text-slate-700 text-sm leading-relaxed whitespace-pre-wrap font-medium">\${themeConcept ? songEsc(themeConcept) : (state.lang === 'en' ? 'None' : '無')}</div>
               </div>
               \${goalsHtml}
               \${imagesHtml}
@@ -15697,6 +15810,7 @@ const htmlContent = `<!DOCTYPE html>
         if (!nextTheme || nextTheme.semester !== theme.semester) html += themeOverviewHtml(theme.semester);
       });
       listEl.innerHTML = html;
+      setThemeView(themeViewRead(localStorage), true);
       
       // Update global expand state tracking to match reality (everything expanded initially)
       allThemesExpanded = true;

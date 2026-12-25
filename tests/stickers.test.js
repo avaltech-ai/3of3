@@ -91,8 +91,8 @@ ok(html.indexOf(LIB.meal, html.indexOf('data-i18n="cal.todayEventsTitle"')) > 0,
   ok(a > 0 && seg.indexOf(LIB[key]) > 0 && !/<span class="(text-2xl|text-rose-500)">[\u{1F300}-\u{1FAFF}]/u.test(seg), id + ' 頁面標題：用「' + key + '」圖示');
 });
 ok(/id="trViewBtn-plan"[^>]*>[\s\S]{0,300}?<svg/.test(html) && /id="trViewBtn-article"[^>]*>[\s\S]{0,300}?<svg/.test(html), '幼小銜接「銜接計畫／為什麼重要」切換鈕用圖示');
-const emptyBig = html.match(/<div class="mb-3 opacity-50 grayscale[^>]*>\s*<svg/g) || [];
-ok(emptyBig.length >= 4, '四個空白提示（主題、任務、銜接、文章）的大圖示改成貼紙（' + emptyBig.length + ' 個）');
+const emptyBig = html.match(/<div class="mb-3 peach-wave[^>]*>\s*<svg/g) || [];
+ok(emptyBig.length >= 4, '四個空白提示（主題、任務、銜接、文章）的大圖示是貼紙（2026-12-25 全站可愛化改成揮手的桃子；' + emptyBig.length + ' 個）');
 
 console.log('G. 第 2 批：動態產生的地方');
 const trk = /const TR_KIND_META = \{([\s\S]*?)\n    \};/.exec(html);
