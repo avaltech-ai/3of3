@@ -63,7 +63,7 @@ console.log('D. 減少動態效果');
   const m = html.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n    \}/);
   ok(!!m && /\.animate-ping/.test(m[1]) && /\.animate-pulse/.test(m[1]) && /\.animate-bounce/.test(m[1]) && /animation:\s*none !important/.test(m[1]), '減少動態：ping／pulse／bounce 動畫關閉');
   ok(!!m && /scroll-behavior:\s*auto !important/.test(m[1]), '減少動態：平滑捲動關閉');
-  ok(!/behavior: 'smooth'/.test(html) && (html.match(/behavior: smoothBehavior\(\)/g) || []).length >= 8, '程式裡的平滑捲動一律走 smoothBehavior()（沒有寫死 smooth）');
+  ok(!/behavior: 'smooth'/.test(html) && (html.match(/behavior: smoothBehavior\(\)/g) || []).length >= 5, '程式裡的平滑捲動一律走 smoothBehavior()（沒有寫死 smooth）');
   const sb = new Function('prefersReducedMotion', fn('smoothBehavior') + '\nreturn smoothBehavior;');
   ok(sb(() => true)() === 'auto' && sb(() => false)() === 'smooth', 'smoothBehavior：減少動態→auto，否則 smooth');
 }

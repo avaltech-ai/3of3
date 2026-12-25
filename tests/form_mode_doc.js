@@ -29,7 +29,7 @@
   // B. 編輯
   closeDocEditModalNow(); openDocEditModal('D1');
   ok(/正在編輯既有文件「幼兒用藥委託單.pdf」/.test(txt()) && /會修改這筆原本的內容/.test(txt()) && cls($('docModalBox'), 'border-amber-400') && !cls($('docModalBox'), 'border-emerald-200'), '編輯模式：橘色橫幅「正在編輯既有文件「幼兒用藥委託單.pdf」…」、彈窗橘框');
-  ok($('docModalSaveBtn').textContent.trim() === '💾 更新原文件' && vis($('docModalSaveAsNewBtn')) && cls($('docModalSaveBtn'), 'bg-amber-500') && !cls($('docModalSaveBtn'), 'bg-indigo-600') && $('docModal-id').value === 'D1', '編輯模式：「💾 更新原文件」＋「➕ 另存為新文件」，帶入原編號');
+  ok($('docModalSaveBtn').textContent.trim() === '💾 更新原文件' && vis($('docModalSaveAsNewBtn')) && cls($('docModalSaveBtn'), 'bg-amber-700') && !cls($('docModalSaveBtn'), 'bg-indigo-600') && $('docModal-id').value === 'D1', '編輯模式：「💾 更新原文件」＋「➕ 另存為新文件」，帶入原編號');
 
   // C. 沒有變更
   handleSaveDocModal({ preventDefault() {} }); ok(cbs.length === 0 && confirms.length === 0 && /沒有任何變更/.test(toasts[toasts.length - 1]) && open(), '沒改任何東西就更新：提示「沒有任何變更」，不確認、不送出、彈窗維持開著');

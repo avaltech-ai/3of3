@@ -53,9 +53,9 @@ ok(ids(api.getHistorySpotlights([A, S1, S2])) === 'S2,S1', '結束日相同：�
 ok(api.getHistorySpotlights([]).length === 0 && api.getHistorySpotlights(undefined).length === 0 && api.getHistorySpotlights(null).length === 0, '空資料、undefined、null 不出錯');
 
 console.log('D. 目前正在輪播的不重複出現在歷史');
-ok(ids(api.filterActiveSpotlights([B, C])) === 'B,C', '前提：沒有任何進行中的活動時，輪播會退而顯示已啟用的（B、C）');
-ok(ids(api.getHistorySpotlights([B, C])) === '', '→ 這時 B、C 正在輪播，不重複列入歷史');
-ok(ids(api.getHistorySpotlights([B, C, G])) === '', '停用的 G 在這種情況下仍不列入');
+ok(ids(api.filterActiveSpotlights([B, C])) === '', '沒有任何進行中的活動時，輪播是空的（2026-12-25 起不再退回顯示過期焦點）');
+ok(ids(api.getHistorySpotlights([B, C])) === 'B,C', '→ 這時 B、C 列在歷史焦點，家長仍查得到');
+ok(ids(api.getHistorySpotlights([B, C, G])) === 'B,C', '停用的 G 仍不列入');
 ok(ids(api.getHistorySpotlights([A, B, C])) === 'B,C', '有進行中的 A 時，B、C 才是歷史');
 
 console.log('E. 隨日期推進，滿一季的會消失');

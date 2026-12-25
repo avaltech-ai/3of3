@@ -119,7 +119,7 @@
   ok(cards().length === 0 && !$('spotHistEmpty').classList.contains('hidden') && /目前還沒有歷史焦點/.test($('spotHistEmpty').textContent), '沒有歷史資料：顯示「目前還沒有歷史焦點」');
   close();
   state.spotlights = [B, C]; openSpotlightHistory();
-  ok(cards().length === 0 && /目前還沒有歷史焦點/.test($('spotHistEmpty').textContent), '沒有進行中的活動時，輪播退而顯示 B、C → 它們不重複出現在歷史');
+  ok(cards().length === 2, '沒有進行中的活動時，輪播是空的，B、C 列在歷史焦點');
   close();
   state.spotlights = []; openSpotlightHistory(); ok(cards().length === 0 && /目前還沒有歷史焦點/.test($('spotHistEmpty').textContent), '完全沒有焦點活動資料：也不出錯');
   close();

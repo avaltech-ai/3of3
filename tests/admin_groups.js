@@ -28,7 +28,7 @@
     switchAdminSubtab(s);
     const g = adminGroupOf(s);
     ok(same(visibleSubtabs(), ADMIN_SUBTAB_GROUPS[g]) && same(activeGroups(), [g]) && !hidden($('adminPanel-' + s)) &&
-       document.querySelectorAll('.admin-panel:not(.hidden)').length === 1 && $('adminSubtabBtn-' + s).classList.contains('bg-peach-500'),
+       document.querySelectorAll('.admin-panel:not(.hidden)').length === 1 && $('adminSubtabBtn-' + s).classList.contains('bg-peach-600'),
        '切到「' + s + '」：組別「' + g + '」高亮、只顯示該組子頁籤、只顯示這個面板');
   });
 

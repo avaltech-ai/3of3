@@ -33,7 +33,7 @@
   switchAdminSubtab('settings');
   ok(!hidden($('adminPanel-settings')) && !!$('setting-newPassword') && !!$('setting-activityFolderUrl') && !/手機底部導覽列/.test($('adminPanel-settings').textContent), '「密碼與設定」只剩密碼與雲端資料夾，不再混著手機導覽列');
   switchAdminSubtab('siteTitles');
-  ok(!hidden($('adminPanel-siteTitles')) && document.querySelectorAll('.admin-panel:not(.hidden)').length === 1 && $('adminSubtabBtn-siteTitles').classList.contains('bg-peach-500'), '切到「介面標題」：只顯示這個面板、按鈕高亮');
+  ok(!hidden($('adminPanel-siteTitles')) && document.querySelectorAll('.admin-panel:not(.hidden)').length === 1 && $('adminSubtabBtn-siteTitles').classList.contains('bg-peach-600'), '切到「介面標題」：只顯示這個面板、按鈕高亮');
   switchAdminSubtab('translations'); $('adminGroupBtn-system').click(); ok(state.currentAdminSubtab === 'translations' || state.currentAdminSubtab === 'siteTitles', '點「系統」組別：回到系統組（上次停留的子頁籤）');
   switchAdminSubtab('siteTitles');
 

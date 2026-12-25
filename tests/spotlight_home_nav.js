@@ -28,8 +28,9 @@
   const box = $('spotlightContainer'), home = $('tabContent-home');
   const closeAll = () => { try { closeSpotlightModal(); } catch (e) {} try { closeSpotlightHistory(); } catch (e) {} };
   closeAll();
-  home.classList.remove('hidden'); box.scrollIntoView({ block: 'center' });
-  setSlides(['A', 'B', 'C']);
+  home.classList.remove('hidden');
+  setSlides(['A', 'B', 'C']);   // 先有播映中的焦點，卡片才會顯示（2026-12-25 起全部過期時整張收起），再捲過去
+  box.scrollIntoView({ block: 'center' });
 
   // A. 鍵盤
   ok(title() === '標題A' && counter() === '1 / 3', '起始：第 1 張 A（1 / 3）');

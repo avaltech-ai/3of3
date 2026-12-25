@@ -33,7 +33,7 @@
   // B. 編輯既有
   editEventInAdmin('E1');
   ok(/正在編輯既有活動/.test(banner()) && banner().indexOf('十月份幸福廚房') >= 0 && banner().indexOf('2026-10-07') >= 0 && /修改這筆原本的內容/.test(banner()), '編輯模式橫幅：「正在編輯既有活動「十月份幸福廚房」（2026-10-07）…會修改這筆原本的內容」');
-  ok(cls($('eventFormCard'), 'border-amber-400') && !cls($('eventFormCard'), 'border-emerald-200') && cls($('saveEventBtn'), 'bg-amber-500') && !cls($('saveEventBtn'), 'bg-emerald-500'), '編輯模式：卡片與按鈕變橘色、綠色移除');
+  ok(cls($('eventFormCard'), 'border-amber-400') && !cls($('eventFormCard'), 'border-emerald-200') && cls($('saveEventBtn'), 'bg-amber-700') && !cls($('saveEventBtn'), 'bg-emerald-600'), '編輯模式：卡片與按鈕變橘色、綠色移除');
   ok($('saveEventBtn').textContent.trim() === '💾 更新原活動' && vis($('saveEventAsNewBtn')) && vis($('eventFormCancelEditBtn')) && $('saveEventAsNewBtn').textContent.indexOf('另存為新活動') >= 0, '編輯模式：「💾 更新原活動」＋「➕ 另存為新活動」＋「取消編輯」');
   ok($('eventForm-id').value === 'E1' && $('eventForm-title').value === '十月份幸福廚房' && $('eventForm-date').value === '2026-10-07', '表單帶入原活動內容與編號');
   const rows = rowsT(); ok(rows.length === 2 && cls(rows[0], 'bg-amber-50') !== cls(rows[1], 'bg-amber-50'), '列表：只有一筆被標示為編輯中（橘底）');

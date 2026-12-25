@@ -30,7 +30,7 @@
   // B. 編輯
   closeThemeModalNow(); editTheme('T1');
   ok(/正在編輯既有主題活動「我的班級新生活」/.test(txt()) && /會修改這筆原本的內容/.test(txt()) && cls($('themeModalBox'), 'border-amber-400') && !cls($('themeModalBox'), 'border-emerald-200'), '編輯模式：橘色橫幅「正在編輯既有主題活動「我的班級新生活」…」、彈窗橘框');
-  ok($('btnSaveTheme').textContent.trim() === '💾 更新原主題活動' && vis($('btnSaveThemeAsNew')) && cls($('btnSaveTheme'), 'bg-amber-500') && !cls($('btnSaveTheme'), 'bg-rose-500') && $('modalThemeId').value === 'T1' && $('modalThemeName').value === '我的班級新生活', '編輯模式：「💾 更新原主題活動」＋「➕ 另存為新主題活動」，帶入原內容與編號');
+  ok($('btnSaveTheme').textContent.trim() === '💾 更新原主題活動' && vis($('btnSaveThemeAsNew')) && cls($('btnSaveTheme'), 'bg-amber-700') && !cls($('btnSaveTheme'), 'bg-rose-500') && $('modalThemeId').value === 'T1' && $('modalThemeName').value === '我的班級新生活', '編輯模式：「💾 更新原主題活動」＋「➕ 另存為新主題活動」，帶入原內容與編號');
 
   // C. 沒有變更
   saveThemeData(); ok(cbs.length === 0 && confirms.length === 0 && /沒有任何變更/.test(toasts[toasts.length - 1]) && open(), '沒改任何東西就更新：提示「沒有任何變更」，不確認、不送出、彈窗維持開著');

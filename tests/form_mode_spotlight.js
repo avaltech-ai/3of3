@@ -26,12 +26,12 @@
   // A. 新增
   openSpotlightCreateForm();
   ok(vis($('spAdminFormContainer')) && /新增焦點活動：儲存後會建立一筆新的/.test(txt()) && cls($('spAdminFormContainer'), 'border-emerald-200') && $('spBtnSaveLabel').textContent === '新增這筆焦點活動' && !vis($('spBtnSaveAsNew')), '新增模式：綠色橫幅、按鈕「新增這筆焦點活動」、沒有「另存為新」');
-  ok(cls($('spBtnSave'), 'bg-emerald-500') && !cls($('spBtnSave'), 'bg-peach-500'), '儲存鈕變綠色（原本的桃色移除）');
+  ok(cls($('spBtnSave'), 'bg-emerald-600') && !cls($('spBtnSave'), 'bg-peach-500'), '儲存鈕變綠色（原本的桃色移除）');
 
   // B. 編輯
   closeSpotlightForm(); openSpotlightEditForm('S1');
   ok(/正在編輯既有焦點活動「焦點一」/.test(txt()) && /會修改這筆原本的內容/.test(txt()) && cls($('spAdminFormContainer'), 'border-amber-400') && !cls($('spAdminFormContainer'), 'border-emerald-200'), '編輯模式：橘色橫幅「正在編輯既有焦點活動「焦點一」…會修改這筆原本的內容」、卡片橘框');
-  ok($('spBtnSaveLabel').textContent === '更新原焦點活動' && vis($('spBtnSaveAsNew')) && cls($('spBtnSave'), 'bg-amber-500') && $('spForm-id').value === 'S1', '編輯模式：「更新原焦點活動」＋「➕ 另存為新焦點活動」，表單帶入原內容與編號');
+  ok($('spBtnSaveLabel').textContent === '更新原焦點活動' && vis($('spBtnSaveAsNew')) && cls($('spBtnSave'), 'bg-amber-700') && $('spForm-id').value === 'S1', '編輯模式：「更新原焦點活動」＋「➕ 另存為新焦點活動」，表單帶入原內容與編號');
 
   // C. 沒有變更
   saveSpotlightSettings(); ok(cbs.length === 0 && confirms.length === 0 && /沒有任何變更/.test(toasts[toasts.length - 1]), '沒改任何東西就更新：提示「沒有任何變更」，不確認、不送出');

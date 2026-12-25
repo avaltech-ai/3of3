@@ -24,13 +24,13 @@
   reset();
 
   // A. 新增
-  ok(/新增歌曲：儲存後會建立一首新的歌曲/.test(txt()) && cls($('songFormCard'), 'border-emerald-200') && $('songFormSaveBtn').textContent.trim() === '➕ 新增這首歌曲' && cls($('songFormSaveBtn'), 'bg-emerald-500') && !vis($('songFormCancelBtn')), '新增模式：綠色橫幅、按鈕「➕ 新增這首歌曲」、沒有「取消編輯」');
+  ok(/新增歌曲：儲存後會建立一首新的歌曲/.test(txt()) && cls($('songFormCard'), 'border-emerald-200') && $('songFormSaveBtn').textContent.trim() === '➕ 新增這首歌曲' && cls($('songFormSaveBtn'), 'bg-emerald-600') && !vis($('songFormCancelBtn')), '新增模式：綠色橫幅、按鈕「➕ 新增這首歌曲」、沒有「取消編輯」');
   ok(!$('songFormSaveAsNewBtn') && !document.querySelector('#adminPanel-songs button[onclick*="copySong"]'), '歌曲表單沒有「另存為新」與「複製」（音樂檔不能被兩首歌共用）');
 
   // B. 編輯
   editSongInAdmin('SG01');
   ok(/正在編輯既有歌曲「歌一」/.test(txt()) && /會修改這首原本的內容/.test(txt()) && cls($('songFormCard'), 'border-amber-400') && !cls($('songFormCard'), 'border-emerald-200'), '編輯模式：橘色橫幅「正在編輯既有歌曲「歌一」…會修改這首原本的內容」、卡片橘框');
-  ok($('songFormSaveBtn').textContent.trim() === '💾 更新原歌曲' && cls($('songFormSaveBtn'), 'bg-amber-500') && !cls($('songFormSaveBtn'), 'bg-fuchsia-600') && vis($('songFormCancelBtn')) && $('songForm-title').value === '歌一', '編輯模式：「💾 更新原歌曲」、有「取消編輯」，帶入原內容');
+  ok($('songFormSaveBtn').textContent.trim() === '💾 更新原歌曲' && cls($('songFormSaveBtn'), 'bg-amber-700') && !cls($('songFormSaveBtn'), 'bg-fuchsia-600') && vis($('songFormCancelBtn')) && $('songForm-title').value === '歌一', '編輯模式：「💾 更新原歌曲」、有「取消編輯」，帶入原內容');
 
   // C. 沒有變更
   save(); ok(cbs.length === 0 && confirms.length === 0 && /沒有任何變更/.test(toasts[toasts.length - 1]), '沒改任何東西就更新：提示「沒有任何變更」，不確認、不送出');

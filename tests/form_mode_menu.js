@@ -33,7 +33,7 @@
 
   // C. 選到已有菜單的日期
   pick('2026-10-07');
-  ok(/正在編輯 2026-10-07 的既有菜單：按「更新這天菜單」會覆蓋這一天原本的內容/.test(txt()) && cls($('menuFormCard'), 'border-amber-400') && !cls($('menuFormCard'), 'border-emerald-200') && $('saveMenuBtn').textContent.trim() === '💾 更新這天菜單' && cls($('saveMenuBtn'), 'bg-amber-500') && vis($('menuCopyBtn')), '已有菜單的日期：橘色橫幅「正在編輯 2026-10-07 的既有菜單…會覆蓋」、按鈕「💾 更新這天菜單」、出現「📄 複製到其他日期」');
+  ok(/正在編輯 2026-10-07 的既有菜單：按「更新這天菜單」會覆蓋這一天原本的內容/.test(txt()) && cls($('menuFormCard'), 'border-amber-400') && !cls($('menuFormCard'), 'border-emerald-200') && $('saveMenuBtn').textContent.trim() === '💾 更新這天菜單' && cls($('saveMenuBtn'), 'bg-amber-700') && vis($('menuCopyBtn')), '已有菜單的日期：橘色橫幅「正在編輯 2026-10-07 的既有菜單…會覆蓋」、按鈕「💾 更新這天菜單」、出現「📄 複製到其他日期」');
   ok($('menuForm-lunchMain').value === '雞肉' && $('menuForm-morningSnack').value === '饅頭' && /已載入該日菜單/.test(toasts.join('|')), '帶入該日菜單內容並提示「已載入該日菜單」');
 
   // D. 沒有變更
