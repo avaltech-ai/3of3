@@ -18,7 +18,7 @@ console.log('A. 版面位置與結構');
   const tc = html.indexOf('<div id="todayCard"');
   ok(home > 0 && fh > home && fh < tc, '森林首頁在首頁最上面（今天小卡之前）');
   const seg = html.slice(fh, html.indexOf('<!-- /forestHome -->', fh));
-  ok(seg.length > 0 && seg.length < 12000, '森林首頁區塊有結尾標記');
+  ok(seg.length > 0 && seg.length < 20000, '森林首頁區塊有結尾標記');
   ok(/id="forestGreeting"[^>]*aria-live="polite"/.test(seg), '桃子的話：報讀軟體會唸更新（aria-live）');
   ok(/stickerSvg\('peachFace'|class="sticker[^"]*"[^>]*data-sticker="peachFace"|<svg[^>]*class="sticker[^"]*forest-peach/.test(seg) || /forest-peach/.test(seg), '用可愛臉桃子當主角');
   ok(/<h2[^>]*id="forestBoardTitle"[^>]*data-i18n="forest\.boardTitle"[^>]*>森林公告板<\/h2>/.test(seg), '公告板標題（h2，中英）');

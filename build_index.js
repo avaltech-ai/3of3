@@ -541,6 +541,11 @@ const htmlContent = `<!DOCTYPE html>
       .memory-card { animation: none !important; }
       .timer-peach { animation: none; }
     }
+    /* 桃子唸給你聽（2026-12-25）：瀏覽器支援朗讀才顯示按鈕 */
+    .speak-btn { display: none; }
+    .speak-label { white-space: nowrap; }
+    html.can-speak .speak-btn { display: inline-flex; }
+    .speak-btn[aria-pressed="true"] { background: #BF3345 !important; color: #FFFFFF !important; border-color: #BF3345 !important; }
     /* 小按鈕的點擊範圍至少 24×24px（2.5.8） */
     .tap-min { min-height: 24px; min-width: 24px; }
     .aspect-square {
@@ -822,6 +827,7 @@ const htmlContent = `<!DOCTYPE html>
             </div>
             <div class="forest-board relative rounded-2xl px-3.5 pt-4 pb-1.5 mt-2">
               <h2 id="forestBoardTitle" data-i18n="forest.boardTitle" class="absolute -top-3 left-4 m-0 text-xs font-black text-white px-2.5 py-0.5 rounded-lg" style="background:#8A5A2B">森林公告板</h2>
+              <button type="button" class="speak-btn absolute -top-3 right-3 items-center gap-1 text-xs font-black text-amber-900 bg-white border-2 border-amber-300 px-2.5 py-0.5 rounded-full tap-bounce tap-min" data-speak-key="board" onclick="speakBoard()" aria-pressed="false"><span aria-hidden="true">${stickerSvg('speech', 'sticker-sm w-4 h-4')}</span><span class="speak-label" data-i18n="speak.read">唸給我聽</span></button>
               <ul id="forestBoardList" aria-labelledby="forestBoardTitle" class="list-none m-0 p-0"></ul>
             </div>
             <div id="stampRow" class="grid grid-cols-2 gap-2">
@@ -3407,6 +3413,12 @@ const htmlContent = `<!DOCTYPE html>
           w6: '立：指尖在手心搓一搓',
           w7: '腕：搓一搓手腕'
         },
+        speak: {
+          read: '唸給我聽',
+          stop: '停止',
+          events: '活動有',
+          noMenu: '菜單還沒公布'
+        },
         sound: {
           on: '音效：開',
           off: '音效：關',
@@ -3892,6 +3904,12 @@ const htmlContent = `<!DOCTYPE html>
           w5: 'Twist each thumb',
           w6: 'Rub fingertips on your palm',
           w7: 'Rub your wrists'
+        },
+        speak: {
+          read: 'Read to me',
+          stop: 'Stop',
+          events: 'Events',
+          noMenu: 'The menu is not out yet'
         },
         sound: {
           on: 'Sound: on',
@@ -6452,6 +6470,7 @@ const htmlContent = `<!DOCTYPE html>
 
     function switchTab(tabName) {
       if (tabName === 'daily') tabName = 'home';
+      try { speechStop(); } catch (e) {}
       if (state.currentTab && state.currentTab !== tabName) { try { newSinceMarkSeen(state.currentTab); } catch (e) {} }
       if (window.innerWidth < 768 && mobileSidebarOpen) {
         toggleMobileSidebar();
@@ -14697,6 +14716,13 @@ const htmlContent = `<!DOCTYPE html>
         st.style.cssText = 'position:absolute;top:0.5rem;right:0.5rem;width:3.5rem;height:3.5rem;background:url(festival/' + festDay.key + '-sticker.svg) no-repeat center/contain;pointer-events:none';
         panel.appendChild(st);
       }
+      const sp = document.createElement('button'); sp.type = 'button';
+      sp.className = 'speak-btn ml-auto items-center gap-1 text-xs font-bold text-peach-700 bg-white border border-peach-200 px-2 py-0.5 rounded-full tap-bounce tap-min';
+      sp.setAttribute('data-speak-key', 'day:' + key);
+      sp.setAttribute('aria-pressed', SPEAK.key === 'day:' + key ? 'true' : 'false');
+      sp.innerHTML = '<span aria-hidden="true">' + stickerSvg('speech', 'sticker-sm w-4 h-4') + '</span><span class="speak-label">' + esc(SPEAK.key === 'day:' + key ? t('speak.stop') : t('speak.read')) + '</span>';
+      sp.onclick = function() { speakDay(key, label); };
+      head.appendChild(sp);
       panel.appendChild(head);
       const evBox = document.createElement('div'); evBox.className = 'space-y-1.5';
       if (dayEvents.length) {
@@ -15514,6 +15540,87 @@ const htmlContent = `<!DOCTYPE html>
       const kind = timerGame.kind;
       timerGame = null;
       showGameDone(t('game.done'), aw.got, "startTimer('" + kind + "')", "renderGameMenu('timer')");
+    }
+    // ==================== 桃子唸給你聽（2026-12-25）====================
+    // 瀏覽器內建朗讀（Web Speech API）：不用錄音、沒有版權問題。中文用台灣華語聲音、唸慢一點；再按一次停止；換頁時停止。
+    const SPEAK = { key: null };
+    function speechSupported() {
+      return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance !== 'undefined';
+    }
+    function speechClean(s) {
+      return String(s === undefined || s === null ? '' : s).replace(/\\p{Extended_Pictographic}|\\uFE0F|\\u200D/gu, '').replace(/[・／]/g, '，').replace(/([！？。，])\\s*[。，]+/g, '$1').replace(/\\s+/g, ' ').trim();
+    }
+    function speechDateLabel(key, lang) {
+      const p = String(key).split('-'), w = new Date(+p[0], +p[1] - 1, +p[2]).getDay();
+      if (lang === 'en') return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][w] + ', ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+p[1] - 1] + ' ' + (+p[2]);
+      return (+p[1]) + '月' + (+p[2]) + '日，星期' + '日一二三四五六'.charAt(w);
+    }
+    function speechDayText(p) {
+      let s = p.label + '，' + p.date + '。';
+      if (p.events.length) s += t('speak.events') + '：' + p.events.join('、') + '。';
+      else s += (p.offDay ? t('today.holiday') : t('today.noEvent')) + '。';
+      if (!p.offDay) {
+        if (p.hasMenu) {
+          if (p.lunch.length) s += t('today.lunch') + '：' + p.lunch.join('、') + '。';
+          if (p.snacks.length) s += t('today.snack') + '：' + p.snacks.join('、') + '。';
+        } else s += t('speak.noMenu') + '。';
+      }
+      return s;
+    }
+    function speechPickVoice(voices, lang) {
+      const list = (voices || []).filter(function(v) { return v && v.lang; });
+      const norm = function(v) { return String(v.lang).replace('_', '-').toLowerCase(); };
+      const L = String(lang).toLowerCase();
+      const exact = list.filter(function(v) { return norm(v) === L; })[0];
+      if (exact) return exact;
+      if (L.indexOf('zh') === 0) { const hk = list.filter(function(v) { return norm(v) === 'zh-hk'; })[0]; if (hk) return hk; }
+      return list.filter(function(v) { return norm(v).slice(0, 2) === L.slice(0, 2); })[0] || null;
+    }
+    function speakSync(key) {
+      SPEAK.key = key;
+      document.querySelectorAll('[data-speak-key]').forEach(function(b) {
+        const on = b.getAttribute('data-speak-key') === key;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        const l = b.querySelector('.speak-label'); if (l) l.textContent = on ? t('speak.stop') : t('speak.read');
+      });
+    }
+    function speechStop() {
+      if (speechSupported() && SPEAK.key) window.speechSynthesis.cancel();
+      if (SPEAK.key) speakSync(null);
+    }
+    function speakText(key, text) {
+      if (!speechSupported()) return;
+      const synth = window.speechSynthesis;
+      const same = SPEAK.key === key;
+      synth.cancel();
+      speakSync(null);
+      if (same) return;
+      const lang = state.lang === 'en' ? 'en-US' : 'zh-TW';
+      const u = new window.SpeechSynthesisUtterance(speechClean(text));
+      u.lang = lang;
+      const v = speechPickVoice(synth.getVoices ? synth.getVoices() : [], lang);
+      if (v) u.voice = v;
+      u.rate = 0.9;
+      u.onend = u.onerror = function() { if (SPEAK.key === key) speakSync(null); };
+      speakSync(key);
+      synth.speak(u);
+    }
+    function speakBoard() {
+      const g = document.getElementById('forestGreeting');
+      const plan = todayCardPlan(new Date(), state.events || []);
+      const parts = [g ? g.textContent : ''];
+      if (!forestItems.length) parts.push(t('forest.boardEmpty'));
+      forestItems.forEach(function(it) {
+        const when = it.kind === 'today' ? t('today.today') : it.kind === 'next' ? (plan.nextIsTomorrow ? t('today.tomorrow') : t('today.nextSchool')) : t('forest.spot');
+        parts.push(when + '，' + tx(it.title));
+      });
+      speakText('board', parts.join('。'));
+    }
+    function speakDay(key, label) {
+      const events = getEventsForDate(key), menu = getMenuForDate(key), off = isNonSchoolDay(key, state.events || []);
+      const lunch = menu ? [menu.lunchStaple, menu.lunchMain, menu.lunchSide1, menu.lunchSide2, menu.lunchSoup].map(function(v) { return String(v || '').trim(); }).filter(Boolean).map(function(v) { return tx(v); }) : [];
+      const snacks = menu ? [['today.snackMorning', menu.morningSnack], ['today.snackFruit', menu.fruit], ['today.snackAfternoon', menu.afternoonSnack]].filter(function(p) { return String(p[1] || '').trim(); }).map(function(p) { return t(p[0]) + ' ' + tx(p[1]); }) : [];
+      speakText('day:' + key, speechDayText({ label: label, date: speechDateLabel(key, state.lang), events: events.map(function(e) { return tx(e.title); }).filter(Boolean), offDay: off, lunch: lunch, snacks: snacks, hasMenu: !!menu }));
     }
     // ==================== 後台「待辦提醒」====================
     function renderAdminReminders() {
@@ -16705,6 +16812,7 @@ const htmlContent = `<!DOCTYPE html>
         else el.classList.add('hidden');
       }
     }
+    try { document.documentElement.classList.toggle('can-speak', speechSupported()); } catch (e) {}
     initDialogFocus();
     startControlNames();
     startStickerize();
