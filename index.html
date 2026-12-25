@@ -4395,6 +4395,11 @@ video {
   background-color: rgb(191 51 69 / var(--tw-bg-opacity, 1));
 }
 
+.hover\:bg-peach-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(176 48 64 / var(--tw-bg-opacity, 1));
+}
+
 .hover\:bg-rose-100:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(255 228 230 / var(--tw-bg-opacity, 1));
@@ -7632,6 +7637,14 @@ video {
         <h3 id="stampMonthTitle" class="m-0 mb-2 text-sm font-black text-slate-800"></h3>
         <div id="stampMonthGrid" class="grid grid-cols-5 gap-2 justify-items-center"></div>
       </section>
+      <section id="certSection">
+        <h3 class="m-0 mb-2 text-sm font-black text-slate-800" data-i18n="cert.section">我的獎狀</h3>
+        <div id="certNameWrap" class="hidden mb-2">
+          <label for="certName" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="cert.nameLabel">孩子的名字（只存在這台手機或電腦）</label>
+          <input type="text" id="certName" maxlength="12" placeholder="例如：小桃" data-i18n-placeholder="cert.namePlaceholder" oninput="certNameSave(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-peach-500 focus:outline-none">
+        </div>
+        <ul id="certList" class="list-none m-0 p-0 space-y-2"></ul>
+      </section>
       <section>
         <h3 class="m-0 mb-2 text-sm font-black text-slate-800" data-i18n="stamp.special">特別圖章</h3>
         <ul id="stampSpecialList" class="list-none m-0 p-0 space-y-2"></ul>
@@ -7917,6 +7930,28 @@ video {
           adminActive: '管理員已登入',
           logout: '登出',
           syncing: '雲端資料同步中...'
+        },
+        cert: {
+          title: '桃子獎狀',
+          section: '我的獎狀',
+          empty: '一個月集滿 20 枚圖章，或完成這學期全部任務，就能領桃子獎狀！',
+          nameLabel: '孩子的名字（只存在這台手機或電腦）',
+          namePlaceholder: '例如：小桃',
+          defaultName: '桃子森林小探險家',
+          monthLine1: '在 {m}',
+          monthLine2: '集滿了 {n} 枚森林圖章！',
+          monthCheer: '每天都來森林探險，真了不起！',
+          semLine1: '在 {s}',
+          semLine2: '完成了全部 {n} 個學期任務！',
+          semCheer: '和家人一起努力，真棒！',
+          monthItem: '{m}獎狀',
+          semItem: '{s}獎狀',
+          download: '存成圖片',
+          newMonth: '集滿 20 枚了！到下面「我的獎狀」領桃子獎狀',
+          semToast: '全部完成！到圖章冊領學期桃子獎狀',
+          getCert: '領桃子獎狀',
+          issued: '{d} 頒發',
+          saveFail: '圖片做不出來，請換個瀏覽器再試'
         },
         stamp: {
           todayTitle: '今日圖章',
@@ -8319,6 +8354,28 @@ video {
           adminActive: 'Admin Active',
           logout: 'Logout',
           syncing: 'Syncing...'
+        },
+        cert: {
+          title: 'Peach Certificate',
+          section: 'My certificates',
+          empty: 'Collect 20 stamps in a month, or finish all tasks this semester, to get a Peach Certificate!',
+          nameLabel: 'Name of your child (saved only on this phone or computer)',
+          namePlaceholder: 'e.g. Momo',
+          defaultName: 'Little Peach Forest Explorer',
+          monthLine1: 'in {m}',
+          monthLine2: 'collected {n} forest stamps!',
+          monthCheer: 'Exploring the forest every day. Amazing!',
+          semLine1: 'in {s}',
+          semLine2: 'finished all {n} semester tasks!',
+          semCheer: 'Working hard together with family. Great job!',
+          monthItem: '{m} certificate',
+          semItem: '{s} certificate',
+          download: 'Save image',
+          newMonth: '20 stamps collected! Get your Peach Certificate under My certificates below',
+          semToast: 'All done! Get your semester Peach Certificate in the stamp book',
+          getCert: 'Get Peach Certificate',
+          issued: 'Issued {d}',
+          saveFail: 'Could not make the image. Please try another browser.'
         },
         stamp: {
           todayTitle: 'Daily stamp',
@@ -19456,18 +19513,20 @@ video {
       const data = stampsRead(localStorage);
       const avail = stampAvailable(today, getEventsForDate(today), data, festivalOn(today));
       if (!avail.length) { openStampBook(); return; }
+      const before = stampMonthItems(data, today.slice(0, 7)).length;
       const r = stampClaim(data, avail, today, Math.random);
       stampsWrite(localStorage, r.data);
       renderStampRow();
-      openStampBook(r.got);
+      openStampBook(r.got, before < STAMP_MONTH_GOAL && stampMonthItems(r.data, today.slice(0, 7)).length >= STAMP_MONTH_GOAL);
     }
-    function renderStampBook(got) {
+    function renderStampBook(got, newCert) {
       const data = stampsRead(localStorage);
       const ym = getTodayDateStr().slice(0, 7);
       const nb = document.getElementById('stampNewBox');
       if (got && got.length) {
         nb.innerHTML = '<div class="text-sm font-black text-slate-800 mb-2">' + esc(t('stamp.newTitle')) + '</div><div class="flex flex-wrap justify-center gap-4">' +
-          got.map(function(it) { return '<div class="flex flex-col items-center gap-1 w-24"><span class="stamp-pop">' + stampBadgeHtml(it, true) + '</span><span class="text-xs font-bold text-slate-700 break-words text-center">' + esc(stampName(it)) + '</span></div>'; }).join('') + '</div>';
+          got.map(function(it) { return '<div class="flex flex-col items-center gap-1 w-24"><span class="stamp-pop">' + stampBadgeHtml(it, true) + '</span><span class="text-xs font-bold text-slate-700 break-words text-center">' + esc(stampName(it)) + '</span></div>'; }).join('') + '</div>' +
+          (newCert ? '<div class="mt-3 text-sm font-black text-peach-700">' + esc(t('cert.newMonth')) + '</div>' : '');
         nb.classList.remove('hidden');
       } else { nb.innerHTML = ''; nb.classList.add('hidden'); }
       const month = stampMonthItems(data, ym).slice().sort(function(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
@@ -19484,15 +19543,110 @@ video {
       document.getElementById('stampPastMonths').innerHTML = past.length ? past.map(function(p) {
         return '<span class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">' + esc(t('stamp.pastItem').replace('{m}', stampMonthLabel(p.ym)).replace('{n}', p.n)) + '</span>';
       }).join('') : '<span class="text-sm text-slate-600">' + esc(t('stamp.pastEmpty')) + '</span>';
+      renderCertSection();
     }
-    function openStampBook(got) {
-      renderStampBook(got || []);
+    function openStampBook(got, newCert) {
+      renderStampBook(got || [], !!newCert);
       const m = document.getElementById('stampBookModal');
       if (m) m.classList.remove('hidden');
     }
     function closeStampBook() {
       const m = document.getElementById('stampBookModal');
       if (m) m.classList.add('hidden');
+    }
+
+    // ==================== 桃子獎狀（集滿獎勵，2026-12-25）====================
+    // 月獎狀：某個月集滿 20 枚圖章；學期獎狀：某學期的學期任務全部完成。孩子的名字由家長填，只存在這台裝置。
+    // 「存成圖片」：SVG 畫好 → 畫布 → PNG 下載（圖片裡不能載入網路字型，所以用各平台內建的中文字型）。
+    const CERT_NAME_KEY = 'nobel_a_child_name';
+    function certList(data, done, tasks) {
+      const out = [], cnt = Object.create(null);
+      ((data && data.items) || []).forEach(function(x) { const k = String((x && x.date) || '').slice(0, 7); if (k) cnt[k] = (cnt[k] || 0) + 1; });
+      Object.keys(cnt).sort().reverse().forEach(function(k) { if (cnt[k] >= STAMP_MONTH_GOAL) out.push({ id: 'm:' + k, kind: 'month', ym: k, n: cnt[k] }); });
+      const d = done || {}, sems = [], by = Object.create(null);
+      (tasks || []).forEach(function(tk) { const sm = tk && tk.semester; if (!sm) return; if (!by[sm]) { by[sm] = []; sems.push(sm); } by[sm].push(tk); });
+      sems.forEach(function(sm) { if (by[sm].every(function(tk) { return !!d[taskKey(tk)]; })) out.push({ id: 's:' + sm, kind: 'sem', semester: sm, n: by[sm].length }); });
+      return out;
+    }
+    function certNameRead(store) {
+      try { return String(store.getItem(CERT_NAME_KEY) || '').trim().slice(0, 12); } catch (e) { return ''; }
+    }
+    function certNameWrite(store, v) {
+      try { store.setItem(CERT_NAME_KEY, String(v || '').trim().slice(0, 12)); } catch (e) {}
+    }
+    function certNameSave(v) {
+      certNameWrite(localStorage, v);
+    }
+    function certTexts(cert, name) {
+      const d = getTodayDateStr().split('-').join('/');
+      const out = { title: t('cert.title'), name: name || t('cert.defaultName'), footer: t('header.school') + '・' + t('header.class'), issued: t('cert.issued', { d: d }) };
+      if (cert.kind === 'month') {
+        out.line1 = t('cert.monthLine1', { m: stampMonthLabel(cert.ym) }); out.line2 = t('cert.monthLine2', { n: cert.n }); out.cheer = t('cert.monthCheer');
+      } else {
+        out.line1 = t('cert.semLine1', { s: tn(cert.semester) }); out.line2 = t('cert.semLine2', { n: cert.n }); out.cheer = t('cert.semCheer');
+      }
+      return out;
+    }
+    function certXml(v) {
+      return String(v === undefined || v === null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function certSvg(tx, peach) {
+      const F = ' font-family="PingFang TC, Heiti TC, Microsoft JhengHei, Noto Sans CJK TC, Noto Sans TC, sans-serif" text-anchor="middle"';
+      const pc = function(x, y, size) { return '<svg x="' + x + '" y="' + y + '" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="#6B4A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + peach + '</svg>'; };
+      const text = function(y, size, weight, color, v) { return '<text x="800" y="' + y + '"' + F + ' font-size="' + size + '" font-weight="' + weight + '" fill="' + color + '">' + certXml(v) + '</text>'; };
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1130" viewBox="0 0 1600 1130">' +
+        '<rect width="1600" height="1130" fill="#FFF8EC"/>' +
+        '<rect x="30" y="30" width="1540" height="1070" rx="40" fill="none" stroke="#E07A6E" stroke-width="14"/>' +
+        '<rect x="62" y="62" width="1476" height="1006" rx="26" fill="none" stroke="#E9C99A" stroke-width="5" stroke-dasharray="18 14"/>' +
+        pc(710, 92, 180) + pc(96, 96, 110) + pc(1394, 96, 110) + pc(96, 924, 110) + pc(1394, 924, 110) +
+        text(380, 112, 900, '#B03040', tx.title) +
+        text(505, 80, 700, '#4A3B2A', tx.name) +
+        '<line x1="480" y1="535" x2="1120" y2="535" stroke="#E9C99A" stroke-width="5" stroke-linecap="round"/>' +
+        text(635, 52, 400, '#4A3B2A', tx.line1) +
+        text(720, 60, 900, '#B03040', tx.line2) +
+        text(815, 44, 400, '#6B5843', tx.cheer) +
+        text(960, 34, 700, '#6B5843', tx.footer) +
+        text(1012, 30, 400, '#8A7660', tx.issued) +
+        '</svg>';
+    }
+    function certDownload(id) {
+      const c = certList(stampsRead(localStorage), taskDoneRead(localStorage), state.semesterTasks || []).filter(function(x) { return x.id === id; })[0];
+      if (!c) return;
+      const svg = certSvg(certTexts(c, certNameRead(localStorage)), STICKER_SVG.peachFace || '');
+      const fail = function() { showToast(t('cert.saveFail'), '⚠️'); };
+      const img = new Image();
+      img.onload = function() {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 1600; canvas.height = 1130;
+          canvas.getContext('2d').drawImage(img, 0, 0);
+          canvas.toBlob(function(blob) {
+            if (!blob) { fail(); return; }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = (state.lang === 'en' ? 'peach-certificate-' : '桃子獎狀-') + c.id.replace(/[^0-9A-Za-z一-鿿]+/g, '-') + '.png';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
+          }, 'image/png');
+        } catch (e) { fail(); }
+      };
+      img.onerror = fail;
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+    function renderCertSection() {
+      const list = document.getElementById('certList'), wrap = document.getElementById('certNameWrap');
+      if (!list || !wrap) return;
+      const certs = certList(stampsRead(localStorage), taskDoneRead(localStorage), state.semesterTasks || []);
+      wrap.classList.toggle('hidden', !certs.length);
+      const inp = document.getElementById('certName');
+      if (inp && document.activeElement !== inp) inp.value = certNameRead(localStorage);
+      list.innerHTML = certs.length ? certs.map(function(c) {
+        const label = c.kind === 'month' ? t('cert.monthItem', { m: stampMonthLabel(c.ym) }) : t('cert.semItem', { s: tn(c.semester) });
+        return '<li class="flex items-center gap-3 rounded-2xl bg-white border-2 border-amber-200 p-2.5"><span aria-hidden="true">' + stickerSvg('star', 'w-8 h-8') + '</span>' +
+          '<span class="flex-1 min-w-0 text-sm font-black text-slate-800 break-words">' + esc(label) + '</span>' +
+          '<button type="button" class="shrink-0 px-3 py-1.5 rounded-full bg-peach-600 hover:bg-peach-700 text-white text-xs font-black tap-bounce tap-min" aria-label="' + esc(t('cert.download') + '：' + label) + '" data-cert="' + esc(c.id) + '" onclick="certDownload(this.dataset.cert)">' + esc(t('cert.download')) + '</button></li>';
+      }).join('') : '<li class="text-sm text-slate-600">' + esc(t('cert.empty')) + '</li>';
     }
     // ==================== 後台「待辦提醒」====================
     function renderAdminReminders() {
@@ -19977,7 +20131,8 @@ video {
         const pg = document.createElement('div');
         pg.className = 'task-progress rounded-2xl border-2 border-emerald-200 bg-white p-3 sm:p-4 space-y-2';
         pg.innerHTML = '<div class="flex items-center gap-2 text-sm sm:text-base font-black text-emerald-800"><span aria-hidden="true">' + stickerSvg('flag', 'sticker-sm w-6 h-6') + '</span><span id="taskProgressText">' + esc(t('tasks.progress', { n: doneN, m: totalN })) + '</span></div>' +
-          '<div role="progressbar" aria-labelledby="taskProgressText" aria-valuemin="0" aria-valuenow="' + doneN + '" aria-valuemax="' + totalN + '" class="h-3 rounded-full bg-emerald-100 overflow-hidden"><div class="h-full rounded-full bg-emerald-500" style="width:' + Math.round(doneN / totalN * 100) + '%"></div></div>';
+          '<div role="progressbar" aria-labelledby="taskProgressText" aria-valuemin="0" aria-valuenow="' + doneN + '" aria-valuemax="' + totalN + '" class="h-3 rounded-full bg-emerald-100 overflow-hidden"><div class="h-full rounded-full bg-emerald-500" style="width:' + Math.round(doneN / totalN * 100) + '%"></div></div>' +
+          (doneN === totalN ? '<button type="button" onclick="openStampBook()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-peach-600 hover:bg-peach-700 text-white text-sm font-black tap-bounce"><span aria-hidden="true">' + stickerSvg('star', 'w-5 h-5') + '</span>' + esc(t('cert.getCert')) + '</button>' : '');
         groupsEl.appendChild(pg);
       }
 
@@ -20047,7 +20202,13 @@ video {
       renderSemesterTasks();
       try { renderStampRow(); } catch (e) {}
       try { const b = document.querySelector('.task-done-btn[data-task-key="' + CSS.escape(key) + '"]'); if (b) b.focus(); } catch (e) {}
-      if (on) showToast(t('tasks.doneToast'), '🎉');
+      const semesterAllDone = on && (function() {
+        const d = taskDoneRead(localStorage);
+        const list = (state.semesterTasks || []).filter(function(x) { return x.semester === tk.semester; });
+        return list.length > 0 && list.every(function(x) { return !!d[taskKey(x)]; });
+      })();
+      if (semesterAllDone) showToast(t('cert.semToast'), '🎉');
+      else if (on) showToast(t('tasks.doneToast'), '🎉');
     }
 
     function renderThemes() {

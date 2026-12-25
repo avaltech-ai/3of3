@@ -184,7 +184,7 @@ console.log('I. 拆開與圖章冊視窗');
 {
   const c = fn('stampClaimToday');
   ok(/stampClaim\(data, avail, today, Math\.random\)/.test(c) && /stampsWrite\(localStorage, r\.data\)/.test(c), '拆開：隨機挑、存回這台裝置');
-  ok(/openStampBook\(r\.got\)/.test(c), '拆開後打開圖章冊，秀出今天拿到的');
+  ok(/openStampBook\(r\.got[,)]/.test(c), '拆開後打開圖章冊，秀出今天拿到的');
   ok(/if \(!avail\.length\) \{ openStampBook\(\); return; \}/.test(c), '今天的章都拿過了：直接打開圖章冊');
   ok(/<div id="stampBookModal" role="dialog" aria-modal="true" aria-labelledby="stampBookTitle"/.test(html), '圖章冊是對話框（role=dialog、名稱來自標題）');
   const mi = html.indexOf('<div id="stampBookModal"'); const m = html.slice(mi, mi + 4000);
