@@ -48,11 +48,11 @@ console.log('C. 日曆類別不只靠顏色');
 
 console.log('D. 彈出視窗：dialog 語意與焦點');
 {
-  const ids = { themeModal: 'modalThemeTitle', spotlightModal: 'modalSpotlightTitle', albumPhotosModal: 'modalAlbumTitle', trPrintModal: 'trPrintTitle', calendarSubscribeModal: 'calSubTitle', songPlayerModal: 'songPlayerTitle', stampBookModal: 'stampBookTitle', gameModal: 'gameTitle', storyModal: 'storyTitle' };
+  const ids = { themeModal: 'modalThemeTitle', spotlightModal: 'modalSpotlightTitle', albumPhotosModal: 'modalAlbumTitle', trPrintModal: 'trPrintTitle', calendarSubscribeModal: 'calSubTitle', songPlayerModal: 'songPlayerTitle', stampBookModal: 'stampBookTitle', gameModal: 'gameTitle', storyModal: 'storyTitle', taskStopModal: 'taskStopTitle' };
   Object.keys(ids).forEach(k => ok(new RegExp('<div id="' + k + '" role="dialog" aria-modal="true" aria-labelledby="' + ids[k] + '"').test(html), k + '：role=dialog、aria-modal、名稱來自標題 ' + ids[k]));
   ['spotlightHistoryModal', 'fullDriveLinksModal', 'editAlbumModal', 'activityPickerModal', 'photoViewerModal'].forEach(k => ok(new RegExp('<div id="' + k + '" role="dialog" aria-modal="true" aria-label="[^"]+"').test(html), k + '：role=dialog、aria-modal、有名稱'));
   const all = (html.match(/<div id="[A-Za-z]+Modal" role="dialog"/g) || []).length;
-  ok(all === 14, '共 14 個彈出視窗都有 dialog 語意（2026-12-25 新增圖章冊、小遊戲、故事屋；實際 ' + all + '）');
+  ok(all === 15, '共 15 個彈出視窗都有 dialog 語意（2026-12-25 新增圖章冊、小遊戲、故事屋、闖關小卡；實際 ' + all + '）');
   const { open, close } = new Function(fn('dialogIsOpen') + '\n' + fn('dialogToggled') + '\nreturn { open: (el, doc, st) => dialogToggled(el, true, doc, st), close: (el, doc, st) => dialogToggled(el, false, doc, st) };')();
   const mkBtn = (name) => ({ name, focused: 0, offsetParent: {}, getAttribute: () => null, focus() { this.focused++; doc.activeElement = this; } });
   const opener = mkBtn('opener'), closeBtn = mkBtn('closeBtn'), dlg = { tabindex: null, focused: 0, querySelectorAll: () => [closeBtn], setAttribute(k, v) { if (k === 'tabindex') this.tabindex = v; }, focus() { this.focused++; doc.activeElement = this; } };

@@ -87,6 +87,7 @@ const STICKERS = {
   tie: '<path d="M9.6 3.2h4.8l-.9 3.4H10.5Z" fill="#3B82F6"/><path d="M10.5 6.6h3l2 12.6-3.5 2.2-3.5-2.2Z" fill="#3B82F6"/><path class="d" d="M10.6 10.6l2.8 1.8M10 14.4l3.6 2" stroke="#BFDBFE"/>',
   moon: '<circle cx="12" cy="12" r="9" fill="#FDE68A"/><path d="M9.2 6.2c-.8-2.6-.4-3.8.6-3.8s1.4 1.8.8 4.2M13.4 6.6c-.4-2.6.2-3.8 1.2-3.6 1 .2 1 2 .2 4.2" fill="#FFFFFF" stroke-width="1.4"/><ellipse cx="12" cy="9.4" rx="3.4" ry="2.8" fill="#FFFFFF"/><ellipse cx="11.6" cy="15.6" rx="4.4" ry="3.6" fill="#FFFFFF"/><circle cx="14.4" cy="14.8" r="1.1" fill="#FFFFFF" stroke="none"/><circle cx="10.6" cy="9" r=".6" fill="#6B4A44" stroke="none"/><circle cx="13.4" cy="9" r=".6" fill="#6B4A44" stroke="none"/><path class="d" d="M3 19.5a2 2 0 0 0 3 0M18 20a2 2 0 0 0 3 0" stroke="#F59E0B"/>',
   pumpkin: '<path d="M12 6.2c-5.4-2.2-9.4 1.4-9.4 6.2 0 4 3.6 7.6 9.4 7.6s9.4-3.6 9.4-7.6c0-4.8-4-8.4-9.4-6.2Z" fill="#F97316"/><path d="M12 6.2V3.8c0-.8.6-1.2 1.6-1.2" stroke="#16A34A" stroke-width="2"/><path class="d" d="M8.4 8c-1.6 2.6-1.6 7 0 9.8M15.6 8c1.6 2.6 1.6 7 0 9.8"/><path d="M8.8 12.6l1.6 1.6M15.2 12.6l-1.6 1.6M10 16.4c1.2.8 2.8.8 4 0" stroke-width="1.4"/>',
+  pine: '<path d="M12 2.6l4.2 6.4h-2.4l4.2 5.8h-3l3.6 4.6H5.4L9 14.8H6l4.2-5.8H7.8Z" fill="#34D399"/><rect x="10.4" y="19.4" width="3.2" height="2.4" fill="#B45309"/>',
   tree: '<path d="M12 3.4l4.2 6.2h-2.4l4.2 5.8h-3l3.6 4.4H5.4L9 15.4H6l4.2-5.8H7.8Z" fill="#34D399"/><rect x="10.4" y="19.8" width="3.2" height="2.2" fill="#B45309"/><path d="M12 2.2l.5 1.2 1.2.1-.9.8.3 1.2-1.1-.7-1.1.7.3-1.2-.9-.8 1.2-.1Z" fill="#FBBF24" stroke="none"/>',
   blossom: '<g fill="#FBCFE8"><circle cx="12" cy="6.2" r="3.4"/><circle cx="17.5" cy="10.2" r="3.4"/><circle cx="15.4" cy="16.7" r="3.4"/><circle cx="8.6" cy="16.7" r="3.4"/><circle cx="6.5" cy="10.2" r="3.4"/></g><circle cx="12" cy="12.2" r="2.1" fill="#FBBF24"/>',
   watermelon: '<path d="M3 9.4a9 9 0 0 0 18 0Z" fill="#34D399"/><path d="M4.6 9.4a7.4 7.4 0 0 0 14.8 0Z" fill="#FB7185"/><g fill="#6B4A44" stroke="none"><circle cx="9" cy="12" r=".8"/><circle cx="12" cy="14" r=".8"/><circle cx="15" cy="12" r=".8"/></g>',
@@ -112,7 +113,7 @@ const STICKERS = {
   abc: '<rect x="3" y="4" width="18" height="16" rx="3.6" fill="#DBEAFE"/><path d="M6 16l2.6-7 2.6 7M6.9 13.6h3.4"/><path d="M14 16v-7M14 9.6h2.2a1.6 1.6 0 0 1 0 3.2H14M14 12.8h2.6a1.7 1.7 0 0 1 0 3.2H14" stroke-width="1.5"/>',
   traffic: '<rect x="7" y="2.6" width="10" height="18.8" rx="3.4" fill="#475569"/><circle cx="12" cy="7.4" r="2.2" fill="#EF4444"/><circle cx="12" cy="12" r="2.2" fill="#FBBF24"/><circle cx="12" cy="16.6" r="2.2" fill="#34D399"/>',
   dice: '<rect x="3.6" y="3.6" width="16.8" height="16.8" rx="3.6" fill="#FFFFFF"/><g fill="#EF4444" stroke="none"><circle cx="8.6" cy="8.6" r="1.4"/><circle cx="15.4" cy="8.6" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="8.6" cy="15.4" r="1.4"/><circle cx="15.4" cy="15.4" r="1.4"/></g>',
-  ruler: '<rect x="2.6" y="7.6" width="18.8" height="8.8" rx="1.8" fill="#FDE68A"/><path d="M6.4 7.8v3.4M10.2 7.8v2.4M14 7.8v3.4M17.8 7.8v2.4" class="d"/>',
+  ruler: '<rect x="2.6" y="7.6" width="18.8" height="8.8" rx="1.8" fill="#FDE68A"/><path d="M7 7.8v4.2M12 7.8v4.2M17 7.8v4.2"/>',
   scale: '<path d="M12 4v15.6M7.6 20.4h8.8"/><path d="M4.4 7.2h15.2"/><path d="M4.4 7.2L2.2 13a2.6 2.6 0 0 0 4.4 0Zm15.2 0L17.4 13a2.6 2.6 0 0 0 4.4 0Z" fill="#FBBF24"/>',
   shirt: '<path d="M8.6 3.6L3 7l2.2 4.4 2.2-1V20.4h9.2V10.4l2.2 1L21 7l-5.6-3.4c-.4 1.6-1.8 2.6-3.4 2.6s-3-1-3.4-2.6Z" fill="#60A5FA"/>',
   pants: '<path d="M6.6 3.6h10.8l1.2 17h-4.8l-1.8-9.2-1.8 9.2H5.4Z" fill="#3B82F6"/><path class="d" d="M6.2 7.4h11.6M12 7.4v4" />',
@@ -595,6 +596,38 @@ const htmlContent = `<!DOCTYPE html>
     .song-stage-cover { border: 5px solid #FFFFFF; border-radius: 1.3rem; box-shadow: 0 8px 20px rgba(88, 28, 135, 0.25); }
     .song-tile { border: 3px solid #F0ABFC; border-radius: 1.4rem; }
     .song-tile:hover { border-color: #C026D3; }
+    /* 學期任務「闖關地圖」：排版交給 CSS，小路由 JS 量每一關的位置畫出來 */
+    .task-view-btn { color: #475569; }
+    .task-view-btn[aria-pressed="true"] { background: #047857; color: #FFFFFF; }
+    .tasks-map #tasksGroups { display: none; }
+    #tabContent-tasks:not(.tasks-map) #tasksMap { display: none; }
+    .fm { position: relative; overflow: hidden; border-radius: 1.75rem; border: 3px solid #6EE7B7; padding: 1.1rem 0.9rem 1.6rem; background: linear-gradient(180deg, #D9F99D 0%, #BBF7D0 45%, #FEF3C7 60%, #FFE4D6 100%); }
+    .fm-road { position: absolute; left: 0; top: 0; pointer-events: none; }
+    .fm-deco { position: absolute; pointer-events: none; }
+    .fm-zone { position: relative; width: fit-content; margin: 0 auto; display: flex; align-items: center; gap: 0.4rem; padding: 0.45rem 1.1rem; border-radius: 0.8rem; color: #FFFFFF; font-weight: 900; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15); }
+    .fm-list { list-style: none; margin: 0; padding: 1.3rem 0 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    .fm-list li { display: flex; }
+    .fm-stop { position: relative; display: flex; align-items: center; gap: 0.6rem; max-width: 88%; text-align: left; margin-left: 4%; }
+    .fm-list li.fm-r { justify-content: flex-end; }
+    .fm-r .fm-stop { flex-direction: row-reverse; margin-left: 0; margin-right: 4%; }
+    .fm-dot { position: relative; flex-shrink: 0; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 4px dashed #64748B; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 0 rgba(6, 78, 59, 0.18); }
+    .fm-done .fm-dot { border: 4px solid #D97706; background: #FDE68A; box-shadow: 0 0 0 5px rgba(253, 224, 71, 0.5), 0 4px 0 rgba(146, 64, 14, 0.3); }
+    .fm-next .fm-dot { border: 4px solid #E11D48; box-shadow: 0 0 0 5px rgba(251, 113, 133, 0.35); }
+    .fm-badge { position: absolute; right: -0.75rem; top: -0.85rem; }
+    .fm-next .fm-badge { right: -1.1rem; top: -1.25rem; }
+    .fm-label { min-width: 0; background: rgba(255, 255, 255, 0.94); border-radius: 0.8rem; padding: 0.35rem 0.65rem; font-size: 0.875rem; font-weight: 900; line-height: 1.3; color: #1E293B; overflow-wrap: anywhere; }
+    .fm-words { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+    .fm-end { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.1rem; border-radius: 1rem; background: #FFFFFF; border: 3px solid #F59E0B; color: #92400E; font-size: 1.05rem; font-weight: 900; }
+    .fm-pop .fm-dot { animation: fmPop 0.6s ease-out; }
+    @keyframes fmPop { 0% { transform: scale(0.7); } 55% { transform: scale(1.2); } 100% { transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .fm-pop .fm-dot { animation: none; } }
+    @media (min-width: 768px) {
+      .fm-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 0.75rem; padding: 1.6rem 0 2.4rem; }
+      .fm-list li, .fm-list li.fm-r { grid-column: var(--c); grid-row: var(--r); justify-content: center; align-items: flex-start; }
+      .fm-list li.fm-low { padding-top: 1.1rem; }
+      .fm-stop, .fm-r .fm-stop { flex-direction: column; margin: 0; max-width: 100%; text-align: center; gap: 0.7rem; }
+      .fm-dot { width: 4rem; height: 4rem; font-size: 1.75rem; }
+    }
     .theme-view-btn { color: #475569; }
     .theme-view-btn[aria-pressed="true"] { background: #BF3345; color: #FFFFFF; }
     .themes-kid .theme-goals { display: none; }
@@ -1527,7 +1560,7 @@ const htmlContent = `<!DOCTYPE html>
     </section>
 
     <!-- ==================== TAB: 學期任務 (TASKS) ==================== -->
-    <section id="tabContent-tasks" class="hidden space-y-6">
+    <section id="tabContent-tasks" class="tasks-map hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight flex items-center gap-2">
@@ -1544,8 +1577,14 @@ const htmlContent = `<!DOCTYPE html>
         </div>
       </div>
 
+      <!-- 兩種看法：闖關地圖（預設）／任務清單；共用同一份完成紀錄 -->
+      <div id="taskViewToggle" role="group" aria-label="學期任務的看法" data-i18n-aria="tasks.viewLabel" class="skel-data flex w-fit rounded-xl bg-white border border-slate-200 p-0.5 shadow-sm">
+        <button type="button" data-task-view="map" onclick="setTaskView('map')" aria-pressed="true" data-i18n="tasks.viewMap" class="task-view-btn px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap tap-bounce">闖關地圖</button>
+        <button type="button" data-task-view="list" onclick="setTaskView('list')" aria-pressed="false" data-i18n="tasks.viewList" class="task-view-btn px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap tap-bounce">任務清單</button>
+      </div>
       ${skelTextList(3, 'border-emerald-100')}
       <div id="tasksOverview" class="skel-data"></div>
+      <div id="tasksMap" class="skel-data space-y-4"><!-- JS：renderTaskMap --></div>
       <div id="tasksGroups" class="skel-data space-y-6"></div>
 
       <div id="tasksEmptyState" class="skel-data hidden flex flex-col items-center justify-center py-16 bg-white/50 backdrop-blur rounded-3xl border border-slate-200 border-dashed">
@@ -3184,6 +3223,20 @@ const htmlContent = `<!DOCTYPE html>
     </div>
   </div>
 
+  <!-- 闖關地圖：一關的小卡（2026-12-25） -->
+  <div id="taskStopModal" role="dialog" aria-modal="true" aria-labelledby="taskStopTitle" class="fixed inset-0 z-60 modal-backdrop flex items-center justify-center p-4 hidden" onclick="if(event.target===this)closeTaskStop()">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border-2 border-emerald-300 max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-end"><button type="button" onclick="closeTaskStop()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold tap-bounce shrink-0" title="關閉" data-i18n-title="ui.close" aria-label="關閉" data-i18n-aria="ui.close">✕</button></div>
+      <div class="flex flex-col items-center gap-2 text-center">
+        <div id="taskStopIcon" class="w-24 h-24 rounded-full bg-emerald-100 flex items-center justify-center text-5xl" aria-hidden="true"></div>
+        <div id="taskStopNo" class="text-sm font-black text-emerald-800"></div>
+        <h2 id="taskStopTitle" class="m-0 text-2xl font-black text-slate-800 leading-tight break-words"></h2>
+        <p id="taskStopDesc" class="m-0 text-sm text-slate-600 leading-relaxed"></p>
+        <div id="taskStopAct" class="w-full mt-2"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- 圖章冊（遊戲化第二階段，2026-12-25）：今天拿到的、本月進度、特別圖章、以前各月。紀錄只存在這台裝置 -->
   <div id="stampBookModal" role="dialog" aria-modal="true" aria-labelledby="stampBookTitle" class="fixed inset-0 z-60 modal-backdrop flex items-center justify-center p-3 sm:p-5 hidden" onclick="if(event.target===this)closeStampBook()">
     <div class="rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-amber-100 flex flex-col gap-4 max-h-[88vh] overflow-y-auto" style="background:#FFFCF5">
@@ -3774,7 +3827,9 @@ const htmlContent = `<!DOCTYPE html>
           doneBtn: '我們完成了',
           doneOn: '完成了！已蓋任務章',
           doneToast: '太棒了！任務章蓋好了，收進圖章冊囉',
-          progress: '這學期完成 {n} / {m} 個任務'
+          progress: '這學期完成 {n} / {m} 個任務',
+          viewLabel: '學期任務的看法', viewMap: '闖關地圖', viewList: '任務清單', zoneClass: '學校森林', zoneParent: '回家小路', mapEnd: '終點：領小獎狀', mapProgress: '已經點亮 {n} 關，還有 {r} 關', mapAll: '全部點亮了，太厲害了！',
+          stopNo: '第 {n} 關', stopDone: '（完成了）', stopTodo: '（還沒完成）', stopUndo: '按錯了，收回這顆星星'
         },
         transition: {
           title: '幼小銜接',
@@ -4300,7 +4355,9 @@ const htmlContent = `<!DOCTYPE html>
           doneBtn: 'We did it',
           doneOn: 'Done! Stamp added',
           doneToast: 'Great job! A mission stamp went into your stamp book',
-          progress: 'Done this semester: {n} / {m} tasks'
+          progress: 'Done this semester: {n} / {m} tasks',
+          viewLabel: 'How to view term tasks', viewMap: 'Quest map', viewList: 'Task list', zoneClass: 'School Forest', zoneParent: 'Path Home', mapEnd: 'Finish: get a certificate', mapProgress: '{n} stops lit, {r} to go', mapAll: 'Every stop is lit. Amazing!',
+          stopNo: 'Stop {n}', stopDone: ' (done)', stopTodo: ' (not done yet)', stopUndo: 'Oops, take this star back'
         },
         transition: {
           title: 'Off to Grade 1',
@@ -17153,6 +17210,7 @@ const htmlContent = `<!DOCTYPE html>
 
       groupsEl.innerHTML = '';
       overviewEl.innerHTML = '';
+      try { renderTaskMap(all.filter(function(tk) { return tk.semester === currentTaskSemester; })); } catch (e) {}
       if (!currentTaskSemester) {
         groupsEl.classList.add('hidden');
         emptyEl.classList.remove('hidden');
@@ -17209,6 +17267,135 @@ const htmlContent = `<!DOCTYPE html>
         sec.innerHTML = html;
         groupsEl.appendChild(sec);
       });
+    }
+
+    // ==================== 學期任務「闖關地圖」（2026-12-25）====================
+    // 每個任務一關、不用照順序；完成紀錄與任務清單共用（taskDoneRead／toggleTaskDone）
+    const TASK_VIEW_KEY = 'nobel_a_task_view';
+    let taskMapObserver = null, taskStopKey = '';
+    function taskViewRead(store) {
+      try { return store.getItem(TASK_VIEW_KEY) === 'list' ? 'list' : 'map'; } catch (e) { return 'map'; }
+    }
+    function setTaskView(v, noSave) {
+      v = v === 'list' ? 'list' : 'map';
+      const sec = document.getElementById('tabContent-tasks');
+      if (sec) sec.classList.toggle('tasks-map', v === 'map');
+      document.querySelectorAll('[data-task-view]').forEach(function(b) { b.setAttribute('aria-pressed', b.getAttribute('data-task-view') === v ? 'true' : 'false'); });
+      if (!noSave) { try { localStorage.setItem(TASK_VIEW_KEY, v); } catch (e) {} }
+      drawTaskMapRoad();
+    }
+    // 電腦版的格子位置 [欄, 列]：一排 cols 關、來回蛇行；dir＝1 從右邊開始
+    function taskMapCells(n, cols, dir) {
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        const row = Math.floor(i / cols), c = i % cols;
+        out.push([(row + dir) % 2 ? cols - c : c + 1, row + 1]);
+      }
+      return out;
+    }
+    function taskMapPath(pts) {
+      if (!pts.length) return '';
+      let d = 'M' + pts[0][0] + ',' + pts[0][1];
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+        d += Math.abs(b[1] - a[1]) < 50
+          ? ' C' + mx + ',' + a[1] + ' ' + mx + ',' + b[1] + ' ' + b[0] + ',' + b[1]
+          : ' C' + a[0] + ',' + my + ' ' + b[0] + ',' + my + ' ' + b[0] + ',' + b[1];
+      }
+      return d;
+    }
+    // 關卡名稱只在詞與詞之間換行（瀏覽器不支援斷詞時照一般換行）
+    function taskLabelHtml(text) {
+      const s = String(text || '');
+      try {
+        return Array.from(new Intl.Segmenter('zh-Hant', { granularity: 'word' }).segment(s)).map(function(x) { return (x.isWordLike && x.index ? '<wbr>' : '') + esc(x.segment); }).join('');
+      } catch (e) { return esc(s); }
+    }
+    function renderTaskMap(tasks) {
+      const box = document.getElementById('tasksMap'), tog = document.getElementById('taskViewToggle');
+      if (!box) return;
+      const groups = TASK_GROUPS.map(function(g) { return { g: g, items: tasks.filter(function(tk) { return tk.group === g.key; }) }; }).filter(function(x) { return x.items.length; });
+      const list = groups.reduce(function(a, x) { return a.concat(x.items); }, []), done = taskDoneRead(localStorage);
+      const totalN = list.length, doneN = list.filter(function(tk) { return !!done[taskKey(tk)]; }).length;
+      if (tog) tog.classList.toggle('hidden', !totalN);
+      if (!totalN) { box.innerHTML = ''; return; }
+      const next = list.filter(function(tk) { return !done[taskKey(tk)]; })[0];
+      const words = typeof Intl !== 'undefined' && !!Intl.Segmenter;
+      const deco = function(k, size, css) { return '<span class="fm-deco" aria-hidden="true" style="' + css + '">' + stickerSvg(k, size) + '</span>'; };
+      let no = 0, dir = 0;
+      const zones = groups.map(function(x) {
+        const cls = x.g.sticker === 'school', cells = taskMapCells(x.items.length, 4, dir);
+        dir = (dir + Math.ceil(x.items.length / 4)) % 2;
+        return '<h3 class="fm-zone text-base" style="background:' + (cls ? '#047857' : '#BE123C') + '"><span aria-hidden="true">' + stickerSvg(x.g.sticker, 'w-6 h-6') + '</span>' + esc(t(cls ? 'tasks.zoneClass' : 'tasks.zoneParent')) + '</h3><ol class="fm-list">' +
+          x.items.map(function(tk, i) {
+            const key = taskKey(tk), isDone = !!done[key], isNext = tk === next, side = no++ % 2;
+            return '<li class="' + (side ? 'fm-r ' : '') + (cells[i][0] % 2 ? '' : 'fm-low') + '" style="--c:' + cells[i][0] + ';--r:' + cells[i][1] + '">' +
+              '<button type="button" class="fm-stop tap-bounce' + (isDone ? ' fm-done' : isNext ? ' fm-next' : '') + '" data-task-key="' + esc(key) + '" onclick="openTaskStop(this.dataset.taskKey)">' +
+              '<span class="fm-dot" aria-hidden="true">' + esc(tk.icon || '⭐') + (isDone ? '<span class="fm-badge">' + stickerSvg('star', 'w-7 h-7') + '</span>' : isNext ? '<span class="fm-badge">' + stickerSvg('peachFace', 'w-9 h-9') + '</span>' : '') + '</span>' +
+              '<span class="fm-label' + (words ? ' fm-words' : '') + '">' + taskLabelHtml(tx(tk.title)) + '<span class="sr-only">' + esc(t(isDone ? 'tasks.stopDone' : 'tasks.stopTodo')) + '</span></span></button></li>';
+          }).join('') + '</ol>';
+      }).join('');
+      box.innerHTML = '<div class="rounded-2xl border-2 border-emerald-200 bg-white p-3 sm:p-4 flex items-center gap-3"><span class="shrink-0" aria-hidden="true">' + stickerSvg('flag', 'w-8 h-8') + '</span><div class="flex-1 min-w-0"><div id="taskMapProgress" class="text-sm sm:text-base font-black text-emerald-800">' + esc(doneN === totalN ? t('tasks.mapAll') : t('tasks.mapProgress', { n: doneN, r: totalN - doneN })) + '</div>' +
+        '<div role="progressbar" aria-labelledby="taskMapProgress" aria-valuemin="0" aria-valuenow="' + doneN + '" aria-valuemax="' + totalN + '" class="h-3 mt-1 rounded-full bg-emerald-100 overflow-hidden"><div class="h-full rounded-full bg-emerald-500" style="width:' + Math.round(doneN / totalN * 100) + '%"></div></div></div></div>' +
+        '<div class="fm" id="taskMap"><svg class="fm-road" fill="none" stroke-linecap="round" aria-hidden="true"></svg>' +
+        deco('pine', 'w-10 h-10', 'left:4%;top:0.7rem') + deco('pine', 'w-10 h-10', 'right:4%;top:0.7rem') + deco('blossom', 'w-8 h-8', 'left:3%;bottom:1.2rem') + deco('pine', 'w-10 h-10', 'right:3%;bottom:1.2rem') +
+        zones + (doneN === totalN
+          ? '<button type="button" onclick="openStampBook()" class="fm-end tap-bounce"><span aria-hidden="true">' + stickerSvg('gift', 'w-8 h-8') + '</span>' + esc(t('cert.getCert')) + '</button>'
+          : '<div class="fm-end"><span aria-hidden="true">' + stickerSvg('gift', 'w-8 h-8') + '</span>' + esc(t('tasks.mapEnd')) + '</div>') + '</div>';
+      if (!taskMapObserver && typeof ResizeObserver === 'function') { taskMapObserver = new ResizeObserver(function() { drawTaskMapRoad(); }); taskMapObserver.observe(box); }
+      drawTaskMapRoad();
+    }
+    function drawTaskMapRoad() {
+      const map = document.getElementById('taskMap'), svg = map && map.querySelector('.fm-road');
+      const w = map ? map.clientWidth : 0;
+      if (!w) return;
+      const o = map.getBoundingClientRect(), h = map.clientHeight, end = map.querySelector('.fm-end').getBoundingClientRect();
+      const at = function(x, y) { return [Math.round(x - o.left - map.clientLeft), Math.round(y - o.top - map.clientTop)]; };
+      const pts = Array.from(map.querySelectorAll('.fm-dot')).map(function(d) { const b = d.getBoundingClientRect(); return at(b.left + b.width / 2, b.top + b.height / 2); });
+      pts.push(at(end.left + end.width / 2, end.top + 8));
+      const d = taskMapPath(pts);
+      svg.setAttribute('width', w); svg.setAttribute('height', h);
+      // 窄手機、大字或英文放不下時，會碰到牌子或關卡的樹與花就不顯示
+      const solid = Array.from(map.querySelectorAll('.fm-zone, .fm-end, .fm-dot, .fm-label')).map(function(e) { return e.getBoundingClientRect(); });
+      map.querySelectorAll('.fm-deco').forEach(function(e) {
+        const a = e.getBoundingClientRect();
+        e.style.visibility = solid.some(function(b) { return a.left < b.right + 2 && b.left < a.right + 2 && a.top < b.bottom && b.top < a.bottom; }) ? 'hidden' : 'visible';
+      });
+      svg.innerHTML = '<path d="' + d + '" stroke="#C9A06A" stroke-width="28"/><path d="' + d + '" stroke="#FDE7BE" stroke-width="22"/><path d="' + d + '" stroke="#D6A15C" stroke-width="3" stroke-dasharray="2 12"/>';
+    }
+    function openTaskStop(key) {
+      const m = document.getElementById('taskStopModal'), list = Array.from(document.querySelectorAll('#taskMap .fm-stop')).map(function(b) { return b.dataset.taskKey; });
+      const tk = (state.semesterTasks || []).filter(function(x) { return taskKey(x) === key; })[0];
+      if (!m || !tk) return;
+      taskStopKey = key;
+      const isDone = !!taskDoneRead(localStorage)[key], desc = tx(tk.description);
+      document.getElementById('taskStopIcon').innerHTML = esc(tk.icon || '⭐');
+      document.getElementById('taskStopNo').textContent = t('tasks.stopNo', { n: list.indexOf(key) + 1 }) + (isDone ? t('tasks.stopDone') : '');
+      const h = document.getElementById('taskStopTitle');
+      h.innerHTML = taskLabelHtml(tx(tk.title)); h.classList.toggle('fm-words', typeof Intl !== 'undefined' && !!Intl.Segmenter);
+      const p = document.getElementById('taskStopDesc');
+      p.innerHTML = desc ? esc(desc) : ''; p.classList.toggle('hidden', !desc);
+      document.getElementById('taskStopAct').innerHTML = '<button type="button" onclick="taskStopToggle()" class="w-full min-h-[54px] px-4 rounded-full flex items-center justify-center gap-2 font-black tap-bounce ' + (isDone ? 'bg-white border-2 border-slate-300 text-slate-700 text-base' : 'bg-emerald-700 hover:bg-emerald-800 text-white text-lg') + '">' +
+        (isDone ? '' : '<span aria-hidden="true">' + stickerSvg('star', 'w-7 h-7') + '</span>') + esc(t(isDone ? 'tasks.stopUndo' : 'tasks.doneBtn')) + '</button>';
+      m.classList.remove('hidden');
+    }
+    function closeTaskStop() {
+      const m = document.getElementById('taskStopModal');
+      if (m) m.classList.add('hidden');
+    }
+    // 點亮（或收回）這一關：關掉小卡，焦點回到地圖上的同一關
+    function taskStopToggle() {
+      const key = taskStopKey;
+      closeTaskStop();
+      toggleTaskDone(key);
+      setTimeout(function() {
+        try {
+          const b = document.querySelector('#taskMap .fm-stop[data-task-key="' + CSS.escape(key) + '"]');
+          if (!b) return;
+          if (b.classList.contains('fm-done')) b.classList.add('fm-pop');
+          b.focus({ preventScroll: true });
+        } catch (e) {}
+      }, 60);
     }
 
     // ==================== 學期任務打卡（遊戲化第三階段，2026-12-25）====================
@@ -17887,6 +18074,7 @@ const htmlContent = `<!DOCTYPE html>
     }
     try { document.documentElement.classList.toggle('can-speak', speechSupported()); } catch (e) {}
     try { setSongView(songViewRead(localStorage), true); } catch (e) {}
+    try { setTaskView(taskViewRead(localStorage), true); } catch (e) {}
     try { storyLoad(); } catch (e) {}
     document.addEventListener('visibilitychange', function() { if (!document.hidden && storyRead.on && !window.speechSynthesis.speaking) storyReadGo(); });   // 切到別的 App 時系統可能停掉朗讀，回來接著唸
     try { document.getElementById('storyAudio').addEventListener('ended', storyEnded); document.getElementById('storyAudio').addEventListener('error', storyFailed); } catch (e) {}

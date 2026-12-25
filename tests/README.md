@@ -159,6 +159,7 @@ console.log(await window.__nameMapFrontendTest());   // allPass 應為 true
 - `node tests/cuteui.test.js`（60 項；已納入 `tests/ci.sh`）：全站可愛化 A 包（2026-12-25）：手機子頁標題縮小與分類標籤橫滑、桃子空狀態、主題活動「小朋友看／家長看」、底部導覽列圖示、音效開關（預設關閉）、中英文字。
 - `node tests/minigames.test.js`（105 項；已納入 `tests/ci.sh`）：遊戲館（2026-12-25）：翻牌規則、四種題目的出題（各隨機 1,500 題檢查答案）、每 5 回合休息與家長算術題、每天遊戲章上限、舊章仍能顯示、視窗與鍵盤操作、中英文字。
 - `node tests/speak.test.js`（37 項；已納入 `tests/ci.sh`）：桃子唸給你聽（2026-12-25）：朗讀前整理文字、日期唸法、小卡要唸的內容、選台灣華語聲音、開始／停止與按鈕狀態、換頁停止、不支援時不顯示、中英文字。
+- `node tests/taskmap.test.js`（22 項；已納入 `tests/ci.sh`）：學期任務闖關地圖：兩種看法、排列與小路、名稱斷行、小卡與打卡（2026-12-25）。
 - `node tests/songstage.test.js`（23 項；已納入 `tests/ci.sh`）：唱跳音符「小朋友看」歌曲小舞台：兩種看法、歌名、每天選歌、換一首、一次一首並自動關閉（2026-12-25）。
 - `node tests/storyread.test.js`（25 項；已納入 `tests/ci.sh`）：經典童話的文字規則、逐句朗讀（暫停、繼續、換故事、不支援時）、選聲音、和播放列表的銜接（2026-12-25）。
 - `node tests/storyqueue.test.js`（33 項；已納入 `tests/ci.sh`）：故事屋播放列表（混選、順序、自動接播、播放中增減、失敗跳過、畫面與鍵盤位置）（2026-12-25）。
