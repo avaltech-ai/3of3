@@ -45,14 +45,14 @@
   // A. 側邊欄與頁籤
   const navIds = [...document.querySelectorAll('nav .tab-btn')].map(b => b.id);
   ok(navIds.indexOf('tabBtn-transition') === navIds.indexOf('tabBtn-tasks') + 1 && navIds.indexOf('tabBtn-albums') === navIds.indexOf('tabBtn-transition') + 1, '側邊欄：「幼小銜接」在「學期任務」與「影像記錄」之間');
-  ok(/🎒/.test($('tabBtn-transition').textContent) && /幼小銜接/.test($('tabBtn-transition').textContent) && VALID_TABS.indexOf('transition') >= 0, '按鈕「🎒 幼小銜接」；頁籤在重新整理還原的白名單內');
+  ok([...$('tabBtn-transition').querySelectorAll('svg')].some(s => s.innerHTML === iconNode('bag', '').querySelector('svg').innerHTML) && /幼小銜接/.test($('tabBtn-transition').textContent) && VALID_TABS.indexOf('transition') >= 0, '按鈕「🎒 幼小銜接」；頁籤在重新整理還原的白名單內');
   switchTab('transition');
   ok(!$('tabContent-transition').classList.contains('hidden') && ['home', 'themes', 'tasks', 'albums', 'docs', 'admin'].every(t => $('tabContent-' + t).classList.contains('hidden')), '切到「幼小銜接」：只顯示這一頁');
 
   // B. 計畫：卡片、標籤、勾選
   ok(!$('trPlanView').classList.contains('hidden') && $('trArticleView').classList.contains('hidden') && $('trViewBtn-plan').getAttribute('aria-selected') === 'true', '預設顯示「銜接計畫」分頁');
   ok(currentTransitionYear === Y && cards().length === 3 && cards().map(c => c.getAttribute('data-category')).join() === '規律生活,語文能力,自訂類別', '預設最新學年度（115）；能力類別卡片依原本順序；去年的項目不出現');
-  ok(/⏰/.test(cards()[0].querySelector('h3').textContent) && /🌟/.test(cards()[2].querySelector('h3').textContent) && cls(cards()[0], 'border-sky-200'), '常見類別有專屬圖示與顏色（規律生活 ⏰）；自訂類別用預設 🌟');
+  ok([...cards()[0].querySelector('h3').querySelectorAll('svg')].some(s => s.innerHTML === iconNode('clock', '').querySelector('svg').innerHTML) && [...cards()[2].querySelector('h3').querySelectorAll('svg')].some(s => s.innerHTML === iconNode('star', '').querySelector('svg').innerHTML) && cls(cards()[0], 'border-sky-200'), '常見類別有專屬圖示與顏色（規律生活 ⏰）；自訂類別用預設 🌟');
   ok(items().length === 7 && checksBoxes().length === 4, '7 個項目，其中「在家」與「一起」4 個有勾選框；「在園」沒有');
   const it0 = items()[0], it1 = items()[1], it2 = items()[2];
   ok(/在園/.test(it0.querySelector('.tr-tag').textContent) && /在家/.test(it1.querySelector('.tr-tag').textContent) && /一起/.test(it2.querySelector('.tr-tag').textContent) && !it0.querySelector('.tr-check'), '標籤：🏫 在園、🏡 在家、🤝 一起');

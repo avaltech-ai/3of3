@@ -36,7 +36,10 @@
   state.viewYear = 2026; state.viewMonth = 11; state.selectedDateStr = '2026-11-20';
   renderCalendar();
   const cell = d => [...document.querySelectorAll('#calendarGrid > div')].find(c => { const sp = c.querySelector('div > span'); return sp && sp.textContent.trim() === String(d) && !c.className.includes('opacity-40'); });
-  const icons = d => { const c = cell(d); return c ? [...c.querySelectorAll('.inline-flex > span')].map(x => x.textContent).join('') : null; };
+  // 圖示已改成自己畫的 SVG（2026-10-23），所以比對圖形本身，不比對 Emoji 文字
+  const icoOf = k => iconNode(k, '').querySelector('svg').innerHTML;
+  const ICO = { '🍱': icoOf('meal'), '🥐': icoOf('chef'), '🎂': icoOf('cake') };
+  const icons = d => { const c = cell(d); return c ? [...c.querySelectorAll('.inline-flex > svg')].map(x => Object.keys(ICO).find(k => ICO[k] === x.innerHTML) || '？').join('') : null; };
   ok(!!cell(2), '月曆格子可找到（11/2）');
   ok(icons(2) === '🥐' && icons(3) === '🥐', '11/2、11/3：有幸福廚房活動、沒有菜單 → 🥐（原本整格沒有圖示）');
   ok(icons(4) === '🍱🥐', '11/4：有菜單＋幸福廚房 → 🍱🥐');

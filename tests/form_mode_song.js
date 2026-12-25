@@ -43,7 +43,7 @@
   answer = true; save();
   ok(!!saveCall() && saveCall().p.songData.id === 'SG01' && saveCall().p.songData.title === '歌一（新）' && saveCall().p.songData.noDownload === true && saveCall().p.songData.driveFileId === 'FILESG01abcdefghijklmn', '確定更新：以原編號 SG01 送出，沿用原音樂檔資訊，不開放下載＝是');
   ok(/已更新原歌曲「歌一（新）」/.test(toasts.join('|')) && state.songs.length === 2, '提示「已更新原歌曲」、歌曲數不變');
-  await wait(1400); ok(/新增歌曲/.test(txt()) && cls($('songFormCard'), 'border-emerald-200') && $('songFormSaveBtn').textContent.trim() === '➕ 新增這首歌曲', '儲存完成後表單自動重設回新增模式（不會多問「放棄嗎」）');
+  await wait(1400); ok(/新增歌曲/.test(txt()) && cls($('songFormCard'), 'border-emerald-200') && /新增這首歌曲$/.test($('songFormSaveBtn').textContent.trim()), '儲存完成後表單自動重設回新增模式（不會多問「放棄嗎」）');
   ok(confirms.length === 2, '整個流程只有那兩次差異確認');
 
   // E. 新增

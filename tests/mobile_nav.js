@@ -14,6 +14,9 @@
   window.callBackend = (a, p, okCb) => { if (a === 'mapStatus') return; cbs.push({ a: a, p: p }); if (okCb) okCb({ success: true, tabs: p.tabs, message: '手機底部導覽列已更新！' }); };
   const fakeWidth = w => { try { Object.defineProperty(window, 'innerWidth', { configurable: true, get: () => w }); } catch (e) {} };
   const restoreWidth = () => { try { delete window.innerWidth; } catch (e) {} };
+  // 圖示已改成自己畫的 SVG（2026-10-23），所以比對圖形本身，不比對 Emoji 文字
+  const icoOf = k => iconNode(k, '').querySelector('svg').innerHTML;
+  const navIconsOk = () => mobileNavTabs().every(k => { const s = document.querySelector('#mobileBottomNavItems button[data-tab="' + k + '"] svg'); return s && s.innerHTML === icoOf(NAV_TAB_META[k].sticker); });
   const navLabels = () => [...document.querySelectorAll('#mobileBottomNavItems button')].map(b => b.textContent.trim());
   const navBtnOf = k => document.querySelector('#mobileBottomNavItems button[data-tab="' + k + '"]');
   const sheetOpen = () => !$('mobileMoreSheet').classList.contains('hidden');
@@ -22,7 +25,7 @@
   state.settings = Object.assign({}, saved.settings, { mobileNavTabs: [] });
   switchTab('home');
   ok(/md:hidden/.test($('mobileBottomNav').className) && /fixed/.test($('mobileBottomNav').className) && $('mobileBottomNav').parentElement === document.body, '底部導覽列：只在手機（< 768）出現、固定在畫面底部');
-  ok(navLabels().join('|') === '🏠班級日常|📸影像記錄|📚主題活動|🎵唱跳音符|⋯更多', '後台沒設定：預設 班級日常、影像記錄、主題活動、唱跳音符＋更多');
+  ok(navIconsOk() && navLabels().join('|') === '班級日常|影像記錄|主題活動|唱跳音符|更多', '後台沒設定：預設 班級日常、影像記錄、主題活動、唱跳音符＋更多');
   ok(navBtnOf('home').getAttribute('aria-current') === 'page' && /text-peach-600/.test(navBtnOf('home').className) && !/text-peach-600/.test($('mobileNavMoreBtn').className), '目前頁面（班級日常）亮起');
   navBtnOf('albums').click(); ok(state.currentTab === 'albums' && navBtnOf('albums').getAttribute('aria-current') === 'page', '按「影像記錄」：切換頁面，按鈕亮起');
   switchTab('docs'); ok(/text-peach-600/.test($('mobileNavMoreBtn').className) && !document.querySelector('#mobileBottomNavItems [aria-current="page"][data-tab]'), '目前頁面不在 4 個之中（常用文件）：「更多」亮起');
@@ -32,7 +35,7 @@
   // B. 「更多」面板
   switchTab('home'); $('mobileNavMoreBtn').click();
   ok(sheetOpen() && [...document.querySelectorAll('#mobileMorePages button')].map(b => b.getAttribute('data-tab')).join() === 'tasks,transition,docs', '「更多」：列出其他頁面（學期任務、幼小銜接、常用文件），順序同側邊欄');
-  ok([...document.querySelectorAll('#mobileMoreTools button')].map(b => b.textContent.trim()).join('|') === '🔠大字|🌐English|⚙️管理後台', '「更多」：大字、English、管理後台');
+  ok(/^大字\|English\|音效（[開關]）\|管理後台$/.test([...document.querySelectorAll('#mobileMoreTools button')].map(b => b.textContent.replace(/[🔠🌐]/gu, '').trim()).join('|')), '「更多」：大字、English、音效、管理後台');
   document.querySelector('#mobileMorePages button[data-tab="transition"]').click(); ok(!sheetOpen() && state.currentTab === 'transition', '在「更多」選頁面：關閉面板並切換');
   $('mobileNavMoreBtn').click(); ok(document.querySelector('#mobileMorePages button[data-tab="transition"]').className.indexOf('bg-peach-50') >= 0, '「更多」裡目前的頁面有標示');
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); ok(!sheetOpen(), '按 Esc：關閉');
@@ -43,10 +46,10 @@
 
   // C. 後台設定的項目
   state.settings.mobileNavTabs = ['docs', 'tasks', 'home', 'transition']; renderMobileBottomNav();
-  ok(navLabels().join('|') === '📁常用文件|🎯學期任務|🏠班級日常|🎒幼小銜接|⋯更多', '後台設定 4 個：依設定的順序顯示');
+  ok(navIconsOk() && navLabels().join('|') === '常用文件|學期任務|班級日常|幼小銜接|更多', '後台設定 4 個：依設定的順序顯示');
   $('mobileNavMoreBtn').click(); ok([...document.querySelectorAll('#mobileMorePages button')].map(b => b.getAttribute('data-tab')).join() === 'themes,albums,songs', '「更多」改列其餘的頁面'); closeMobileMore();
   [['home', 'home', 'albums', 'songs'], ['home', 'albums'], ['home', 'albums', 'themes', 'admin'], 'home,albums,themes,songs', null].forEach(v => { state.settings.mobileNavTabs = v; renderMobileBottomNav(); });
-  ok(navLabels().join('|') === '🏠班級日常|📸影像記錄|📚主題活動|🎵唱跳音符|⋯更多', '設定不合法（重複、不足 4 個、含後台、不是陣列、空值）：一律退回預設');
+  ok(navIconsOk() && navLabels().join('|') === '班級日常|影像記錄|主題活動|唱跳音符|更多', '設定不合法（重複、不足 4 個、含後台、不是陣列、空值）：一律退回預設');
 
   // D. 後台設定卡
   state.adminPassword = 'tok'.repeat(15);
@@ -57,7 +60,7 @@
   ok(cbs.length === 0 && /不能選兩次：班級日常/.test(toasts[toasts.length - 1]), '選到重複：提示，不送出');
   $('mobileNavSlot-2').value = 'tasks'; $('mobileNavSlot-4').value = 'docs'; saveMobileNavSettings();
   ok(cbs.length === 1 && cbs[0].a === 'saveMobileNav' && cbs[0].p.tabs.join() === 'home,tasks,themes,docs' && cbs[0].p.password.length > 10, '儲存：呼叫 saveMobileNav，依第 1～4 格順序送出');
-  ok(state.settings.mobileNavTabs.join() === 'home,tasks,themes,docs' && navLabels().join('|') === '🏠班級日常|🎯學期任務|📚主題活動|📁常用文件|⋯更多' && /已更新/.test(toasts[toasts.length - 1]), '成功：底部導覽列立刻換成新的項目');
+  ok(state.settings.mobileNavTabs.join() === 'home,tasks,themes,docs' && navIconsOk() && navLabels().join('|') === '班級日常|學期任務|主題活動|常用文件|更多' && /已更新/.test(toasts[toasts.length - 1]), '成功：底部導覽列立刻換成新的項目');
   resetMobileNavSlots(); ok([1, 2, 3, 4].map(i => $('mobileNavSlot-' + i).value).join() === 'home,albums,themes,songs', '「恢復預設」：4 格回到預設（按儲存才生效）');
 
   // E. 英文

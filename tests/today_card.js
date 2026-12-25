@@ -27,10 +27,13 @@
   ok(!$('todayCard').classList.contains('hidden') && panels().length === 2 && $('todayCard').parentElement.id === 'tabContent-home' && $('todayCard').nextElementSibling.id === 'spotlightContainer', '小卡在首頁最上方（焦點活動之前），兩格');
   ok(panels()[0].getAttribute('data-date') === '2026-10-21' && /今天/.test(panels()[0].querySelector('.today-label').textContent) && /10\/21（三）/.test(panels()[0].textContent) && panels()[1].getAttribute('data-date') === '2026-10-22' && /明天/.test(panels()[1].querySelector('.today-label').textContent), '平日白天：今天在前（10/21（三））、明天在後');
   ok(/border-peach-300/.test(panels()[0].className) && !/border-peach-300/.test(panels()[1].className), '前面那格是醒目的主卡');
+  // 圖示已改成自己畫的 SVG（2026-10-23），所以比對圖形本身，不比對 Emoji 文字
+  const icoOf = k => iconNode(k, '').querySelector('svg').innerHTML;
+  const hasIco = (el, k) => [...el.querySelectorAll('svg')].some(s => s.innerHTML === icoOf(k));
   const p0 = panels()[0];
-  ok(/🔔 牙齒塗氟/.test(p0.querySelector('.today-prompt').textContent) && /牙齒塗氟日/.test(p0.querySelector('.today-event').textContent) && /08:30 教室/.test(p0.textContent), '活動：行事曆提示放在最醒目處、活動名稱、時間地點');
+  ok(hasIco(p0.querySelector('.today-prompt'), 'bell') && /牙齒塗氟/.test(p0.querySelector('.today-prompt').textContent) && /牙齒塗氟日/.test(p0.querySelector('.today-event').textContent) && /08:30 教室/.test(p0.textContent), '活動：行事曆提示放在最醒目處、活動名稱、時間地點');
   ok(/🍱 午餐：糙米飯・滷雞腿/.test(p0.querySelector('.today-menu').textContent) && /🍪 點心：早點 饅頭／水果 香蕉／午點 綠豆湯/.test(p0.querySelector('.today-menu').textContent), '午餐（主食・主菜）與點心（早點／水果／午點）');
-  ok(/🥐 幸福廚房/.test(panels()[1].textContent) && /🍱 菜單尚未公布/.test(panels()[1].textContent), '明天：幸福廚房圖示；上課日沒有菜單 → 「菜單尚未公布」');
+  ok(hasIco(panels()[1], 'chef') && /幸福廚房/.test(panels()[1].textContent) && /菜單尚未公布/.test(panels()[1].textContent), '明天：幸福廚房圖示；上課日沒有菜單 → 「菜單尚未公布」');
 
   // B. 晚上 6 點、週五晚上、週末
   usePlan(at('2026-10-21', 18)); renderTodayCard();
@@ -100,7 +103,7 @@
   goToToday();
   const now = new Date();
   ok(state.selectedDateStr === getTodayDateStr() && state.viewYear === now.getFullYear() && state.viewMonth === now.getMonth() + 1, '「今天」按鈕：回到真正的今天（不再固定跳到 2026/10/23）');
-  ok(/whitespace-nowrap/.test($('headerClass').className) && /flex-wrap/.test($('headerClass').parentElement.className), '班名「諾貝爾 A 班」不會被擠成兩行（標題列可換行讓 Happy Life 移到下一行）');
+  ok((() => { const g = document.createRange(); g.selectNodeContents($('headerClass')); return new Set([...g.getClientRects()].map(r => Math.round(r.top))).size === 1; })() && /flex-wrap/.test($('headerClass').parentElement.className), '班名實際顯示為一行（標題列可換行讓 Happy Life 移到下一行；後台可改名稱，太長時允許換行）');
   ok(/truncate/.test($('headerSchool').className) && /min-w-0/.test($('headerSchool').parentElement.className), '學校名稱保持一行，太窄時以「…」結尾（不再把「園」擠到下一行）');
   ok(/whitespace-nowrap/.test($('spotlightHistoryBtn').className) && /whitespace-nowrap/.test($('spotlightSlideCounter').className), '「歷史焦點」與「3 / 4」不會被擠成兩行');
 

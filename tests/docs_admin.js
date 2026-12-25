@@ -28,7 +28,7 @@
   // B. 後台版面
   ok(!$('docUpload-name') && !$('docFileInput') && !$('docUploadBtn'), '舊的「上傳文件」表單已移除（新增改走同一個表單）');
   ok($('adminPanel-uploadDoc').contains($('docEditModal')) && $('adminPanel-uploadDoc').contains($('docAdminListContainer')) && !$('docEditModal').className.split(/\s+/).includes('fixed'), '表單與列表都在後台「常用文件管理」面板內；表單是內嵌的，不是彈窗');
-  ok(/常用文件管理/.test($('adminSubtabBtn-uploadDoc').textContent) && /常用文件管理/.test($('adminPanel-uploadDoc').querySelector('h4').textContent), '後台頁籤與標題為「常用文件管理」');
+  ok(/常用文件管理/.test($('adminSubtabBtn-uploadDoc').textContent) && /常用文件管理/.test($('adminPanel-uploadDoc').querySelector('h3').textContent), '後台頁籤與標題為「常用文件管理」');
   ok($('adminPanel-uploadDoc').querySelector('#btnBrowseCloudDocs') && /drive\.google\.com/.test($('btnBrowseCloudDocs').href), '「開啟 Docs 雲端資料夾」鈕移到後台');
 
   // C. 進入頁籤就有列表（資料先到、使用者後到）

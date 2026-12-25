@@ -474,6 +474,14 @@ const htmlContent = `<!DOCTYPE html>
       .admin-cards tbody td.admin-cards-full, .admin-cards tbody td[colspan] { flex: 1 1 100%; }
       .admin-cards tbody td.admin-cards-ops { flex: 1 1 100%; display: flex; justify-content: flex-end; border-top: 1px dashed #E2E8F0; padding-top: 0.5rem; }
     }
+    #eventForm-target label, #docAdminListContainer a { min-height: 24px; align-items: center; }
+    /* 平板直向：表格欄距縮小，大字模式也不用橫向捲動 */
+    @media (min-width: 768px) and (max-width: 1023px) { .admin-cards th, .admin-cards td { padding-left: 0.35rem; padding-right: 0.35rem; } }
+    /* 最小的手機（<360px）＋大字＋管理員登入：登出鈕占掉寬度，班名縮小並收起登出鈕的圖示，維持一行 */
+    @media (max-width: 359px) {
+      html.big-text header:has(#globalAdminStatus.flex) h1 { font-size: 1.05rem; }
+      html.big-text #globalAdminStatus button > span:first-child { display: none; }
+    }
     /* 後台活動列表的「諾貝爾 A」標籤：小字白字需要深一點的底色 */
     #adminEventsTableContainer .bg-peach-500 { background-color: #BF3345; }
     /* 森林首頁（遊戲化第一階段）：簡潔模式整塊收起；站點位置用百分比，手機是直向彎曲小路、電腦版是橫向小路 */
@@ -1576,7 +1584,7 @@ const htmlContent = `<!DOCTYPE html>
           🔒
         </div>
         <div>
-          <h3 data-i18n="admin.loginTitle" class="text-xl font-black text-slate-800">管理員身分驗證</h3>
+          <h2 data-i18n="admin.loginTitle" class="text-xl font-black text-slate-800">管理員身分驗證</h2>
         </div>
         <div class="space-y-3">
           <div>
@@ -1595,7 +1603,7 @@ const htmlContent = `<!DOCTYPE html>
         <div class="bg-white px-4 py-2.5 sm:p-4 rounded-3xl border border-slate-200 shadow-sm flex items-center justify-between gap-3">
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-3 h-3 shrink-0 rounded-full bg-emerald-500 animate-ping"></span>
-            <span data-i18n="admin.title" class="font-black text-slate-800 text-sm sm:text-base">諾貝爾 A 班 內容管理中心</span>
+            <h2 data-i18n="admin.title" class="m-0 font-black text-slate-800 text-sm sm:text-base">諾貝爾 A 班 內容管理中心</h2>
             <span data-i18n="admin.authenticated" class="hidden sm:inline-block shrink-0 whitespace-nowrap bg-emerald-100 text-emerald-800 text-xs px-2 py-0.5 rounded-full font-bold">已認證</span>
           </div>
         </div>
@@ -1604,7 +1612,7 @@ const htmlContent = `<!DOCTYPE html>
         <div id="adminReminders" class="bg-white px-4 py-3 sm:p-4 rounded-3xl border border-amber-200 shadow-sm space-y-2"></div>
 
         <!-- 後台功能分組（兩層）：上層 4 個組別（依更新頻率），下層只顯示目前組別的子分頁籤。對照表見 ADMIN_SUBTAB_GROUPS -->
-        <div id="adminGroupBar" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div id="adminGroupBar" role="group" aria-label="後台功能組別" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <button type="button" onclick="switchAdminGroup('daily')" id="adminGroupBtn-daily" class="admin-group-btn flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl border text-sm font-black whitespace-nowrap tap-bounce bg-slate-800 border-slate-800 text-white shadow-xs">
             <span data-i18n="admin.groupDaily">📅 日常更新</span>
           </button>
@@ -1621,45 +1629,45 @@ const htmlContent = `<!DOCTYPE html>
         </div>
 
         <!-- 後台功能子分頁籤（只顯示目前組別的；其餘加 hidden） -->
-        <div id="adminSubtabBar" class="flex flex-wrap items-center gap-1.5 pb-2 border-b border-slate-200">
-          <button onclick="switchAdminSubtab('events')" id="adminSubtabBtn-events" data-group="daily" data-i18n="admin.tabEvents" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-peach-600 text-white shadow-xs whitespace-nowrap">
+        <div id="adminSubtabBar" role="group" aria-label="這一組的功能" class="flex flex-wrap items-center gap-1.5 pb-2 border-b border-slate-200">
+          <button onclick="switchAdminSubtab('events')" aria-pressed="true" id="adminSubtabBtn-events" data-group="daily" data-i18n="admin.tabEvents" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-peach-600 text-white shadow-xs whitespace-nowrap">
             📅 行事曆活動管理
           </button>
-          <button onclick="switchAdminSubtab('menu')" id="adminSubtabBtn-menu" data-group="daily" data-i18n="admin.tabMenu" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">
+          <button onclick="switchAdminSubtab('menu')" aria-pressed="false" id="adminSubtabBtn-menu" data-group="daily" data-i18n="admin.tabMenu" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">
             🍱 每日菜單管理
           </button>
-          <button onclick="switchAdminSubtab('spotlight')" id="adminSubtabBtn-spotlight" data-group="daily" data-i18n="admin.tabSpotlight" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">
+          <button onclick="switchAdminSubtab('spotlight')" aria-pressed="false" id="adminSubtabBtn-spotlight" data-group="daily" data-i18n="admin.tabSpotlight" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">
             🌟 焦點活動管理
           </button>
-          <button onclick="switchAdminSubtab('uploadPhoto')" id="adminSubtabBtn-uploadPhoto" data-group="media" data-i18n="admin.tabUploadPhoto" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
+          <button onclick="switchAdminSubtab('uploadPhoto')" aria-pressed="false" id="adminSubtabBtn-uploadPhoto" data-group="media" data-i18n="admin.tabUploadPhoto" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
             📸 相簿批次上傳
           </button>
-          <button onclick="switchAdminSubtab('songs')" id="adminSubtabBtn-songs" data-group="media" data-i18n="admin.tabSongs" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
+          <button onclick="switchAdminSubtab('songs')" aria-pressed="false" id="adminSubtabBtn-songs" data-group="media" data-i18n="admin.tabSongs" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
             🎵 唱跳音符管理
           </button>
-          <button onclick="switchAdminSubtab('uploadDoc')" id="adminSubtabBtn-uploadDoc" data-group="media" data-i18n="admin.tabUploadDoc" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
+          <button onclick="switchAdminSubtab('uploadDoc')" aria-pressed="false" id="adminSubtabBtn-uploadDoc" data-group="media" data-i18n="admin.tabUploadDoc" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
             📂 常用文件管理
           </button>
-          <button onclick="switchAdminSubtab('themes')" id="adminSubtabBtn-themes" data-group="semester" data-i18n="admin.tabThemes" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
+          <button onclick="switchAdminSubtab('themes')" aria-pressed="false" id="adminSubtabBtn-themes" data-group="semester" data-i18n="admin.tabThemes" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
             📚 主題活動
           </button>
-          <button onclick="switchAdminSubtab('tasks')" id="adminSubtabBtn-tasks" data-group="semester" data-i18n="admin.tabTasks" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
+          <button onclick="switchAdminSubtab('tasks')" aria-pressed="false" id="adminSubtabBtn-tasks" data-group="semester" data-i18n="admin.tabTasks" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
             🎯 學期任務
           </button>
-          <button onclick="switchAdminSubtab('transition')" id="adminSubtabBtn-transition" data-group="semester" data-i18n="admin.tabTransition" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
+          <button onclick="switchAdminSubtab('transition')" aria-pressed="false" id="adminSubtabBtn-transition" data-group="semester" data-i18n="admin.tabTransition" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
             🎒 幼小銜接
           </button>
-          <button onclick="switchAdminSubtab('translations')" id="adminSubtabBtn-translations" data-group="system" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
+          <button onclick="switchAdminSubtab('translations')" aria-pressed="false" id="adminSubtabBtn-translations" data-group="system" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
             <span data-i18n="admin.tabTranslations">🌐 英文對照</span>
-            <span id="mapAdminTabBadge" class="hidden ml-1 text-[0.625rem] font-extrabold text-white bg-rose-500 px-1.5 py-0.5 rounded-full align-middle" title="有新文字尚未加入對照表"></span>
+            <span id="mapAdminTabBadge" class="hidden ml-1 text-[0.6875rem] font-extrabold text-white bg-rose-500 px-1.5 py-0.5 rounded-full align-middle" title="有新文字尚未加入對照表"></span>
           </button>
-          <button onclick="switchAdminSubtab('mobileNav')" id="adminSubtabBtn-mobileNav" data-group="system" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
+          <button onclick="switchAdminSubtab('mobileNav')" aria-pressed="false" id="adminSubtabBtn-mobileNav" data-group="system" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
             📱 手機導覽列
           </button>
-          <button onclick="switchAdminSubtab('siteTitles')" id="adminSubtabBtn-siteTitles" data-group="system" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
+          <button onclick="switchAdminSubtab('siteTitles')" aria-pressed="false" id="adminSubtabBtn-siteTitles" data-group="system" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
             🏷️ 介面標題
           </button>
-          <button onclick="switchAdminSubtab('settings')" id="adminSubtabBtn-settings" data-group="system" data-i18n="admin.tabSettings" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
+          <button onclick="switchAdminSubtab('settings')" aria-pressed="false" id="adminSubtabBtn-settings" data-group="system" data-i18n="admin.tabSettings" class="admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap hidden">
             ⚙️ 密碼與設定
           </button>
         </div>
@@ -1667,10 +1675,10 @@ const htmlContent = `<!DOCTYPE html>
         <!-- 子分頁 1: 行事曆活動管理 -->
         <div id="adminPanel-events" class="admin-panel space-y-4">
           <div id="eventFormCard" class="bg-white p-5 rounded-3xl border-2 border-emerald-200 shadow-sm transition-colors">
-            <h4 class="font-black text-slate-800 text-base mb-3 flex items-center justify-between">
+            <h3 class="font-black text-slate-800 text-base mb-3 flex items-center justify-between">
               <span>新增／編輯行事曆活動</span>
-              <button type="button" onclick="clearEventFormGuarded()" class="text-xs text-peach-600 font-bold hover:underline">清空表單</button>
-            </h4>
+              <button type="button" onclick="clearEventFormGuarded()" class="tap-min shrink-0 whitespace-nowrap text-xs text-peach-600 font-bold hover:underline">清空表單</button>
+            </h3>
             <!-- 模式橫幅：清楚標示現在是「新增」、「編輯既有活動」還是「以舊活動為範本新增」 -->
             <div id="eventFormModeBanner" class="mb-3 px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-between gap-2 flex-wrap bg-emerald-50 text-emerald-800 border border-emerald-200">
               <span id="eventFormModeText">➕ 新增活動：儲存後會建立一筆新活動</span>
@@ -1693,23 +1701,23 @@ const htmlContent = `<!DOCTYPE html>
                 </div>
                 <div>
                   <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-bold text-slate-600">行事曆提示</label>
-                    <span class="text-[0.625rem] text-slate-500 font-normal">（選填，填寫才會顯示於月曆格）</span>
+                    <label for="eventForm-calendarPrompt" class="block text-xs font-bold text-slate-600">行事曆提示</label>
+                    <span class="text-[0.6875rem] text-slate-500 font-normal">（選填，填寫才會顯示於月曆格）</span>
                   </div>
                   <input type="text" id="eventForm-calendarPrompt" placeholder="如：牙齒塗氟（未填則月曆格不顯示）" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:border-peach-500 focus:outline-none">
                 </div>
               </div>
               <div class="flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2">
-                <input type="checkbox" id="eventForm-stamp" class="mt-0.5 w-4 h-4 accent-amber-600 shrink-0 cursor-pointer">
+                <input type="checkbox" id="eventForm-stamp" class="w-6 h-6 accent-amber-600 shrink-0 cursor-pointer">
                 <label for="eventForm-stamp" class="text-xs text-slate-700 cursor-pointer"><span class="font-bold">發特殊章</span>（家長在活動期間打開網站，可以在圖章冊拿到這個活動的限定圖章）</label>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-bold text-slate-600">適用對象 *</label>
-                    <span class="text-[0.625rem] text-slate-500 font-normal">（依點擊勾選順序排序）</span>
+                    <span id="eventForm-targetLabel" class="block text-xs font-bold text-slate-600">適用對象 *</span>
+                    <span class="text-[0.6875rem] text-slate-500 font-normal">（依點擊勾選順序排序）</span>
                   </div>
-                  <div id="eventForm-target" class="w-full flex flex-wrap gap-2 pt-1 border border-slate-300 rounded-xl px-3 py-2 bg-white min-h-[38px]"></div>
+                  <div id="eventForm-target" role="group" aria-labelledby="eventForm-targetLabel" class="w-full flex flex-wrap gap-2 pt-1 border border-slate-300 rounded-xl px-3 py-2 bg-white min-h-[38px]"></div>
                   <div id="eventForm-target-preview" class="mt-1.5 text-[0.6875rem] text-slate-500 hidden flex items-center gap-1.5 flex-wrap bg-slate-50 p-2 rounded-xl border border-slate-200">
                     <span class="font-bold text-slate-600 shrink-0">已選順序：</span>
                     <div id="eventForm-target-badges" class="inline-flex items-center gap-1 flex-wrap"></div>
@@ -1750,7 +1758,7 @@ const htmlContent = `<!DOCTYPE html>
 
           <!-- 已排定活動列表 -->
           <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
-            <h4 class="font-black text-slate-800 text-base">既有排定活動一覽</h4>
+            <h3 class="font-black text-slate-800 text-base">既有排定活動一覽</h3>
             <div class="flex flex-wrap items-center gap-2">
               <input id="adminEventsSearch" type="search" oninput="adminListOnQuery('events', this.value)" placeholder="搜尋活動名稱、說明、時間地點…" class="flex-1 min-w-[10rem] px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium focus:border-peach-500 focus:outline-none" aria-label="搜尋活動">
               <select id="adminEventsCat" onchange="adminListOnFilter('events', 'cat', this.value)" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 bg-white" aria-label="類別"></select>
@@ -1772,10 +1780,10 @@ const htmlContent = `<!DOCTYPE html>
         <!-- 子分頁 2: 每日菜單管理 -->
         <div id="adminPanel-menu" class="admin-panel space-y-4 hidden">
           <div id="menuFormCard" class="bg-white p-5 rounded-3xl border-2 border-emerald-200 shadow-sm">
-            <h4 class="font-black text-slate-800 text-base mb-3 flex items-center justify-between">
+            <h3 class="font-black text-slate-800 text-base mb-3 flex items-center justify-between">
               <span>新增／編輯每日菜單</span>
-              <button type="button" onclick="loadMenuForSelectedDate(true)" class="text-xs text-amber-700 font-bold hover:underline">載入該日菜單</button>
-            </h4>
+              <button type="button" onclick="loadMenuForSelectedDate(true)" class="tap-min shrink-0 whitespace-nowrap text-xs text-amber-700 font-bold hover:underline">載入該日菜單</button>
+            </h3>
             <!-- 模式橫幅：菜單以「日期」為識別——這天沒有菜單＝新增、已有菜單＝編輯（儲存會覆蓋）、複製＝以某天的菜單為範本存到另一天 -->
             <div id="menuFormModeBanner" class="mb-3 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
               <span id="menuFormModeText">➕ 新增菜單：請先選擇日期</span>
@@ -1854,7 +1862,7 @@ const htmlContent = `<!DOCTYPE html>
           <!-- 上傳新相簿卡片 -->
           <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4">
             <div>
-              <h4 class="font-black text-slate-800 text-base">建立並上傳活動相簿至 Google Drive</h4>
+              <h3 class="font-black text-slate-800 text-base">建立並上傳活動相簿至 Google Drive</h3>
               <p class="text-xs text-slate-500 mt-0.5">
                 依照設定，系統會自動在 Albums 根目錄建立「<span class="text-teal-600 font-bold">活動主題</span>」的子資料夾，並存放照片與登記至試算表。
               </p>
@@ -1903,7 +1911,7 @@ const htmlContent = `<!DOCTYPE html>
                 <div class="flex items-center gap-3">
                   <span id="albumUploadSpinIcon" class="text-2xl animate-spin">⏳</span>
                   <div>
-                    <h5 id="albumUploadStatusTitle" class="text-sm font-black text-teal-950">正在準備相簿上傳...</h5>
+                    <h4 id="albumUploadStatusTitle" class="text-sm font-black text-teal-950">正在準備相簿上傳...</h4>
                     <p id="albumUploadStatusSub" class="text-xs text-teal-700/80 font-medium mt-0.5">系統將分批安全上傳，請保持網頁開啟</p>
                   </div>
                 </div>
@@ -1921,15 +1929,15 @@ const htmlContent = `<!DOCTYPE html>
               <!-- 資訊三格統計數據 (已完成 / 已耗時 / 預估剩餘) -->
               <div class="grid grid-cols-3 gap-2 pt-1 text-center">
                 <div class="bg-white/80 backdrop-blur rounded-2xl p-2.5 border border-teal-100/80 shadow-2xs">
-                  <div class="text-[0.65rem] text-slate-500 font-bold">已完成相片</div>
+                  <div class="text-[0.6875rem] text-slate-500 font-bold">已完成相片</div>
                   <div id="albumUploadProcessedText" class="text-xs sm:text-sm font-black text-slate-800 mt-0.5">0 張</div>
                 </div>
                 <div class="bg-white/80 backdrop-blur rounded-2xl p-2.5 border border-teal-100/80 shadow-2xs">
-                  <div class="text-[0.65rem] text-slate-500 font-bold">已耗時</div>
+                  <div class="text-[0.6875rem] text-slate-500 font-bold">已耗時</div>
                   <div id="albumUploadElapsedText" class="text-xs sm:text-sm font-black text-slate-800 mt-0.5">0 秒</div>
                 </div>
                 <div class="bg-white/80 backdrop-blur rounded-2xl p-2.5 border border-teal-100/80 shadow-2xs">
-                  <div class="text-[0.65rem] text-slate-500 font-bold">預估剩餘時間</div>
+                  <div class="text-[0.6875rem] text-slate-500 font-bold">預估剩餘時間</div>
                   <div id="albumUploadEtaText" class="text-xs sm:text-sm font-black text-teal-600 mt-0.5">計算中...</div>
                 </div>
               </div>
@@ -1986,7 +1994,7 @@ const htmlContent = `<!DOCTYPE html>
           <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4">
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
               <div>
-                <h4 class="font-black text-slate-800 text-base">既有活動相簿管理一覽</h4>
+                <h3 class="font-black text-slate-800 text-base">既有活動相簿管理一覽</h3>
                 <p class="text-xs text-slate-500 mt-0.5">可在此直接編輯相簿之活動類別與主題名稱，或刪除相簿。</p>
               </div>
               <div class="flex items-center gap-2">
@@ -2007,11 +2015,11 @@ const htmlContent = `<!DOCTYPE html>
               <table class="admin-cards w-full text-left text-xs border-collapse">
                 <thead>
                   <tr class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
-                    <th class="py-2.5 px-3 rounded-l-xl">封面</th>
-                    <th class="py-2.5 px-3">活動類別</th>
-                    <th class="py-2.5 px-3">活動主題</th>
-                    <th class="py-2.5 px-3 text-center">照片數</th>
-                    <th class="py-2.5 px-3 text-right rounded-r-xl">管理操作</th>
+                    <th scope="col" class="py-2.5 px-3 rounded-l-xl">封面</th>
+                    <th scope="col" class="py-2.5 px-3">活動類別</th>
+                    <th scope="col" class="py-2.5 px-3">活動主題</th>
+                    <th scope="col" class="py-2.5 px-3 text-center">照片數</th>
+                    <th scope="col" class="py-2.5 px-3 text-right rounded-r-xl">管理操作</th>
                   </tr>
                 </thead>
                 <tbody id="adminAlbumsTableBody" class="divide-y divide-slate-100 font-medium text-slate-700">
@@ -2030,10 +2038,10 @@ const htmlContent = `<!DOCTYPE html>
               <span id="songFormModeText">➕ 新增歌曲：儲存後會建立一首新的歌曲</span>
             </div>
             <div>
-              <h4 id="songFormTitle" class="font-black text-slate-800 text-base">新增歌曲</h4>
+              <h3 id="songFormTitle" class="font-black text-slate-800 text-base">新增歌曲</h3>
               <p class="text-xs text-slate-500 mt-0.5">
                 音樂檔會存入 Google Drive「唱跳音符」資料夾（
-                <a href="https://drive.google.com/drive/folders/1vurxReuOW0laMDw1xSSOqeM5zT0TCmBQ" target="_blank" rel="noopener noreferrer" class="text-fuchsia-700 font-bold hover:underline">開啟資料夾</a>
+                <a href="https://drive.google.com/drive/folders/1vurxReuOW0laMDw1xSSOqeM5zT0TCmBQ" target="_blank" rel="noopener noreferrer" class="tap-min inline-flex items-center text-fuchsia-700 font-bold hover:underline">開啟資料夾</a>
                 ）。類別請直接在 Google 試算表的 <b>SongCategories</b> 工作表新增，重新整理後即會出現在下方選單。
               </p>
             </div>
@@ -2101,7 +2109,7 @@ const htmlContent = `<!DOCTYPE html>
           <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4">
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
               <div>
-                <h4 class="font-black text-slate-800 text-base">既有歌曲清單</h4>
+                <h3 class="font-black text-slate-800 text-base">既有歌曲清單</h3>
                 <p class="text-xs text-slate-500 mt-0.5">可編輯歌曲資訊或更換音樂檔；刪除只會移除清單項目，不會刪除 Google Drive 內的檔案。</p>
               </div>
               <div class="flex items-center gap-2">
@@ -2135,12 +2143,12 @@ const htmlContent = `<!DOCTYPE html>
               <table class="admin-cards w-full text-left text-xs border-collapse">
                 <thead>
                   <tr class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
-                    <th class="admin-cards-keep py-2.5 px-3 rounded-l-xl w-8"><input type="checkbox" id="songBatchPageAll" onchange="songBatchTogglePage(this.checked)" class="accent-fuchsia-600 w-4 h-4" title="選取／取消這一頁的歌曲" aria-label="選取這一頁的歌曲"><span class="md:hidden">選取這一頁</span></th>
-                    <th class="py-2.5 px-3">縮圖</th>
-                    <th class="py-2.5 px-3">類別</th>
-                    <th class="py-2.5 px-3">歌名</th>
-                    <th class="py-2.5 px-3">音樂檔</th>
-                    <th class="py-2.5 px-3 text-right rounded-r-xl">管理操作</th>
+                    <th scope="col" class="admin-cards-keep py-2.5 px-3 rounded-l-xl w-8"><input type="checkbox" id="songBatchPageAll" onchange="songBatchTogglePage(this.checked)" class="accent-fuchsia-600 w-6 h-6" title="選取／取消這一頁的歌曲" aria-label="選取這一頁的歌曲"><span class="md:hidden">選取這一頁</span></th>
+                    <th scope="col" class="py-2.5 px-3">縮圖</th>
+                    <th scope="col" class="py-2.5 px-3">類別</th>
+                    <th scope="col" class="py-2.5 px-3">歌名</th>
+                    <th scope="col" class="py-2.5 px-3">音樂檔</th>
+                    <th scope="col" class="py-2.5 px-3 text-right rounded-r-xl">管理操作</th>
                   </tr>
                 </thead>
                 <tbody id="adminSongsTableBody" class="divide-y divide-slate-100 font-medium text-slate-700">
@@ -2158,7 +2166,7 @@ const htmlContent = `<!DOCTYPE html>
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-xl">📂</span>
-                <h4 class="font-black text-slate-800 text-base">常用文件管理</h4>
+                <h3 class="font-black text-slate-800 text-base">常用文件管理</h3>
               </div>
               <p class="text-xs text-slate-500 mt-0.5">新增、編輯、複製、刪除常用文件；檔案會存入 Google Drive 的 Docs 資料夾，前台只提供下載。</p>
             </div>
@@ -2217,9 +2225,9 @@ const htmlContent = `<!DOCTYPE html>
                   </span>
                 </label>
 
-                <div id="docModal-filesBox">
+                <div id="docModal-filesBox" role="group" aria-labelledby="docModal-filesLabel">
                   <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-bold text-slate-700">檔案（一份文件最多 10 個，每個最大 25 MB）</label>
+                    <span id="docModal-filesLabel" class="block text-xs font-bold text-slate-700">檔案（一份文件最多 10 個，每個最大 25 MB）</span>
                     <span id="docModal-fileCount" class="text-[0.6875rem] font-bold text-slate-500">0 / 10</span>
                   </div>
                   <div id="docModal-fileList" class="space-y-2 rounded-2xl border border-slate-200 bg-slate-50/60 p-2"></div>
@@ -2288,9 +2296,9 @@ const htmlContent = `<!DOCTYPE html>
           <!-- 文件列表 -->
           <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
-              <h5 class="text-sm font-black text-slate-800 flex items-center gap-1.5">
+              <h4 class="text-sm font-black text-slate-800 flex items-center gap-1.5">
                 <span>📋</span> 現有常用文件列表
-              </h5>
+              </h4>
               <span id="docAdminCountBadge" class="text-xs text-slate-500 font-bold">共 0 份文件</span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -2311,7 +2319,7 @@ const htmlContent = `<!DOCTYPE html>
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-xl">🎯</span>
-                <h4 class="font-black text-slate-800 text-base">學期任務管理</h4>
+                <h3 class="font-black text-slate-800 text-base">學期任務管理</h3>
               </div>
               <p class="text-xs text-slate-500 mt-0.5">每學期開始時整理一次：「班級小任務」與「家長配合事項」，前台用圖示卡片呈現；新學期可先整批複製上學期，再逐筆修改。</p>
             </div>
@@ -2376,7 +2384,7 @@ const htmlContent = `<!DOCTYPE html>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
-              <h5 class="text-sm font-black text-slate-800 flex items-center gap-1.5"><span>📋</span> 新學期：整批複製上學期</h5>
+              <h4 class="text-sm font-black text-slate-800 flex items-center gap-1.5"><span>📋</span> 新學期：整批複製上學期</h4>
               <p class="text-xs text-slate-500">把某個學期的所有任務複製到另一個學期，之後再逐筆修改。目標學期必須還沒有任何任務（避免重複）。學期清單在試算表 ThemeSemesters 工作表。</p>
               <div class="flex flex-wrap items-center gap-2">
                 <select id="taskCopyFrom" onchange="this.dataset.touched='1'" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 bg-white" aria-label="來源學期"></select>
@@ -2386,7 +2394,7 @@ const htmlContent = `<!DOCTYPE html>
               </div>
             </div>
             <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
-              <h5 class="text-sm font-black text-slate-800 flex items-center gap-1.5"><span>🖼️</span> 學期總覽圖（選填）</h5>
+              <h4 class="text-sm font-black text-slate-800 flex items-center gap-1.5"><span>🖼️</span> 學期總覽圖（選填）</h4>
               <p class="text-xs text-slate-500">在前台「學期任務」頁最上方多放一張你做好的資訊圖表。把圖檔放進 Google Drive（設為「知道連結的人可檢視」），貼上共用連結；留白再儲存＝清除。</p>
               <div class="flex flex-wrap items-center gap-2">
                 <select id="taskOverviewSemester" onchange="renderTaskOverviewTool()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 bg-white" aria-label="學期"></select>
@@ -2400,7 +2408,7 @@ const htmlContent = `<!DOCTYPE html>
 
           <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
-              <h5 class="text-sm font-black text-slate-800 flex items-center gap-1.5"><span>📋</span> 現有學期任務列表</h5>
+              <h4 class="text-sm font-black text-slate-800 flex items-center gap-1.5"><span>📋</span> 現有學期任務列表</h4>
               <span id="taskAdminCountBadge" class="text-xs text-slate-500 font-bold">共 0 筆任務</span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -2418,7 +2426,7 @@ const htmlContent = `<!DOCTYPE html>
         <div id="adminPanel-transition" class="admin-panel space-y-4 hidden">
           <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
-              <div class="flex items-center gap-2"><span class="text-xl">🎒</span><h4 class="font-black text-slate-800 text-base">幼小銜接管理</h4></div>
+              <div class="flex items-center gap-2"><span class="text-xl">🎒</span><h3 class="font-black text-slate-800 text-base">幼小銜接管理</h3></div>
               <p class="text-xs text-slate-500 mt-0.5">「銜接計畫」逐項管理（在園／在家／一起），家長可在前台勾選、列印；「銜接文章」放自己寫的摘要、重點與短引言，並附原文連結（不要貼整篇他人文章）。</p>
             </div>
             <div class="flex items-center gap-2 shrink-0 flex-wrap justify-end">
@@ -2458,7 +2466,7 @@ const htmlContent = `<!DOCTYPE html>
           </div>
 
           <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
-            <h5 class="text-sm font-black text-slate-800 flex items-center gap-1.5"><span>📋</span> 新學年度：整批複製去年的計畫</h5>
+            <h4 class="text-sm font-black text-slate-800 flex items-center gap-1.5"><span>📋</span> 新學年度：整批複製去年的計畫</h4>
             <p class="text-xs text-slate-500">把某個學年度的所有計畫項目複製到新的學年度，之後再逐項修改。目標學年度必須還沒有任何項目（避免重複）。</p>
             <div class="flex flex-wrap items-center gap-2">
               <select id="trCopyFrom" onchange="this.dataset.touched='1'" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 bg-white" aria-label="來源學年度"></select>
@@ -2469,7 +2477,7 @@ const htmlContent = `<!DOCTYPE html>
           </div>
 
           <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
-            <div class="flex items-center justify-between"><h5 class="text-sm font-black text-slate-800 flex items-center gap-1.5"><span>📋</span> 銜接計畫項目</h5><span id="trItemCountBadge" class="text-xs text-slate-500 font-bold">共 0 個項目</span></div>
+            <div class="flex items-center justify-between"><h4 class="text-sm font-black text-slate-800 flex items-center gap-1.5"><span>📋</span> 銜接計畫項目</h4><span id="trItemCountBadge" class="text-xs text-slate-500 font-bold">共 0 個項目</span></div>
             <div class="flex flex-wrap items-center gap-2">
               <input id="adminTrItemsSearch" type="search" oninput="adminListOnQuery('trItems', this.value)" placeholder="搜尋項目內容、類別…" class="flex-1 min-w-[10rem] px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium focus:border-peach-500 focus:outline-none" aria-label="搜尋銜接計畫項目">
               <select id="adminTrItemsYear" onchange="adminListOnFilter('trItems', 'year', this.value)" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 bg-white" aria-label="學年度"></select>
@@ -2509,7 +2517,7 @@ const htmlContent = `<!DOCTYPE html>
           </div>
 
           <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
-            <div class="flex items-center justify-between"><h5 class="text-sm font-black text-slate-800 flex items-center gap-1.5"><span>📖</span> 銜接文章</h5><span id="trArtCountBadge" class="text-xs text-slate-500 font-bold">共 0 篇</span></div>
+            <div class="flex items-center justify-between"><h4 class="text-sm font-black text-slate-800 flex items-center gap-1.5"><span>📖</span> 銜接文章</h4><span id="trArtCountBadge" class="text-xs text-slate-500 font-bold">共 0 篇</span></div>
             <div id="trArtListContainer" class="space-y-2"></div>
           </div>
         </div>
@@ -2521,7 +2529,7 @@ const htmlContent = `<!DOCTYPE html>
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-xl">🌟</span>
-                <h4 class="font-black text-slate-800 text-base">焦點活動管理</h4>
+                <h3 class="font-black text-slate-800 text-base">焦點活動管理</h3>
               </div>
               <p class="text-xs text-slate-500 mt-0.5">支援多筆焦點活動、自動上下架排程、獨立輪播停留秒數、圖片與影片</p>
             </div>
@@ -2538,9 +2546,9 @@ const htmlContent = `<!DOCTYPE html>
           <!-- 焦點活動列表清單 -->
           <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
-              <h5 class="text-sm font-black text-slate-800 flex items-center gap-1.5">
+              <h4 class="text-sm font-black text-slate-800 flex items-center gap-1.5">
                 <span>📋</span> 現有焦點活動列表
-              </h5>
+              </h4>
               <span id="spAdminCountBadge" class="text-xs text-slate-500 font-bold">共 0 個活動</span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -2574,10 +2582,10 @@ const htmlContent = `<!DOCTYPE html>
               <span id="spFormModeText">➕ 新增焦點活動：儲存後會建立一筆新的焦點活動</span>
             </div>
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h4 id="spAdminFormTitle" class="font-black text-slate-800 text-base flex items-center gap-1.5">
+              <h3 id="spAdminFormTitle" class="font-black text-slate-800 text-base flex items-center gap-1.5">
                 <span>✏️</span> 編輯焦點活動
-              </h4>
-              <button type="button" onclick="cancelSpotlightEdit()" class="text-slate-500 hover:text-slate-600 text-xs font-bold px-2 py-1 rounded-lg">
+              </h3>
+              <button type="button" onclick="cancelSpotlightEdit()" class="shrink-0 whitespace-nowrap tap-min text-slate-500 hover:text-slate-600 text-xs font-bold px-2 py-1 rounded-lg">
                 ✕ 取消關閉
               </button>
             </div>
@@ -2636,17 +2644,17 @@ const htmlContent = `<!DOCTYPE html>
               </div>
 
               <!-- 圖片與影片預覽與狀態卡片 -->
-              <div id="spImagePreviewContainer" class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 overflow-hidden">
+              <div id="spImagePreviewContainer" class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-3 min-w-0">
                   <div class="w-24 h-16 rounded-xl bg-slate-200 overflow-hidden shrink-0 border border-slate-200 flex items-center justify-center relative shadow-2xs">
                     <img id="spImagePreviewImg" src="" alt="預覽" class="w-full h-full object-cover">
                     <div id="spVideoPreviewBadge" class="absolute inset-0 bg-black/40 flex items-center justify-center text-white text-xs font-bold hidden">
                       🎬 影片
                     </div>
                   </div>
-                  <div class="min-w-0">
-                    <div id="spImageUploadStatus" class="text-xs font-bold text-slate-800 truncate">目前焦點活動媒體</div>
-                    <div class="text-[0.625rem] text-slate-500 mt-0.5">雲端存檔目標：Google Drive ➔ 桃子腳幼兒園 ➔ Acticity</div>
+                  <div class="min-w-[8rem] flex-1">
+                    <div id="spImageUploadStatus" class="text-xs font-bold text-slate-800 break-words">目前焦點活動媒體</div>
+                    <div class="text-[0.6875rem] text-slate-500 mt-0.5">雲端存檔目標：Google Drive ➔ 桃子腳幼兒園 ➔ Acticity</div>
                   </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -2705,13 +2713,13 @@ const htmlContent = `<!DOCTYPE html>
               <div class="w-full bg-amber-100 rounded-full h-2.5 overflow-hidden">
                 <div id="spUploadProgressBar" class="bg-gradient-to-r from-amber-400 to-peach-500 h-full rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
               </div>
-              <div id="spUploadDetail" class="text-[0.625rem] text-slate-500 text-right"></div>
+              <div id="spUploadDetail" class="text-[0.6875rem] text-slate-500 text-right"></div>
             </div>
 
             <!-- 上傳結果訊息 (預設隱藏) -->
             <div id="spUploadResultContainer" class="hidden p-3.5 rounded-2xl border space-y-1">
               <div id="spUploadResultText" class="text-xs font-bold flex items-center gap-1.5"></div>
-              <div id="spUploadResultDetail" class="text-[0.625rem] text-slate-500"></div>
+              <div id="spUploadResultDetail" class="text-[0.6875rem] text-slate-500"></div>
             </div>
 
             <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
@@ -2766,10 +2774,10 @@ const htmlContent = `<!DOCTYPE html>
         <div id="adminPanel-translations" class="admin-panel space-y-4 hidden">
           <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="font-black text-slate-800 text-base flex items-center gap-2">🌐 英文對照表</h4>
+              <h3 class="font-black text-slate-800 text-base flex items-center gap-2">🌐 英文對照表</h3>
               <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-2xl">
-                <button type="button" id="mapAdminKind-text" onclick="mapAdminSetKind('text')" class="px-3 py-1 rounded-xl text-xs font-bold bg-white text-slate-800 shadow-xs"><span>內容（活動、菜單等）</span><span id="mapAdminKindBadge-text" class="hidden ml-1 text-[0.625rem] font-extrabold text-white bg-rose-500 px-1.5 py-0.5 rounded-full align-middle"></span></button>
-                <button type="button" id="mapAdminKind-name" onclick="mapAdminSetKind('name')" class="px-3 py-1 rounded-xl text-xs font-bold text-slate-600"><span>名稱（類別、班級）</span><span id="mapAdminKindBadge-name" class="hidden ml-1 text-[0.625rem] font-extrabold text-white bg-rose-500 px-1.5 py-0.5 rounded-full align-middle"></span></button>
+                <button type="button" id="mapAdminKind-text" onclick="mapAdminSetKind('text')" class="px-3 py-1 rounded-xl text-xs font-bold bg-white text-slate-800 shadow-xs"><span>內容（活動、菜單等）</span><span id="mapAdminKindBadge-text" class="hidden ml-1 text-[0.6875rem] font-extrabold text-white bg-rose-500 px-1.5 py-0.5 rounded-full align-middle"></span></button>
+                <button type="button" id="mapAdminKind-name" onclick="mapAdminSetKind('name')" class="px-3 py-1 rounded-xl text-xs font-bold text-slate-600"><span>名稱（類別、班級）</span><span id="mapAdminKindBadge-name" class="hidden ml-1 text-[0.6875rem] font-extrabold text-white bg-rose-500 px-1.5 py-0.5 rounded-full align-middle"></span></button>
               </div>
             </div>
             <p class="text-[0.6875rem] text-slate-500 leading-relaxed">流程：① 同步新文字 → ② 產生草稿（機器翻譯，不會公開）→ ③ 核對並修改英文 → ④ 儲存變更。英文空白的文字，英文介面會顯示中文。也可以直接在 Google 試算表的 TextMap／NameMap 編輯，兩種方式並存。中文只差一兩個字的內容（例如「和」與「與」）會標示「🔗 相似文字」，可用「有相似文字」篩選，並把其中一筆的英文套用到其餘相似列。</p>
@@ -2792,7 +2800,7 @@ const htmlContent = `<!DOCTYPE html>
 
             <div class="flex flex-wrap items-center gap-2">
               <input id="mapAdminSearch" type="search" oninput="mapAdminOnQuery(this.value)" placeholder="搜尋中文或英文…" class="flex-1 min-w-[140px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs" aria-label="搜尋">
-              <select id="mapAdminFilter" onchange="mapAdminOnFilter(this.value)" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 bg-white" aria-label="篩選">
+              <select id="mapAdminFilter" onchange="mapAdminOnFilter(this.value)" class="min-w-0 max-w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 bg-white" aria-label="篩選">
                 <option value="all">全部</option>
                 <option value="missing">尚未翻譯</option>
                 <option value="draft">有草稿待確認</option>
@@ -2827,7 +2835,7 @@ const htmlContent = `<!DOCTYPE html>
 
         <div id="adminPanel-mobileNav" class="admin-panel space-y-4 hidden">
           <div id="mobileNavSettingsCard" class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3 max-w-xl">
-            <h4 class="font-black text-slate-800 text-base">📱 手機底部導覽列</h4>
+            <h3 class="font-black text-slate-800 text-base">📱 手機底部導覽列</h3>
             <p class="text-xs text-slate-500">手機畫面最下方固定 4 個頁面＋「更多」（其他頁面、大字、English、管理後台在「更多」裡）。由左到右依序選擇，同一個頁面不能選兩次。</p>
             <div id="mobileNavSlots" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
             <div class="flex flex-wrap items-center justify-end gap-2">
@@ -2839,7 +2847,7 @@ const htmlContent = `<!DOCTYPE html>
 
         <div id="adminPanel-siteTitles" class="admin-panel space-y-4 hidden">
           <div id="siteTitlesCard" class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4 max-w-2xl">
-            <h4 class="font-black text-slate-800 text-base">🏷️ 介面標題</h4>
+            <h3 class="font-black text-slate-800 text-base">🏷️ 介面標題</h3>
             <p class="text-xs text-slate-500 leading-relaxed">設定網站最上方（頁首）與最下方（頁尾）的文字。欄位留空，或按該欄的「恢復預設」，就是使用原本的文字。儲存後整個網站立刻換上新文字。</p>
             <div id="siteTitlesFields" class="space-y-5"></div>
             <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3 text-xs text-sky-900 leading-relaxed space-y-2">
@@ -2855,7 +2863,7 @@ const htmlContent = `<!DOCTYPE html>
 
         <div id="adminPanel-settings" class="admin-panel space-y-4 hidden">
           <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4 max-w-xl">
-            <h4 class="font-black text-slate-800 text-base">密碼與系統設定</h4>
+            <h3 class="font-black text-slate-800 text-base">密碼與系統設定</h3>
             <div>
               <label for="setting-newPassword" class="block text-xs font-bold text-slate-600 mb-1">修改管理員密碼</label>
               <input type="text" id="setting-newPassword" placeholder="輸入新的管理密碼" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium">
@@ -2864,7 +2872,7 @@ const htmlContent = `<!DOCTYPE html>
             <div>
               <label for="setting-activityFolderUrl" class="block text-xs font-bold text-slate-600 mb-1">Acticity 雲端資料夾網址或 ID</label>
               <input type="text" id="setting-activityFolderUrl" placeholder="例如：https://drive.google.com/drive/folders/..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium">
-              <p class="text-[0.625rem] text-slate-500 mt-1">點擊「開啟 Acticity 雲端資料夾」時會直接開啟此網址，預設自動關聯至 Google Drive 相簿同層之 Acticity 資料夾。</p>
+              <p class="text-[0.6875rem] text-slate-500 mt-1">點擊「開啟 Acticity 雲端資料夾」時會直接開啟此網址，預設自動關聯至 Google Drive 相簿同層之 Acticity 資料夾。</p>
             </div>
             <div class="flex justify-end pt-2">
               <button onclick="saveSystemSettings()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-black text-white font-bold text-xs shadow-sm tap-bounce">
@@ -2899,7 +2907,7 @@ const htmlContent = `<!DOCTYPE html>
         </button>
       </div>
 
-      <div id="activityPickerLoading" class="py-12 text-center text-slate-400 font-bold flex flex-col items-center justify-center gap-2">
+      <div id="activityPickerLoading" class="py-12 text-center text-slate-500 font-bold flex flex-col items-center justify-center gap-2">
         <div class="w-10 h-10 border-3 border-teal-200 border-t-teal-600 rounded-full animate-spin"></div>
         <span class="text-xs">正在讀取 Acticity 資料夾檔案清單...</span>
       </div>
@@ -3308,7 +3316,7 @@ const htmlContent = `<!DOCTYPE html>
           <input type="text" id="editAlbum-title" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium focus:border-teal-500 focus:outline-none" placeholder="如：牙齒塗氟日口腔檢查">
         </div>
 
-        <div class="bg-teal-50/60 p-3 rounded-2xl border border-teal-200/80 text-[11px] text-teal-800">
+        <div class="bg-teal-50/60 p-3 rounded-2xl border border-teal-200/80 text-[0.6875rem] text-teal-800">
           💡 儲存後將同步更新 Google Sheets《Albums》試算表與 Google Drive 資料夾名稱。
         </div>
 
@@ -5417,7 +5425,7 @@ const htmlContent = `<!DOCTYPE html>
       }
       mapAdminKinds().forEach(function(kk) {
         const b = document.getElementById('mapAdminKind-' + kk);
-        if (b) b.className = 'px-3 py-1 rounded-xl text-xs font-bold ' + (kk === k ? 'bg-white text-slate-800 shadow-xs' : 'text-slate-600');
+        if (b) { b.className = 'px-3 py-1 rounded-xl text-xs font-bold ' + (kk === k ? 'bg-white text-slate-800 shadow-xs' : 'text-slate-600'); b.setAttribute('aria-pressed', kk === k ? 'true' : 'false'); }
       });
     }
 
@@ -5460,17 +5468,17 @@ const htmlContent = `<!DOCTYPE html>
         const isUnused = String(r.used_in || '').trim() === unused;
         const isManual = String(r.used_in || '').trim() === MAP_ADMIN_MANUAL_LABEL;
         if ((isUnused || isManual) && !r.isNew) {
-          const cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'mt-1 shrink-0'; cb.title = isManual ? '選取以刪除（手動新增的項目，可能仍在網站上使用）' : '選取以刪除（目前沒有使用）';
+          const cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'w-6 h-6 shrink-0'; cb.setAttribute('aria-label', '選取「' + r.zh + '」以刪除'); cb.title = isManual ? '選取以刪除（手動新增的項目，可能仍在網站上使用）' : '選取以刪除（目前沒有使用）';
           cb.checked = !!mapAdmin.sel[r.zh];
           cb.addEventListener('change', function() { if (cb.checked) mapAdmin.sel[r.zh] = true; else delete mapAdmin.sel[r.zh]; mapAdminUpdateControls(); });
           c1.appendChild(cb);
         }
         const zhBox = document.createElement('div'); zhBox.className = 'min-w-0';
         const zh = document.createElement('div'); zh.className = 'text-xs font-bold text-slate-800 whitespace-pre-wrap break-words'; zh.textContent = r.zh;
-        const src = document.createElement('div'); src.className = 'text-[0.625rem] text-slate-600 break-words'; src.textContent = r.used_in || '';
+        const src = document.createElement('div'); src.className = 'text-[0.6875rem] text-slate-600 break-words'; src.textContent = r.used_in || '';
         zhBox.appendChild(zh); zhBox.appendChild(src);
         if (r.sim !== undefined && simInfo) {
-          const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'map-sim-badge mt-1 px-2 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-[0.625rem] font-bold text-indigo-700 cursor-pointer';
+          const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'map-sim-badge mt-1 px-2 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-[0.6875rem] font-bold text-indigo-700 cursor-pointer';
           sb.textContent = '🔗 相似文字共 ' + simInfo.members[r.sim].length + ' 筆' + (mapAdmin.simGroup === r.sim ? '（顯示中）' : '，只看這組');
           sb.addEventListener('click', function() { mapAdminFocusSimilar(r.sim); });
           zhBox.appendChild(sb);
@@ -5492,6 +5500,7 @@ const htmlContent = `<!DOCTYPE html>
         const c3 = document.createElement('div'); c3.className = hasDraft ? 'sm:col-span-5' : 'sm:col-span-8';
         const inp = document.createElement('input'); inp.type = 'text'; inp.value = r.cur || ''; inp.maxLength = isText ? 600 : 100;
         inp.placeholder = '尚未翻譯（英文介面會顯示中文）';
+        inp.setAttribute('aria-label', '「' + r.zh + '」的英文');
         inp.className = 'w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs';
         inp.addEventListener('input', function() { mapAdminSetValue(r.zh, inp.value); row.classList.toggle('bg-amber-50/60', mapAdminIsChanged(r.zh)); });
         c3.appendChild(inp);
@@ -6073,7 +6082,7 @@ const htmlContent = `<!DOCTYPE html>
         badgesEl.innerHTML = '';
       } else {
         previewEl.style.display = 'flex';
-        badgesEl.innerHTML = renderTargetBadges(orderedStr, 'sm');
+        badgesEl.innerHTML = renderTargetBadges(orderedStr, 'admin');
       }
     }
 
@@ -6143,8 +6152,8 @@ const htmlContent = `<!DOCTYPE html>
       const targets = targetStr.split(/[,，]+/).map(t => t.trim()).filter(Boolean);
       if (targets.length === 0) targets.push('全園');
 
-      const isSm = size === 'sm';
-      const sizeClasses = isSm ? 'text-[0.625rem] px-2 py-0.5' : 'text-xs px-2.5 py-0.5';
+      const isSm = size !== 'md';
+      const sizeClasses = size === 'admin' ? 'text-[0.6875rem] px-2 py-0.5' : isSm ? 'text-[0.625rem] px-2 py-0.5' : 'text-xs px-2.5 py-0.5';
 
       return targets.map(t => {
         const isNobelA = t.includes('諾貝爾A') || t.includes('諾貝爾 A') || t.includes('諾A');
@@ -11322,15 +11331,15 @@ const htmlContent = `<!DOCTYPE html>
         tr.className = 'hover:bg-slate-50/80 transition-colors';
         const thumb = getSongThumbUrl(song);
         const fullSong = adminSongFull(song);
-        const lockBadge = fullSong.noDownload ? ' <span class="admin-song-lock inline-block text-[10px] font-extrabold text-rose-700 bg-rose-50 border border-rose-200 px-1.5 py-0.5 rounded-full whitespace-nowrap">🔒 不開放下載</span>' : '';
+        const lockBadge = fullSong.noDownload ? ' <span class="admin-song-lock inline-block text-[0.6875rem] font-extrabold text-rose-700 bg-rose-50 border border-rose-200 px-1.5 py-0.5 rounded-full whitespace-nowrap">🔒 不開放下載</span>' : '';
         const fileCell = (fullSong.downloadUrl
-          ? '<a href="' + (escUrl(fullSong.downloadUrl) || '#') + '" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-bold hover:underline">✅ ' + songEsc(fullSong.fileName || '已上傳') + '</a>' + (fullSong.fileSize ? '<div class="text-[10px] text-slate-500">' + formatSongBytes(fullSong.fileSize) + '</div>' : '')
+          ? '<a href="' + (escUrl(fullSong.downloadUrl) || '#') + '" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-bold hover:underline">✅ ' + songEsc(fullSong.fileName || '已上傳') + '</a>' + (fullSong.fileSize ? '<div class="text-[0.6875rem] text-slate-500">' + formatSongBytes(fullSong.fileSize) + '</div>' : '')
           : '<span class="text-slate-500">— 未上傳</span>') + lockBadge;
         tr.innerHTML =
-          '<td class="py-2.5 px-3"><input type="checkbox" class="song-batch-cb accent-fuchsia-600 w-4 h-4" aria-label="選取這首歌曲"></td>' +
+          '<td class="py-2.5 px-3"><input type="checkbox" class="song-batch-cb accent-fuchsia-600 w-6 h-6" aria-label="選取這首歌曲"></td>' +
           '<td class="py-2.5 px-3">' + (thumb ? '<img src="' + escUrl(thumb) + '" class="w-16 aspect-video object-cover rounded-lg border border-slate-200">' : '') + '</td>' +
-          '<td class="py-2.5 px-3 whitespace-nowrap"><span class="' + getSongCategoryBadgeClass(song.category) + ' px-2.5 py-0.5 rounded-full text-[10px] font-extrabold inline-block">' + songEsc(song.category || '未分類') + '</span></td>' +
-          '<td class="admin-cards-main py-2.5 px-3 font-bold text-slate-800"><div class="line-clamp-2">' + songEsc(song.title) + '</div>' + (song.duration ? '<div class="text-[11px] text-slate-500 font-semibold mt-0.5">⏱️ ' + songEsc(formatSongDuration(song.duration)) + '</div>' : '') + '</td>' +
+          '<td class="py-2.5 px-3 whitespace-nowrap"><span class="' + getSongCategoryBadgeClass(song.category) + ' px-2.5 py-0.5 rounded-full text-[0.6875rem] font-extrabold inline-block">' + songEsc(song.category || '未分類') + '</span></td>' +
+          '<td class="admin-cards-main py-2.5 px-3 font-bold text-slate-800"><div class="line-clamp-2">' + songEsc(song.title) + '</div>' + (song.duration ? '<div class="text-[0.6875rem] text-slate-500 font-semibold mt-0.5">⏱️ ' + songEsc(formatSongDuration(song.duration)) + '</div>' : '') + '</td>' +
           '<td class="py-2.5 px-3">' + fileCell + '</td>' +
           '<td class="admin-cards-ops py-2.5 px-3 text-right whitespace-nowrap space-x-1.5"></td>';
 
@@ -11861,6 +11870,7 @@ const htmlContent = `<!DOCTYPE html>
       const targetBtn = document.getElementById(\`adminSubtabBtn-\${subtab}\`);
       if (targetPanel) targetPanel.classList.remove('hidden');
       if (targetBtn) targetBtn.className = 'admin-subtab-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-peach-600 text-white shadow-xs whitespace-nowrap';
+      document.querySelectorAll('.admin-subtab-btn').forEach(function(btn) { btn.setAttribute('aria-pressed', btn === targetBtn ? 'true' : 'false'); });
 
       if (subtab === 'events') renderAdminEventsTable();
       if (subtab === 'spotlight') renderAdminSpotlightsList();
@@ -12683,7 +12693,7 @@ const htmlContent = `<!DOCTYPE html>
         };
         const atFirst = info.page <= 0, atLast = info.page >= info.pages - 1;
         nav.appendChild(mk('first', atFirst)); nav.appendChild(mk('prev', atFirst));
-        const pg = document.createElement('span'); pg.className = 'admin-pager-page min-w-[3.5rem] text-center text-xs font-black text-slate-600'; pg.textContent = (info.page + 1) + ' / ' + info.pages;
+        const pg = document.createElement('span'); pg.className = 'admin-pager-page min-w-[2.5rem] text-center text-xs font-black text-slate-600'; pg.textContent = (info.page + 1) + ' / ' + info.pages;
         nav.appendChild(pg);
         nav.appendChild(mk('next', atLast)); nav.appendChild(mk('last', atLast));
         box.appendChild(nav);
@@ -12745,10 +12755,10 @@ const htmlContent = `<!DOCTYPE html>
         <table class="admin-cards w-full text-left text-xs border-collapse">
           <thead>
             <tr class="border-b border-slate-200 text-slate-600">
-              <th class="py-2 px-2">日期</th>
-              <th class="py-2 px-2">活動名稱 / 類別</th>
-              <th class="py-2 px-2">對象</th>
-              <th class="py-2 px-2 text-right">操作</th>
+              <th scope="col" class="py-2 px-2">日期</th>
+              <th scope="col" class="py-2 px-2">活動名稱 / 類別</th>
+              <th scope="col" class="py-2 px-2">對象</th>
+              <th scope="col" class="py-2 px-2 text-right">操作</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
@@ -12762,11 +12772,11 @@ const htmlContent = `<!DOCTYPE html>
             <td class="admin-cards-full admin-cards-main py-2 px-2 font-bold text-slate-800">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span>\${esc(ev.title)}</span>
-                \${catMajorStr ? \`<span class="inline-block text-[0.625rem] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold border border-slate-200">\${esc(catMajorStr)}\${catMinorStr ? ' · ' + esc(catMinorStr) : ''}</span>\` : ''}
-                \${(ev.calendarPrompt || ev['行事曆提示']) ? \`<span class="inline-block text-[0.625rem] px-1.5 py-0.5 rounded bg-peach-50 text-peach-700 font-bold border border-peach-200">提示: \${esc(ev.calendarPrompt || ev['行事曆提示'])}</span>\` : ''}
+                \${catMajorStr ? \`<span class="inline-block text-[0.6875rem] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold border border-slate-200">\${esc(catMajorStr)}\${catMinorStr ? ' · ' + esc(catMinorStr) : ''}</span>\` : ''}
+                \${(ev.calendarPrompt || ev['行事曆提示']) ? \`<span class="inline-block text-[0.6875rem] px-1.5 py-0.5 rounded bg-peach-50 text-peach-700 font-bold border border-peach-200">提示: \${esc(ev.calendarPrompt || ev['行事曆提示'])}</span>\` : ''}
               </div>
             </td>
-            <td class="py-2 px-2"><div class="flex items-center gap-1 flex-wrap">\${renderTargetBadges(ev.target, 'sm')}</div></td>
+            <td class="py-2 px-2"><div class="flex items-center gap-1 flex-wrap">\${renderTargetBadges(ev.target, 'admin')}</div></td>
             <td class="admin-cards-ops py-2 px-2 text-right">
               <div class="inline-flex items-center gap-1.5">
                 \${actBtnHtml('edit', "editEventInAdmin('" + jsq(ev.id) + "')")}
@@ -13429,16 +13439,16 @@ const htmlContent = `<!DOCTYPE html>
             <img src="\${escUrl(cover)}" class="w-10 h-10 object-cover rounded-xl border border-slate-200 shadow-2xs">
           </td>
           <td class="py-2.5 px-3 whitespace-nowrap">
-            <span class="\${badgeClass} px-2.5 py-0.5 rounded-full text-[10px] font-extrabold inline-block">
+            <span class="\${badgeClass} px-2.5 py-0.5 rounded-full text-[0.6875rem] font-extrabold inline-block">
               \${esc(alb.category || '未分類')}
             </span>
           </td>
           <td class="admin-cards-main py-2.5 px-3 font-bold text-slate-800">
             <div class="line-clamp-1" title="\${esc(alb.title)}">\${esc(alb.title)}</div>
-            <div class="text-[10px] text-slate-500 font-mono font-normal">\${esc(alb.folderName)}</div>
+            <div class="text-[0.6875rem] text-slate-500 font-mono font-normal">\${esc(alb.folderName)}</div>
           </td>
           <td class="py-2.5 px-3 text-center whitespace-nowrap">
-            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold text-[10px]">
+            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold text-[0.6875rem]">
               📷 \${esc(alb.photoCount || 0)} 張\${(Number(alb.videoCount) || 0) > 0 ? '・🎬 ' + esc(Number(alb.videoCount)) + ' 部' : ''}
             </span>
           </td>
@@ -13590,13 +13600,13 @@ const htmlContent = `<!DOCTYPE html>
         var statusBadge = '';
         const playState = spotlightPlayState(sp, todayStr);
         if (playState === 'off') {
-          statusBadge = '<span class="text-[0.625rem] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">🔴 已停用</span>';
+          statusBadge = '<span class="text-[0.6875rem] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">🔴 已停用</span>';
         } else if (playState === 'scheduled') {
-          statusBadge = '<span class="text-[0.625rem] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">🟡 尚未上架 (' + esc(sp.startDate) + ')</span>';
+          statusBadge = '<span class="text-[0.6875rem] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">🟡 尚未上架 (' + esc(sp.startDate) + ')</span>';
         } else if (playState === 'ended') {
-          statusBadge = '<span class="text-[0.625rem] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">⚪ 已過期下架</span>';
+          statusBadge = '<span class="text-[0.6875rem] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">⚪ 已過期下架</span>';
         } else {
-          statusBadge = '<span class="text-[0.625rem] font-bold text-teal-700 bg-teal-100 px-2 py-0.5 rounded-full">🟢 播映中</span>';
+          statusBadge = '<span class="text-[0.6875rem] font-bold text-teal-700 bg-teal-100 px-2 py-0.5 rounded-full">🟢 播映中</span>';
         }
 
         var scheduleText = '起：' + esc(sp.startDate || '立即') + ' ～ 訖：' + esc(sp.endDate || '永久有效');
@@ -13625,7 +13635,7 @@ const htmlContent = `<!DOCTYPE html>
         card.innerHTML = '<div class="flex items-center gap-3 min-w-0">' +
           '<div class="w-16 h-12 rounded-xl bg-slate-200 overflow-hidden shrink-0 border border-slate-200 relative flex items-center justify-center">' +
           '<img src="' + (escUrl(sp.imageUrl) || './spotlight-fluoride.jpg') + '" alt="縮圖" class="w-full h-full object-cover">' +
-          '<span class="absolute bottom-0.5 right-0.5 text-[0.5625rem] bg-black/60 text-white px-1 rounded">' + mediaIcon + '</span>' +
+          '<span class="absolute bottom-0.5 right-0.5 text-[0.6875rem] bg-black/60 text-white px-1 rounded">' + mediaIcon + '</span>' +
           '</div>' +
           '<div class="min-w-0 space-y-0.5">' +
           '<div class="flex items-center gap-2 flex-wrap">' +
@@ -13633,7 +13643,7 @@ const htmlContent = `<!DOCTYPE html>
           statusBadge +
           '</div>' +
           '<p class="text-[0.6875rem] text-slate-500 font-medium truncate">' + esc(sp.subtitle) + '</p>' +
-          '<div class="text-[0.625rem] text-slate-600 flex items-center gap-2 flex-wrap">' +
+          '<div class="text-[0.6875rem] text-slate-600 flex items-center gap-2 flex-wrap">' +
           '<span>📅 ' + scheduleText + '</span>' +
           '<span>•</span>' +
           '<span class="font-bold text-peach-600">' + durationText + '</span>' +
