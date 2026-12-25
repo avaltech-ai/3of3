@@ -188,7 +188,7 @@ const htmlContent = `<!DOCTYPE html>
        因為頁面有大量內嵌腳本與 onclick，必須保留 unsafe-inline，所以這個政策只能擋「從其他網站載入腳本」。
        Tailwind 已改成建置時產生（不再載入外部腳本），所以這裡不用再允許它。 -->
   <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://www.youtube.com; object-src 'none'; base-uri 'self'">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>桃子腳幼兒園 - 諾貝爾 A 班</title>
   <script>try { if (localStorage.getItem('nobel_a_big_text') === '1') document.documentElement.classList.add('big-text'); } catch (e) {}</script>
   <script>try { if (localStorage.getItem('nobel_a_simple_mode') === '1') document.documentElement.classList.add('forest-simple'); } catch (e) {}</script>
@@ -527,7 +527,7 @@ const htmlContent = `<!DOCTYPE html>
     /* 手機底部導覽列：目前頁面的圖示有桃色底 */
     .mnav-btn[aria-current="page"] .mnav-icon { background: #FFE4DE; border-radius: 9999px; padding: 0.1rem 0.7rem; box-sizing: content-box; }
     /* 小遊戲（2026-12-25）：翻牌記憶、刷牙洗手計時器 */
-    .memory-card { aspect-ratio: 1 / 1; border-radius: 1rem; border: 3px solid #93C5FD; background: #DBEAFE; display: flex; align-items: center; justify-content: center; min-height: 44px; cursor: pointer; padding: 0; }
+    .memory-card { aspect-ratio: 1 / 1; border-radius: 1rem; border: 3px solid #93C5FD; background: #DBEAFE; display: flex; align-items: center; justify-content: center; min-height: 32px; cursor: pointer; padding: 0; }
     .memory-card.memory-open { background: #FFFFFF; border-color: #F59E0B; animation: memory-pop 0.25s ease-out; }
     .memory-card.memory-done { background: #ECFDF5; border-color: #10B981; }
     .memory-back { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
@@ -546,6 +546,12 @@ const htmlContent = `<!DOCTYPE html>
     .speak-label { white-space: nowrap; }
     html.can-speak .speak-btn { display: inline-flex; }
     .speak-btn[aria-pressed="true"] { background: #BF3345 !important; color: #FFFFFF !important; border-color: #BF3345 !important; }
+    /* RWD 檢查（2026-12-25）：橫向手機翻牌整盤放得進畫面；觸控裝置輸入框至少 16px（允許雙指放大後，iPhone 不會一點輸入框就自動放大） */
+    .memory-grid { margin: 0 auto; max-width: min(100%, calc((100vh - 10rem) * var(--memory-ratio, 1))); max-width: min(100%, calc((100dvh - 10rem) * var(--memory-ratio, 1))); }
+    @media (max-height: 480px) { #gameModal > div { padding: 0.75rem; gap: 0.5rem; } }
+    @media (pointer: coarse) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea { font-size: max(16px, 1em) !important; }
+    }
     /* 小按鈕的點擊範圍至少 24×24px（2.5.8） */
     .tap-min { min-height: 24px; min-width: 24px; }
     .aspect-square {
@@ -988,7 +994,7 @@ const htmlContent = `<!DOCTYPE html>
         </div>
 
         <!-- 輪播圓點指示器 -->
-        <div id="spotlightDots" class="flex items-center justify-center gap-3 mt-3 pt-2 border-t border-rose-100/60">
+        <div id="spotlightDots" class="flex flex-wrap items-center justify-center gap-x-1 gap-y-0.5 mt-3 pt-2 border-t border-rose-100/60">
         </div>
       </div>
 
@@ -996,7 +1002,7 @@ const htmlContent = `<!DOCTYPE html>
       <div id="calendarSection" class="skel-data bg-white rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
         
         <!-- 工具列：年月份切換、檢視模式切換、回到今天 -->
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-3 border-b border-slate-100">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <!-- 年月與切換鈕 -->
           <div class="flex items-center gap-1.5 sm:gap-2 max-w-full">
             <button onclick="changeMonth(-1)" id="calPrevBtn" class="shrink-0 w-9 h-9 max-sm:w-[34px] max-sm:h-[34px] rounded-xl bg-slate-100 hover:bg-peach-100 hover:text-peach-600 flex items-center justify-center font-bold text-slate-600 transition-colors tap-bounce" title="上個月" data-i18n-title="cal.prevMonth">
@@ -6944,10 +6950,14 @@ const htmlContent = `<!DOCTYPE html>
       for (let i = 0; i < total; i++) {
         const dot = document.createElement('button');
         dot.type = 'button';
-        dot.className = i === activeIdx
-          ? 'h-3 w-10 bg-peach-500 rounded-full transition-all duration-300 shadow-2xs'
-          : 'h-3 w-3 bg-rose-200 hover:bg-rose-300 rounded-full transition-all duration-200 cursor-pointer';
+        // 點擊範圍至少 24×24（RWD 檢查：窄螢幕上 13 顆圓點原本被擠到 5px 寬）；看得到的圓點是裡面的小圓
+        dot.className = 'shrink-0 inline-flex items-center justify-center min-w-[24px] h-6 px-0.5 cursor-pointer group/dot';
+        dot.innerHTML = i === activeIdx
+          ? '<span class="block rounded-full h-3 w-8 bg-peach-500 shadow-2xs transition-all duration-300" aria-hidden="true"></span>'
+          : '<span class="block rounded-full h-3 w-3 bg-rose-200 group-hover/dot:bg-rose-300 transition-all duration-200" aria-hidden="true"></span>';
         dot.title = t('ui.spotlightDotTitle', { n: (i + 1) });
+        dot.setAttribute('aria-label', t('ui.spotlightDotTitle', { n: (i + 1) }));
+        if (i === activeIdx) dot.setAttribute('aria-current', 'true');
         dot.onclick = (function(slideIdx) {
           return function(ev) {
             if (ev && ev.stopPropagation) ev.stopPropagation();
@@ -8069,7 +8079,7 @@ const htmlContent = `<!DOCTYPE html>
             <div class="flex items-center gap-3">
               <div class="w-14 text-center shrink-0">
                 <div class="text-xs font-mono font-bold text-peach-600">\${esc(normalizeDate(ev.date).slice(5))}</div>
-                \${ev.endDate ? \`<div class="text-[0.5625rem] text-slate-400">\${isEn ? 'To ' : '至'}\${esc(normalizeDate(ev.endDate).slice(5))}</div>\` : ''}
+                \${ev.endDate ? \`<div class="text-[0.6875rem] text-slate-500">\${isEn ? 'To ' : '至'}\${esc(normalizeDate(ev.endDate).slice(5))}</div>\` : ''}
               </div>
               <div>
                 <div class="flex items-center gap-1.5 flex-wrap">
@@ -10566,7 +10576,7 @@ const htmlContent = `<!DOCTYPE html>
         thumbBtn.innerHTML = (thumb ? '<img src="' + escUrl(thumb) + '" alt="" loading="lazy" class="w-full h-full object-cover transition-transform group-hover:scale-105 duration-300">' : '') +
           '<span class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/25 transition-colors">' +
           '<span class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/90 text-fuchsia-600 flex items-center justify-center shadow-md text-sm sm:text-base pl-0.5">▶</span></span>' +
-          (formattedDur ? '<span class="absolute bottom-1.5 right-1.5 bg-black/80 backdrop-blur-xs text-white text-[10px] sm:text-xs font-bold px-1.5 py-0.5 rounded-md shadow-xs pointer-events-none">' + songEsc(formattedDur) + '</span>' : '');
+          (formattedDur ? '<span class="absolute bottom-1.5 right-1.5 bg-black/80 backdrop-blur-xs text-white text-[0.6875rem] sm:text-xs font-bold px-1.5 py-0.5 rounded-md shadow-xs pointer-events-none">' + songEsc(formattedDur) + '</span>' : '');
         thumbBtn.onclick = function() { openSongPlayer(song.id); };
         row.appendChild(thumbBtn);
 
@@ -15499,7 +15509,7 @@ const htmlContent = `<!DOCTYPE html>
           (shown ? stickerSvg(c.icon, 'w-3/5 h-3/5') : '<span class="memory-back" aria-hidden="true">' + stickerSvg('peach', 'w-1/2 h-1/2') + '</span>') + '</button>';
       });
       body.innerHTML = '<div class="flex items-center justify-between gap-2 mb-3"><span class="text-sm font-black text-slate-700">' + esc(t('game.moves', { n: memoryGame.moves })) + '</span>' + gameBtn(t('game.back'), "renderGameMenu('memory')", false) + '</div>' +
-        '<div class="grid gap-2" style="grid-template-columns: repeat(' + lv.cols + ', minmax(0, 1fr))">' + cards + '</div>';
+        '<div class="memory-grid grid gap-2" style="grid-template-columns: repeat(' + lv.cols + ', minmax(0, 1fr)); --memory-ratio:' + (lv.cols / Math.ceil(memoryGame.cards.length / lv.cols)) + '">' + cards + '</div>';
     }
     function onMemoryCard(i) {
       if (!memoryGame) return;
@@ -16434,7 +16444,7 @@ const htmlContent = `<!DOCTYPE html>
                   </div>
                   <div class="text-xs font-semibold text-slate-500 mt-0.5 flex items-center gap-x-1.5 gap-y-0.5 flex-wrap">
                     <span>\${songEsc(dateRangeStr)}</span>
-                    \${theme.semester ? \`<span class="text-[10px] bg-slate-200/70 px-1.5 py-0.5 rounded text-slate-600">\${songEsc(tn(theme.semester))}</span>\` : ''}
+                    \${theme.semester ? \`<span class="text-[0.6875rem] bg-slate-200/70 px-1.5 py-0.5 rounded text-slate-600">\${songEsc(tn(theme.semester))}</span>\` : ''}
                   </div>
                 </div>
               </div>
