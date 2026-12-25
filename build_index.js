@@ -489,6 +489,8 @@ const htmlContent = `<!DOCTYPE html>
     .stamp-c4 { background: #F3E3F7; border-color: #A24BB0; }
     .stamp-c5 { background: #DDF2EF; border-color: #2F8A83; }
     .stamp-gold { background: #FFF6CC; border-color: #B88A1E; box-shadow: 0 0 0 3px #FBE7A1; }
+    .stamp-task { background: #E9F4E1; border-color: #4E7F3E; box-shadow: 0 0 0 3px #CFE6BE; }
+    .task-card-done { background: #F3FAEE; border-color: #8DB97B !important; }
     .stamp-slot-empty { width: 2.75rem; height: 2.75rem; border-radius: 9999px; border: 2px dashed #D9C4A3; background: #FBF4E6; display: inline-block; }
     .stamp-ready { border-style: dashed !important; border-color: #E07A6E !important; }
     @keyframes stamp-pop { 0% { transform: scale(0.4) rotate(-12deg); opacity: 0.2; } 70% { transform: scale(1.12) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
@@ -3235,6 +3237,7 @@ const htmlContent = `<!DOCTYPE html>
           pastEmpty: '這是第一個月，加油！',
           pastItem: '{m}：{n} 枚',
           event: '活動章',
+          task: '任務章',
           unit: '枚',
           note: '圖章只存在這台手機或電腦，換裝置會重新開始。'
         },
@@ -3363,7 +3366,11 @@ const htmlContent = `<!DOCTYPE html>
           groupParent: '家長配合事項',
           groupClassSub: '孩子在班上一起練習的 {n} 件事',
           groupParentSub: '在家一起做的 {n} 件事',
-          semesterLabel: '學期'
+          semesterLabel: '學期',
+          doneBtn: '我們完成了',
+          doneOn: '完成了！已蓋任務章',
+          doneToast: '太棒了！任務章蓋好了，收進圖章冊囉',
+          progress: '這學期完成 {n} / {m} 個任務'
         },
         transition: {
           title: '幼小銜接',
@@ -3632,6 +3639,7 @@ const htmlContent = `<!DOCTYPE html>
           pastEmpty: 'This is your first month. Keep going!',
           pastItem: '{m}: {n}',
           event: 'Event stamp',
+          task: 'Mission stamp',
           unit: 'stamps',
           note: 'Stamps are saved only on this phone or computer. A new device starts over.'
         },
@@ -3760,7 +3768,11 @@ const htmlContent = `<!DOCTYPE html>
           groupParent: 'How Parents Can Help',
           groupClassSub: '{n} things the children practice together in class',
           groupParentSub: '{n} things to do together at home',
-          semesterLabel: 'Semester'
+          semesterLabel: 'Semester',
+          doneBtn: 'We did it',
+          doneOn: 'Done! Stamp added',
+          doneToast: 'Great job! A mission stamp went into your stamp book',
+          progress: 'Done this semester: {n} / {m} tasks'
         },
         transition: {
           title: 'Off to Grade 1',
@@ -14696,6 +14708,7 @@ const htmlContent = `<!DOCTYPE html>
       const en = state.lang === 'en';
       if (item.kind === 'fest') { const f = FESTIVALS[item.icon]; return f ? (en ? f.en : f.zh) : ''; }
       if (item.kind === 'event') return tx(item.title || '') || t('stamp.event');
+      if (item.kind === 'task') return tx(item.title || '') || t('stamp.task');
       const p = STAMP_POOL.filter(function(x) { return x[0] === item.icon; })[0];
       return p ? (en ? p[2] : p[1]) : '';
     }
@@ -14711,6 +14724,8 @@ const htmlContent = `<!DOCTYPE html>
       } else if (item.kind === 'daily') {
         const idx = STAMP_POOL.map(function(p) { return p[0]; }).indexOf(item.icon);
         inner = stickerSvg(idx >= 0 ? item.icon : 'star', 'w-3/5 h-3/5'); cls = 'stamp-c' + (idx >= 0 ? idx % 6 : 0);
+      } else if (item.kind === 'task') {
+        inner = stickerSvg('flag', 'w-3/5 h-3/5'); cls = 'stamp-task';
       } else {
         inner = stickerSvg('star', 'w-3/5 h-3/5'); cls = 'stamp-gold';
       }
@@ -15257,6 +15272,18 @@ const htmlContent = `<!DOCTYPE html>
           '</button></div>';
       }
 
+      // 打卡進度（遊戲化第三階段）：這學期完成幾個任務；完成紀錄只存在這台裝置
+      const done = taskDoneRead(localStorage);
+      const semTasks = all.filter(function(tk) { return tk.semester === currentTaskSemester && TASK_GROUPS.some(function(g) { return g.key === tk.group; }); });
+      const totalN = semTasks.length, doneN = semTasks.filter(function(tk) { return !!done[taskKey(tk)]; }).length;
+      if (totalN) {
+        const pg = document.createElement('div');
+        pg.className = 'task-progress rounded-2xl border-2 border-emerald-200 bg-white p-3 sm:p-4 space-y-2';
+        pg.innerHTML = '<div class="flex items-center gap-2 text-sm sm:text-base font-black text-emerald-800"><span aria-hidden="true">' + stickerSvg('flag', 'sticker-sm w-6 h-6') + '</span><span id="taskProgressText">' + esc(t('tasks.progress', { n: doneN, m: totalN })) + '</span></div>' +
+          '<div role="progressbar" aria-labelledby="taskProgressText" aria-valuemin="0" aria-valuenow="' + doneN + '" aria-valuemax="' + totalN + '" class="h-3 rounded-full bg-emerald-100 overflow-hidden"><div class="h-full rounded-full bg-emerald-500" style="width:' + Math.round(doneN / totalN * 100) + '%"></div></div>';
+        groupsEl.appendChild(pg);
+      }
+
       TASK_GROUPS.forEach(function(g) {
         const items = all.filter(function(tk) { return tk.semester === currentTaskSemester && tk.group === g.key; });
         if (!items.length) return;
@@ -15268,17 +15295,62 @@ const htmlContent = `<!DOCTYPE html>
           '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">';
         items.forEach(function(tk) {
           const desc = tx(tk.description);
-          html += '<div class="task-card bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-3.5 flex items-start gap-3">' +
+          const key = taskKey(tk), isDone = !!done[key];
+          html += '<div class="task-card bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-3.5 flex items-start gap-3' + (isDone ? ' task-card-done' : '') + '">' +
             '<div class="w-11 h-11 rounded-full flex items-center justify-center text-2xl shrink-0 ' + g.dot + '" aria-hidden="true">' + esc(tk.icon || '⭐') + '</div>' +
-            '<div class="min-w-0">' +
+            '<div class="min-w-0 flex-1">' +
               '<h4 class="font-black text-slate-800 text-sm sm:text-base leading-snug">' + esc(tx(tk.title)) + '</h4>' +
               (desc ? '<p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">' + esc(desc) + '</p>' : '') +
+              '<button type="button" class="task-done-btn mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black tap-bounce tap-min ' + (isDone ? 'bg-emerald-600 text-white' : 'bg-white text-emerald-800 border-2 border-dashed border-emerald-400 hover:bg-emerald-50') + '" aria-pressed="' + (isDone ? 'true' : 'false') + '" data-task-key="' + esc(key) + '" onclick="toggleTaskDone(this.dataset.taskKey)">' +
+                (isDone ? '<span aria-hidden="true">' + stickerSvg('check', 'sticker-sm w-4 h-4') + '</span>' + esc(t('tasks.doneOn')) : esc(t('tasks.doneBtn'))) +
+              '</button>' +
             '</div></div>';
         });
         html += '</div>';
         sec.innerHTML = html;
         groupsEl.appendChild(sec);
       });
+    }
+
+    // ==================== 學期任務打卡（遊戲化第三階段，2026-12-25）====================
+    // 「我們完成了」：這台裝置記為完成並蓋一枚任務章；再按一次取消、任務章一起拿掉。紀錄只存在 localStorage，不上傳。
+    const TASK_DONE_KEY = 'nobel_a_task_done';
+    function taskKey(tk) {
+      return String((tk && tk.id) || ((tk && tk.semester) || '') + '|' + ((tk && tk.title) || ''));
+    }
+    function taskDoneRead(store) {
+      try {
+        const v = JSON.parse(store.getItem(TASK_DONE_KEY) || '{}');
+        if (!v || typeof v !== 'object' || Array.isArray(v)) return {};
+        const out = {};
+        Object.keys(v).forEach(function(k) { if (typeof v[k] === 'string') out[k] = v[k]; });
+        return out;
+      } catch (e) { return {}; }
+    }
+    function taskDoneSet(store, key, on, today) {
+      const all = taskDoneRead(store);
+      if (on) all[key] = today; else delete all[key];
+      try { store.setItem(TASK_DONE_KEY, JSON.stringify(all)); } catch (e) {}
+      return all;
+    }
+    function stampTaskSet(data, key, title, today, on) {
+      const id = 't:' + key;
+      const items = ((data && data.items) || []).filter(function(x) { return x.id !== id; });
+      const had = ((data && data.items) || []).filter(function(x) { return x.id === id; })[0];
+      if (on) items.push(had || { id: id, kind: 'task', date: today, icon: 'flag', title: String(title || '') });
+      return { items: items };
+    }
+    function toggleTaskDone(key) {
+      const tk = (state.semesterTasks || []).filter(function(x) { return taskKey(x) === key; })[0];
+      if (!tk) return;
+      const today = getTodayDateStr();
+      const on = !taskDoneRead(localStorage)[key];
+      taskDoneSet(localStorage, key, on, today);
+      stampsWrite(localStorage, stampTaskSet(stampsRead(localStorage), key, tk.title, today, on));
+      renderSemesterTasks();
+      try { renderStampRow(); } catch (e) {}
+      try { const b = document.querySelector('.task-done-btn[data-task-key="' + CSS.escape(key) + '"]'); if (b) b.focus(); } catch (e) {}
+      if (on) showToast(t('tasks.doneToast'), '🎉');
     }
 
     function renderThemes() {
