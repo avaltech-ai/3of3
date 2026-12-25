@@ -3081,6 +3081,11 @@ const htmlContent = `<!DOCTYPE html>
         </div>
         <button type="button" onclick="closeStoryHouse()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold tap-bounce shrink-0" title="關閉" data-i18n-title="ui.close" aria-label="關閉" data-i18n-aria="ui.close">✕</button>
       </div>
+      <div id="storyTabs" role="group" aria-label="故事類別" data-i18n-aria="story.tabs" class="flex flex-wrap items-center gap-2">
+        <button type="button" data-story-tab="zh" onclick="switchStoryTab('zh')" aria-pressed="true" data-i18n="story.tabZh" class="shrink-0 whitespace-nowrap min-h-[44px] px-4 rounded-full border-2 border-violet-200 bg-white text-violet-900 text-sm font-black tap-bounce">華語故事</button>
+        <button type="button" data-story-tab="en" onclick="switchStoryTab('en')" aria-pressed="false" data-i18n="story.tabEn" class="shrink-0 whitespace-nowrap min-h-[44px] px-4 rounded-full border-2 border-violet-200 bg-white text-violet-900 text-sm font-black tap-bounce">英文小耳朵</button>
+        <button type="button" data-story-tab="more" onclick="switchStoryTab('more')" aria-pressed="false" data-i18n="story.tabMore" class="shrink-0 whitespace-nowrap min-h-[44px] px-4 rounded-full border-2 border-violet-200 bg-white text-violet-900 text-sm font-black tap-bounce">更多好故事</button>
+      </div>
       <div id="storyNow" class="hidden rounded-2xl bg-white border-2 border-violet-200 p-3 space-y-2">
         <div class="flex items-center gap-3">
           <img id="storyNowCover" alt="" class="hidden w-16 h-16 rounded-xl object-cover">
@@ -3476,10 +3481,12 @@ const htmlContent = `<!DOCTYPE html>
         story: {
           title: '故事屋',
           open: '聽故事、英文小耳朵、更多好故事',
-          zhTitle: '華語故事（直接播放）',
-          enTitle: '英文小耳朵：伊索寓言',
+          tabs: '故事類別', tabZh: '華語故事', tabEn: '英文小耳朵', tabMore: '更多好故事',
+          zhTitle: '點「播放」直接聽',
+          esTitle: '英文短故事（適合初學）',
+          enTitle: '伊索寓言（比較長）',
           enNote: '英文朗讀，每段約 4～7 分鐘，有好幾則寓言',
-          moreTitle: '更多好故事：文化部兒童文化館',
+          moreTitle: '文化部兒童文化館',
           mocNote: '點了會另開新分頁，到文化部「兒童文化館」網站聽故事（免費、免註冊）。',
           play: '播放',
           nowPlaying: '正在播放',
@@ -3995,10 +4002,12 @@ const htmlContent = `<!DOCTYPE html>
         story: {
           title: 'Story house',
           open: 'Stories, English fables and more',
-          zhTitle: 'Mandarin stories (play here)',
-          enTitle: 'English ears: Aesop for Children',
+          tabs: 'Story types', tabZh: 'Mandarin', tabEn: 'English', tabMore: 'More stories',
+          zhTitle: 'Tap Play to listen',
+          esTitle: 'Short English stories (easy)',
+          enTitle: 'Aesop fables (longer)',
           enNote: 'Read in English, about 4 to 7 minutes each, with several fables',
-          moreTitle: 'More stories: Children Culture Hall (Ministry of Culture)',
+          moreTitle: 'Children Culture Hall (Ministry of Culture)',
           mocNote: 'Opens the Ministry of Culture Children Culture Hall site in a new tab (free, no sign-up).',
           play: 'Play',
           nowPlaying: 'Now playing',
@@ -15948,16 +15957,24 @@ const htmlContent = `<!DOCTYPE html>
       speakText('day:' + key, speechDayText({ label: label, date: speechDateLabel(key, state.lang), events: events.map(function(e) { return tx(e.title); }).filter(Boolean), offDay: off, lunch: lunch, snacks: snacks, hasMenu: !!menu }));
     }
     // ==================== 故事屋（2026-12-25）====================
-    // 華語故事：Storybooks Canada（African Storybook），朗讀 Zhuo Sun，CC BY 3.0（逐則在故事頁確認過；標題改為繁體字）。
+    // 華語故事：Storybooks Canada（African Storybook），朗讀 Zhuo Sun，CC BY 3.0 或 4.0（逐則在故事頁確認過，見 lic；標題改為繁體字）；同一則另有英文朗讀 Darshan Soni（mp3en）。
+    // 該站 40 則中有 11 則是 CC BY-NC（限非商業），以及內容較嚇人的（被火燒、被老鷹抓走等），都不收。
     // 英文：LibriVox《The Aesop for Children》（Public Domain Mark 1.0）。音檔都放在原網站播放，不複製到本站。
     // 兒童文化館：著作權宣告允許自由超連結並請使用其標誌；有聲書只能在該站播放，所以另開新分頁。
     const STORY_ZH = [
-      { id: '0008', zh: '你在做什麼？', en: 'What are you doing?', author: 'Nina Orange', illustrator: 'Wiehan de Jager', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0008/zh-0008_what.mp3', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0008/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0008/' },
-      { id: '0087', zh: '我喜歡看書', en: 'I like to read', author: 'Letta Machoga', illustrator: 'Wiehan de Jager', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0087/zh-0087_read.mp3', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0087/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0087/' },
-      { id: '0156', zh: '很餓的鱷魚', en: 'The hungry crocodile', author: 'Christian G.', illustrator: 'Wiehan de Jager', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0156/zh-0156_hungry.mp3', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0156/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0156/' },
-      { id: '0302', zh: '火', en: 'Fire', author: 'Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano', illustrator: 'Rob Owen', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0302/zh-0302_fire.mp3', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0302/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0302/' },
-      { id: '0327', zh: '數數動物', en: 'Counting animals', author: 'Zanele Buthelezi, Thembani Dladla, Clare Verbeek', illustrator: 'Rob Owen', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0327/zh-0327_counting.mp3', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0327/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0327/' },
-      { id: '0210', zh: '丁吉和奶牛', en: 'Tingi and the cows', author: 'Ingrid Schechter', illustrator: 'Ingrid Schechter', translator: 'Vicky Liu', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0210/zh-0210_tingi.mp3', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0210/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0210/' }
+      { id: '0008', zh: '你在做什麼？', en: 'What are you doing?', author: 'Nina Orange', illustrator: 'Wiehan de Jager', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0008/zh-0008_what.mp3', mp3en: 'https://www.storybookscanada.globalstorybooks.net/audio/en/0008/en-0008_what.mp3', narratorEn: 'Darshan Soni', lic: '3.0', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0008/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0008/' },
+      { id: '0087', zh: '我喜歡看書', en: 'I like to read', author: 'Letta Machoga', illustrator: 'Wiehan de Jager', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0087/zh-0087_read.mp3', mp3en: 'https://www.storybookscanada.globalstorybooks.net/audio/en/0087/en-0087_read.mp3', narratorEn: 'Darshan Soni', lic: '3.0', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0087/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0087/' },
+      { id: '0156', zh: '很餓的鱷魚', en: 'The hungry crocodile', author: 'Christian G.', illustrator: 'Wiehan de Jager', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0156/zh-0156_hungry.mp3', mp3en: 'https://www.storybookscanada.globalstorybooks.net/audio/en/0156/en-0156_hungry.mp3', narratorEn: 'Darshan Soni', lic: '3.0', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0156/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0156/' },
+      { id: '0302', zh: '火', en: 'Fire', author: 'Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano', illustrator: 'Rob Owen', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0302/zh-0302_fire.mp3', mp3en: 'https://www.storybookscanada.globalstorybooks.net/audio/en/0302/en-0302_fire.mp3', narratorEn: 'Darshan Soni', lic: '3.0', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0302/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0302/' },
+      { id: '0327', zh: '數數動物', en: 'Counting animals', author: 'Zanele Buthelezi, Thembani Dladla, Clare Verbeek', illustrator: 'Rob Owen', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0327/zh-0327_counting.mp3', mp3en: 'https://www.storybookscanada.globalstorybooks.net/audio/en/0327/en-0327_counting.mp3', narratorEn: 'Darshan Soni', lic: '3.0', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0327/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0327/' },
+      { id: '0210', zh: '丁吉和奶牛', en: 'Tingi and the cows', author: 'Ingrid Schechter', illustrator: 'Ingrid Schechter', translator: 'Vicky Liu', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0210/zh-0210_tingi.mp3', mp3en: 'https://www.storybookscanada.globalstorybooks.net/audio/en/0210/en-0210_tingi.mp3', narratorEn: 'Darshan Soni', lic: '3.0', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0210/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0210/' },
+      { id: '0001', zh: '一個很高的人', en: 'A very tall man', author: 'Cornelius Gulere', illustrator: 'Catherine Groenewald', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0001/zh-0001_tall.mp3', mp3en: 'https://www.storybookscanada.globalstorybooks.net/audio/en/0001/en-0001_tall.mp3', narratorEn: 'Darshan Soni', lic: '3.0', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0001/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0001/' },
+      { id: '0089', zh: '和植物聊天的卡萊', en: 'Khalai talks to plants', author: 'Ursula Nafula', illustrator: 'Jesse Pietersen', translator: 'Vicky Liu', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0089/zh-0089_khalai.mp3', mp3en: 'https://www.storybookscanada.globalstorybooks.net/audio/en/0089/en-0089_khalai.mp3', narratorEn: 'Darshan Soni', lic: '4.0', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0089/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0089/' },
+      { id: '0095', zh: '贊瑪很棒！', en: 'Zama is great!', author: 'Michael Oguttu', illustrator: 'Vusi Malindi', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0095/zh-0095_zama.mp3', mp3en: 'https://www.storybookscanada.globalstorybooks.net/audio/en/0095/en-0095_zama.mp3', narratorEn: 'Darshan Soni', lic: '3.0', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0095/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0095/' },
+      { id: '0296', zh: '賣香蕉的湯姆', en: 'Tom the banana seller', author: 'Humphreys Odunga', illustrator: 'Zablon Alex Nguku', translator: 'Vicky Liu', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0296/zh-0296_tom.mp3', mp3en: 'https://www.storybookscanada.globalstorybooks.net/audio/en/0296/en-0296_tom.mp3', narratorEn: 'Darshan Soni', lic: '4.0', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0296/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0296/' },
+      { id: '0004', zh: '山羊、野狗和水牛', en: 'Goat, Dog and Cow', author: 'Fabian Wakholi', illustrator: 'Marleen Visser, Ingrid Schechter', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0004/zh-0004_goat.mp3', mp3en: 'https://www.storybookscanada.globalstorybooks.net/audio/en/0004/en-0004_goat.mp3', narratorEn: 'Darshan Soni', lic: '3.0', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0004/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0004/' },
+      { id: '0006', zh: '阿南西和智慧', en: 'Anansi and Wisdom', author: 'Ghanaian folktale', illustrator: 'Wiehan de Jager', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0006/zh-0006_anansi.mp3', mp3en: 'https://www.storybookscanada.globalstorybooks.net/audio/en/0006/en-0006_anansi.mp3', narratorEn: 'Darshan Soni', lic: '3.0', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0006/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0006/' },
+      { id: '0342', zh: '懲罰', en: 'Punishment', author: 'Adelheid Marie Bwire', illustrator: 'Melany Pietersen', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0342/zh-0342_punishment.mp3', mp3en: 'https://www.storybookscanada.globalstorybooks.net/audio/en/0342/en-0342_punishment.mp3', narratorEn: 'Darshan Soni', lic: '3.0', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0342/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0342/' }
     ];
     const STORY_AESOP = [
       { n: '05', zh: '獅子與老鼠、放羊的孩子（共 4 則）', en: 'The Lion and the Mouse; The Shepherd Boy and the Wolf (4 fables)', len: '6:22', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_05_aesop_64kb.mp3' },
@@ -15965,60 +15982,94 @@ const htmlContent = `<!DOCTYPE html>
       { n: '03', zh: '城市老鼠和鄉下老鼠、狐狸和葡萄（共 4 則）', en: 'The Town Mouse and the Country Mouse; The Fox and the Grapes (4 fables)', len: '5:24', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_03_aesop_64kb.mp3' },
       { n: '08', zh: '烏鴉喝水、螞蟻和蚱蜢（共 4 則）', en: 'The Crow and the Pitcher; The Ants and the Grasshopper (4 fables)', len: '4:11', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_08_aesop_64kb.mp3' },
       { n: '33', zh: '狐狸和烏鴉、螞蟻和鴿子（共 4 則）', en: 'The Fox and the Crow; The Ant and the Dove (4 fables)', len: '6:20', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_33_aesop_64kb.mp3' },
-      { n: '35', zh: '北風和太陽（共 4 則）', en: 'The North Wind and the Sun (4 fables)', len: '4:43', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_35_aesop_64kb.mp3' }
+      { n: '35', zh: '北風和太陽（共 4 則）', en: 'The North Wind and the Sun (4 fables)', len: '4:43', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_35_aesop_64kb.mp3' },
+      { n: '02', zh: '貓的鈴鐺、狗和公雞和狐狸（共 4 則）', en: 'Belling the Cat; The Dog, the Cock, and the Fox (4 fables)', len: '5:59', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_02_aesop_64kb.mp3' },
+      { n: '04', zh: '一捆木柴、狼和鶴（共 4 則）', en: 'The Bundle of Sticks; The Wolf and the Crane (4 fables)', len: '4:36', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_04_aesop_64kb.mp3' },
+      { n: '09', zh: '兩隻山羊、驢子和鹽（共 4 則）', en: 'The Two Goats; The Ass and the Load of Salt (4 fables)', len: '4:34', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_09_aesop_64kb.mp3' },
+      { n: '17', zh: '熊和蜜蜂、公雞和狐狸（共 4 則）', en: 'The Bear and the Bees; The Cock and the Fox (4 fables)', len: '4:57', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_17_aesop_64kb.mp3' },
+      { n: '20', zh: '下金蛋的鵝、兩個罐子（共 4 則）', en: 'The Goose and the Golden Egg; The Two Pots (4 fables)', len: '6:57', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_20_aesop_64kb.mp3' },
+      { n: '23', zh: '金斧頭銀斧頭、三頭公牛和獅子（共 4 則）', en: 'Mercury and the Woodman; Three Bullocks and a Lion (4 fables)', len: '7:23', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_23_aesop_64kb.mp3' },
+      { n: '25', zh: '擠牛奶的女孩、驢子和小狗（共 4 則）', en: 'The Milkmaid and Her Pail; The Ass and the Lap Dog (4 fables)', len: '5:20', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_25_aesop_64kb.mp3' },
+      { n: '29', zh: '兩個旅人和熊（共 4 則）', en: 'Two Travelers and a Bear (4 fables)', len: '5:11', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_29_aesop_64kb.mp3' }
     ];
     const STORY_LINKS = [
       { url: 'https://children.moc.gov.tw/animate_list?page=1&authorId=&painterId=&bookCategory=&ageId=356&animateCategory=&type=1', zh: '學齡前繪本動畫', en: 'Picture books for preschoolers', icon: 'teddy' },
       { url: 'https://children.moc.gov.tw/animate_list?page=1&authorId=&painterId=&bookCategory=473&ageId=&animateCategory=&type=1', zh: '童話', en: 'Fairy tales', icon: 'sparkle' },
       { url: 'https://children.moc.gov.tw/animate_list?page=1&authorId=&painterId=&bookCategory=474&ageId=&animateCategory=&type=1', zh: '民間故事', en: 'Folk tales', icon: 'lantern' },
-      { url: 'https://children.moc.gov.tw/animate_list?type=3', zh: '聽書（只有聲音）', en: 'Audio books (listen only)', icon: 'headphones' }
+      { url: 'https://children.moc.gov.tw/animate_list?type=3', zh: '聽書（只有聲音）', en: 'Audio books (listen only)', icon: 'headphones' },
+      { url: 'https://children.moc.gov.tw/animate_list?page=1&authorId=&painterId=&bookCategory=&ageId=356&animateCategory=1&type=1', zh: '親情和友誼', en: 'Family and friends', icon: 'hearts' },
+      { url: 'https://children.moc.gov.tw/animate_list?page=1&authorId=&painterId=&bookCategory=&ageId=356&animateCategory=4&type=1', zh: '生活好習慣', en: 'Everyday habits', icon: 'home' },
+      { url: 'https://children.moc.gov.tw/animate_list?page=1&authorId=&painterId=&bookCategory=&ageId=356&animateCategory=9&type=1', zh: '心情故事', en: 'Feelings', icon: 'speech' },
+      { url: 'https://children.moc.gov.tw/animate_list?page=1&authorId=&painterId=&bookCategory=&ageId=356&animateCategory=2&type=1', zh: '勇敢去冒險', en: 'Brave adventures', icon: 'flag' },
+      { url: 'https://children.moc.gov.tw/animate_list?page=1&authorId=&painterId=&bookCategory=&ageId=356&animateCategory=7&type=1', zh: '想像力', en: 'Imagination', icon: 'sparkle' },
+      { url: 'https://children.moc.gov.tw/animate_list?page=1&authorId=&painterId=&bookCategory=&ageId=356&animateCategory=10&type=1', zh: '動物和大自然', en: 'Animals and nature', icon: 'globe' }
     ];
     function storyCreditHtml(kind, s) {
       const a = function(href, text) { return '<a href="' + escUrl(href) + '" target="_blank" rel="noopener noreferrer" class="underline">' + esc(text) + '</a>'; };
-      if (kind === 'zh') {
-        return '<p class="m-0 text-xs text-slate-600 leading-relaxed">' + esc(t('story.by')) + esc(s.author) + '・' + esc(t('story.illus')) + esc(s.illustrator) + '・' + esc(t('story.trans')) + esc(s.translator) + '・' + esc(t('story.read')) + esc(s.narrator) + '<br>' +
-          esc(t('story.source')) + a(s.page, 'Storybooks Canada') + '（African Storybook）・' + esc(t('story.license')) + a('https://creativecommons.org/licenses/by/3.0/', 'CC BY 3.0') + '・' + esc(t('story.changed')) + '</p>';
+      if (kind !== 'en') {
+        return '<p class="m-0 text-xs text-slate-600 leading-relaxed">' + esc(t('story.by')) + esc(s.author) + '・' + esc(t('story.illus')) + esc(s.illustrator) + '・' + (kind === 'zh' ? esc(t('story.trans')) + esc(s.translator) + '・' : '') + esc(t('story.read')) + (kind === 'zh' ? esc(s.narrator) : esc(s.narratorEn)) + '<br>' +
+          esc(t('story.source')) + a(s.page, 'Storybooks Canada') + '（African Storybook）・' + esc(t('story.license')) + a('https://creativecommons.org/licenses/by/' + s.lic + '/', 'CC BY ' + s.lic) + '・' + esc(t('story.changed')) + '</p>';
       }
       return '<p class="m-0 text-xs text-slate-600 leading-relaxed">' + esc(t('story.aesopRead')) + '・' + esc(t('story.source')) + a('https://librivox.org/', 'LibriVox') + '・' + esc(t('story.license')) + a('https://creativecommons.org/publicdomain/mark/1.0/', t('story.pd')) + '</p>';
     }
+    // 三個類別（膠囊）：zh 華語故事、en 英文小耳朵、more 更多好故事；開著網站期間記住上次選的
+    const storyState = { tab: 'zh' };
+    // 有封面的故事卡片：kind＝zh 播華語、es 播英文短故事（同一批故事）
+    function storyGrid(kind) {
+      const en = state.lang === 'en' || kind === 'es';
+      return '<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">' + STORY_ZH.map(function(s, i) {
+        const name = en ? s.en : s.zh, sub = kind === 'es' && state.lang !== 'en' ? s.zh : '';
+        return '<div class="rounded-2xl bg-white border-2 border-violet-100 overflow-hidden flex flex-col">' +
+          '<img src="' + escUrl(s.cover) + '" alt="' + esc(name) + '" loading="lazy" class="w-full aspect-[4/3] object-cover bg-violet-50">' +
+          '<div class="p-2 flex-1 flex flex-wrap items-center justify-between gap-2"><span class="text-sm font-black text-slate-800 break-words min-w-0">' + esc(name) + (sub ? '<span class="block text-xs font-bold text-slate-600">' + esc(sub) + '</span>' : '') + '</span>' + storyPlayBtn(kind, i, name) + '</div></div>';
+      }).join('') + '</div>';
+    }
+    function storyPlayBtn(kind, i, label) { return '<button type="button" onclick="playStory(\\'' + kind + '\\', ' + i + ')" aria-label="' + esc(t('story.play') + '：' + label) + '" class="shrink-0 px-3 py-1.5 rounded-full bg-violet-700 hover:bg-violet-800 text-white text-xs font-black tap-bounce tap-min">' + esc(t('story.play')) + '</button>'; }
     function renderStoryHouse() {
       const body = document.getElementById('storyBody');
       if (!body) return;
-      const en = state.lang === 'en';
-      const playBtn = function(kind, i, label) { return '<button type="button" onclick="playStory(\\'' + kind + '\\', ' + i + ')" aria-label="' + esc(t('story.play') + '：' + label) + '" class="shrink-0 px-3 py-1.5 rounded-full bg-violet-700 hover:bg-violet-800 text-white text-xs font-black tap-bounce tap-min">' + esc(t('story.play')) + '</button>'; };
-      let h = '<section><h3 class="m-0 mb-2 text-sm font-black text-slate-800">' + esc(t('story.zhTitle')) + '</h3><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">';
-      STORY_ZH.forEach(function(s, i) {
-        const name = en ? s.en : s.zh;
-        h += '<div class="rounded-2xl bg-white border-2 border-violet-100 overflow-hidden flex flex-col">' +
-          '<img src="' + escUrl(s.cover) + '" alt="' + esc(name) + '" loading="lazy" class="w-full aspect-[4/3] object-cover bg-violet-50">' +
-          '<div class="p-2 flex items-center justify-between gap-2"><span class="text-sm font-black text-slate-800 break-words min-w-0">' + esc(name) + '</span>' + playBtn('zh', i, name) + '</div></div>';
+      const en = state.lang === 'en', tab = storyState.tab;
+      document.querySelectorAll('[data-story-tab]').forEach(function(b) {
+        const on = b.getAttribute('data-story-tab') === tab;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.className = 'shrink-0 whitespace-nowrap min-h-[44px] px-4 rounded-full border-2 text-sm font-black tap-bounce ' + (on ? 'bg-violet-700 border-violet-700 text-white' : 'bg-white border-violet-200 text-violet-900 hover:bg-violet-50');
       });
-      h += '</div></section>';
-      h += '<section><h3 class="m-0 mb-1 text-sm font-black text-slate-800">' + esc(t('story.enTitle')) + '</h3><p class="m-0 mb-2 text-xs text-slate-600">' + esc(t('story.enNote')) + '</p><ul class="list-none m-0 p-0 space-y-2">';
-      STORY_AESOP.forEach(function(s, i) {
-        const name = en ? s.en : s.zh;
-        h += '<li class="flex items-center gap-2 rounded-2xl bg-white border-2 border-violet-100 p-2"><span class="shrink-0" aria-hidden="true">' + stickerSvg('headphones', 'w-7 h-7') + '</span><span class="flex-1 min-w-0 text-sm font-bold text-slate-800 break-words">' + esc(name) + '<span class="text-xs font-normal text-slate-600">（' + esc(s.len) + '）</span></span>' + playBtn('en', i, name) + '</li>';
-      });
-      h += '</ul></section>';
-      h += '<section><h3 class="m-0 mb-1 text-sm font-black text-slate-800">' + esc(t('story.moreTitle')) + '</h3><p class="m-0 mb-2 text-xs text-slate-600">' + esc(t('story.mocNote')) + '</p>' +
-        '<a href="https://children.moc.gov.tw/" target="_blank" rel="noopener noreferrer" class="inline-block mb-2"><img src="https://children.moc.gov.tw/images/er_pic.png" alt="兒童文化館" width="180" height="56" loading="lazy" class="h-12 w-auto"></a>' +
-        '<div class="grid grid-cols-2 gap-2">';
-      STORY_LINKS.forEach(function(l) {
-        h += '<a href="' + escUrl(l.url) + '" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-2xl bg-white border-2 border-violet-100 hover:bg-violet-50 p-2 tap-bounce"><span class="shrink-0" aria-hidden="true">' + stickerSvg(l.icon, 'w-7 h-7') + '</span><span class="text-sm font-black text-slate-800">' + esc(en ? l.en : l.zh) + ' ↗</span></a>';
-      });
-      h += '</div></section>';
+      const head = function(title, note) { return '<h3 class="m-0 mb-1 text-sm font-black text-slate-800">' + esc(title) + '</h3>' + (note ? '<p class="m-0 mb-2 text-xs text-slate-600">' + esc(note) + '</p>' : ''); };
+      let h = '';
+      if (tab === 'zh') h = '<section>' + head(t('story.zhTitle'), '') + storyGrid('zh') + '</section>';
+      else if (tab === 'en') {
+        h = '<section>' + head(t('story.esTitle'), '') + storyGrid('es') + '</section><section>' + head(t('story.enTitle'), t('story.enNote')) + '<ul class="list-none m-0 p-0 space-y-2">';
+        STORY_AESOP.forEach(function(s, i) {
+          const name = en ? s.en : s.zh;
+          h += '<li class="flex items-center gap-2 rounded-2xl bg-white border-2 border-violet-100 p-2"><span class="shrink-0" aria-hidden="true">' + stickerSvg('headphones', 'w-7 h-7') + '</span><span class="flex-1 min-w-0 text-sm font-bold text-slate-800 break-words">' + esc(name) + '<span class="text-xs font-normal text-slate-600">（' + esc(s.len) + '）</span></span>' + storyPlayBtn('en', i, name) + '</li>';
+        });
+        h += '</ul></section>';
+      } else {
+        h = '<section>' + head(t('story.moreTitle'), t('story.mocNote')) +
+          '<a href="https://children.moc.gov.tw/" target="_blank" rel="noopener noreferrer" class="inline-block mb-2"><img src="https://children.moc.gov.tw/images/er_pic.png" alt="兒童文化館" width="180" height="56" loading="lazy" class="h-12 w-auto"></a>' +
+          '<div class="grid grid-cols-2 gap-2">';
+        STORY_LINKS.forEach(function(l) {
+          h += '<a href="' + escUrl(l.url) + '" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-2xl bg-white border-2 border-violet-100 hover:bg-violet-50 p-2 tap-bounce"><span class="shrink-0" aria-hidden="true">' + stickerSvg(l.icon, 'w-7 h-7') + '</span><span class="min-w-0 break-words text-sm font-black text-slate-800">' + esc(en ? l.en : l.zh) + ' ↗</span></a>';
+        });
+        h += '</div></section>';
+      }
       body.innerHTML = h;
     }
+    // 切換類別：正在播放的故事繼續播
+    function switchStoryTab(tab) {
+      storyState.tab = tab;
+      renderStoryHouse();
+    }
     function playStory(kind, i) {
-      const item = (kind === 'zh' ? STORY_ZH : STORY_AESOP)[i];
+      const item = (kind === 'en' ? STORY_AESOP : STORY_ZH)[i];
       const audio = document.getElementById('storyAudio');
       if (!item || !audio) return;
       try { speechStop(); } catch (e) {}
-      const name = state.lang === 'en' ? item.en : item.zh;
-      audio.src = item.mp3;
+      const name = state.lang === 'en' || kind === 'es' ? item.en : item.zh;
+      audio.src = kind === 'es' ? item.mp3en : item.mp3;
       document.getElementById('storyNowTitle').textContent = name;
       const cv = document.getElementById('storyNowCover');
-      if (kind === 'zh') { cv.src = item.cover; cv.alt = name; cv.classList.remove('hidden'); } else { cv.removeAttribute('src'); cv.classList.add('hidden'); }
+      if (kind !== 'en') { cv.src = item.cover; cv.alt = name; cv.classList.remove('hidden'); } else { cv.removeAttribute('src'); cv.classList.add('hidden'); }
       document.getElementById('storyNowCredit').innerHTML = storyCreditHtml(kind, item);
       const box = document.getElementById('storyNow');
       box.classList.remove('hidden');
