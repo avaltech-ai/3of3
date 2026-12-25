@@ -50,8 +50,18 @@ console.log('C. 兒童文化館連結');
   ok([1, 2, 4, 7, 9, 10].every(n => L.some(l => l.url.indexOf('ageId=356&animateCategory=' + n + '&') > 0)), '學齡前主題：親情友誼、勇氣冒險、生活教育、創意想像、情緒管理、自然生態');
   const r = fn('renderStoryHouse');
   ok(/target="_blank" rel="noopener noreferrer"/.test(r), '另開新分頁（不帶來源資訊）');
-  ok(/https:\/\/children\.moc\.gov\.tw\/images\/er_pic\.png/.test(html) && /alt="兒童文化館"/.test(html), '依著作權宣告使用兒童文化館標誌');
+  ok(/src="icons\/moc-children\.png" alt="兒童文化館"/.test(html) && fs.existsSync(path.join(__dirname, '..', 'icons', 'moc-children.png')) && !/er_pic\.png/.test(html), '依著作權宣告使用兒童文化館標誌（下載放在本站；該站會擋外站直接引用圖片）');
   ok(/t\('story\.mocNote'\)/.test(r), '說明：會開啟文化部兒童文化館網站');
+}
+
+console.log('C2. 童話動畫（連到兒童文化館單篇故事）');
+{
+  const T = load('STORY_TALES'), r = fn('renderStoryHouse');
+  ok(T.length === 16 && new Set(T.map(x => x.id)).size === 16 && T.every(x => /^\d{6}$/.test(x.id)), '16 則，編號不重複');
+  ok(T.every(x => x.zh && x.en && x.min >= 1 && x.min <= 10), '都有中英文名稱與片長（10 分鐘以內）');
+  ok(T.every(x => html.indexOf('    ' + x.icon + ": '") > 0 || new RegExp('\\b' + x.icon + '\\b').test(html)), '圖示都存在');
+  ok(['國王的新衣', '三隻熊', '十二生肖的故事', '年獸來了'].every(n => T.some(x => x.zh === n)), '有國王的新衣、三隻熊、十二生肖、年獸');
+  ok(/'https:\/\/children\.moc\.gov\.tw\/book\/' \+ s\.id/.test(r) && !/imedia\.culture\.tw/.test(html), '只連到官網頁面，不直接取用影片檔（著作權宣告：影音限該站內使用）');
 }
 
 console.log('D. 出處與授權標示');
@@ -96,15 +106,17 @@ console.log('F. 入口與視窗');
 console.log('H. 三個類別膠囊');
 {
   const mi = html.indexOf('<div id="storyModal"'), m = html.slice(mi, html.indexOf('<div id="storyBody"', mi) + 40);
-  const pills = m.match(/<button type="button" data-story-tab="(zh|en|more)" onclick="switchStoryTab\('\1'\)" aria-pressed="(true|false)"/g) || [];
-  ok(pills.length === 3 && pills.filter(p => /aria-pressed="true"/.test(p)).length === 1, '華語故事、英文小耳朵、更多好故事三顆，預設一顆選取');
+  const pills = m.match(/<button type="button" data-story-tab="(zh|tale|en|more)" onclick="switchStoryTab\('\1'\)" aria-pressed="(true|false)"/g) || [];
+  ok(pills.length === 4 && pills.filter(p => /aria-pressed="true"/.test(p)).length === 1, '華語故事、童話、英文小耳朵、更多好故事四顆，預設一顆選取');
   ok(/role="group" aria-label="[^"]+"/.test(m.slice(m.indexOf('id="storyTabs"') - 5, m.indexOf('id="storyTabs"') + 200)), '膠囊列有名稱');
-  const mk = tab => { const body = { innerHTML: '' }, btns = ['zh', 'en', 'more'].map(k => ({ k, a: {}, className: '', getAttribute: () => k, setAttribute(n, v) { this.a[n] = v; } }));
-    const src = ['STORY_ZH', 'STORY_AESOP', 'STORY_LINKS'].map(constBlock).join('\n') + fn('storyGrid') + one('storyPlayBtn') + fn('renderStoryHouse');
-    new Function('document', 'state', 't', 'esc', 'escUrl', 'stickerSvg', 'storySync', 'storyState', src + 'renderStoryHouse();')({ getElementById: () => body, querySelectorAll: () => btns }, { lang: 'zh-TW' }, k => k, x => String(x), x => String(x), () => '', () => {}, { tab });
+  const rb = html.indexOf('    const STORY_READ = '), readBlock = html.slice(rb, html.indexOf('\n    ];\n', rb) + 7);
+  const mk = tab => { const body = { innerHTML: '' }, btns = ['zh', 'tale', 'en', 'more'].map(k => ({ k, a: {}, className: '', getAttribute: () => k, setAttribute(n, v) { this.a[n] = v; } }));
+    const src = ['STORY_ZH', 'STORY_TALES', 'STORY_AESOP', 'STORY_LINKS'].map(constBlock).join('\n') + readBlock + fn('storySrc') + fn('storyGrid') + one('storyPlayBtn') + fn('renderStoryHouse');
+    new Function('document', 'state', 't', 'esc', 'escUrl', 'stickerSvg', 'storySync', 'speechSupported', 'storyState', src + 'renderStoryHouse();')({ getElementById: () => body, querySelectorAll: () => btns }, { lang: 'zh-TW' }, k => k, x => String(x), x => String(x), () => '', () => {}, () => true, { tab });
     return { h: body.innerHTML, on: btns.filter(b => b.a['aria-pressed'] === 'true').map(b => b.k).join() }; };
   const n = (h, k) => (h.match(new RegExp("playStory\\('" + k + "'", 'g')) || []).length;
-  const z = mk('zh'), e = mk('en'), o = mk('more');
+  const z = mk('zh'), e = mk('en'), o = mk('more'), k = mk('tale');
+  ok((k.h.match(/\/book\/\d{6}"/g) || []).length === 16 && (k.h.match(/target="_blank" rel="noopener noreferrer"/g) || []).length === 17 && /moc-children\.png/.test(k.h) && n(k.h, 'read') === 10 && n(k.h, 'zh') === 0 && k.on === 'tale', '童話：10 則朗讀＋16 個動畫連結（另開新分頁）、有兒童文化館標誌');
   ok(n(z.h, 'zh') === 13 && n(z.h, 'en') + n(z.h, 'es') === 0 && !/children\.moc/.test(z.h) && z.on === 'zh', '華語故事：只顯示 13 則華語');
   ok(n(e.h, 'es') === 13 && n(e.h, 'en') === 14 && n(e.h, 'zh') === 0 && !/children\.moc/.test(e.h) && e.on === 'en', '英文小耳朵：13 則短故事＋14 段寓言');
   ok(n(o.h, 'zh') + n(o.h, 'es') + n(o.h, 'en') === 0 && (o.h.match(/animate_list/g) || []).length === 10 && o.on === 'more', '更多好故事：只顯示 10 個兒童文化館連結');
@@ -115,7 +127,7 @@ console.log('H. 三個類別膠囊');
 console.log('G. 中英文字');
 {
   const zi = html.indexOf('        story: {'), ei = html.indexOf('        story: {', zi + 10);
-  ['title', 'open', 'tabs', 'tabZh', 'tabEn', 'tabMore', 'esTitle', 'zhTitle', 'enTitle', 'moreTitle', 'mocNote', 'play', 'nowPlaying', 'changed', 'by', 'illus', 'trans', 'read', 'source', 'license', 'gotStamp'].forEach(k => ok(zi > 0 && ei > zi && new RegExp('\\b' + k + ": '").test(html.slice(zi, zi + 3200)) && new RegExp('\\b' + k + ": '").test(html.slice(ei, ei + 3200)), '中英：story.' + k));
+  ['title', 'open', 'tabs', 'tabZh', 'tabTale', 'taleTitle', 'taleNote', 'min', 'tabEn', 'tabMore', 'esTitle', 'zhTitle', 'enTitle', 'moreTitle', 'mocNote', 'play', 'nowPlaying', 'changed', 'by', 'illus', 'trans', 'read', 'source', 'license', 'gotStamp'].forEach(k => ok(zi > 0 && ei > zi && new RegExp('\\b' + k + ": '").test(html.slice(zi, zi + 3200)) && new RegExp('\\b' + k + ": '").test(html.slice(ei, ei + 3200)), '中英：story.' + k));
   ok(/name_story: '/.test(html), '圖章名稱：故事');
   const re = /<script>([\s\S]*?)<\/script>/g; let mm, bad = 0; while ((mm = re.exec(html))) { try { new Function(mm[1]); } catch (e) { bad++; } }
   ok(bad === 0, '頁面內的程式都能正確解析');

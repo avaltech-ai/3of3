@@ -3108,6 +3108,7 @@ const htmlContent = `<!DOCTYPE html>
       </div>
       <div id="storyTabs" role="group" aria-label="故事類別" data-i18n-aria="story.tabs" class="flex flex-wrap items-center gap-2">
         <button type="button" data-story-tab="zh" onclick="switchStoryTab('zh')" aria-pressed="true" data-i18n="story.tabZh" class="shrink-0 whitespace-nowrap min-h-[44px] px-4 rounded-full border-2 border-violet-200 bg-white text-violet-900 text-sm font-black tap-bounce">華語故事</button>
+        <button type="button" data-story-tab="tale" onclick="switchStoryTab('tale')" aria-pressed="false" data-i18n="story.tabTale" class="shrink-0 whitespace-nowrap min-h-[44px] px-4 rounded-full border-2 border-violet-200 bg-white text-violet-900 text-sm font-black tap-bounce">童話</button>
         <button type="button" data-story-tab="en" onclick="switchStoryTab('en')" aria-pressed="false" data-i18n="story.tabEn" class="shrink-0 whitespace-nowrap min-h-[44px] px-4 rounded-full border-2 border-violet-200 bg-white text-violet-900 text-sm font-black tap-bounce">英文小耳朵</button>
         <button type="button" data-story-tab="more" onclick="switchStoryTab('more')" aria-pressed="false" data-i18n="story.tabMore" class="shrink-0 whitespace-nowrap min-h-[44px] px-4 rounded-full border-2 border-violet-200 bg-white text-violet-900 text-sm font-black tap-bounce">更多好故事</button>
       </div>
@@ -3117,6 +3118,10 @@ const htmlContent = `<!DOCTYPE html>
           <div class="min-w-0"><div class="text-xs font-bold text-violet-800" data-i18n="story.nowPlaying">正在播放</div><div id="storyNowTitle" class="text-base font-black text-slate-800 break-words"></div></div>
         </div>
         <audio id="storyAudio" controls preload="none" class="w-full"></audio>
+        <div id="storyReadBox" class="hidden space-y-2">
+          <button type="button" id="storyReadBtn" onclick="storyReadToggle()" class="min-h-[44px] px-5 rounded-full bg-violet-700 hover:bg-violet-800 text-white text-sm font-black tap-bounce"></button>
+          <div id="storyReadText" lang="zh-TW" tabindex="0" role="group" aria-label="故事文字" data-i18n-aria="story.readText" class="max-h-56 overflow-y-auto rounded-2xl bg-violet-50/60 p-2 text-base font-bold text-slate-800 leading-relaxed"></div>
+        </div>
         <div id="storyStepRow" class="hidden flex items-center justify-between gap-2 flex-wrap">
           <button type="button" id="storyPrev" onclick="storyStep(-1)" data-i18n="story.prev" class="px-3 py-1.5 rounded-full bg-white border border-violet-300 text-violet-900 text-xs font-black tap-bounce tap-min disabled:opacity-40">上一則</button>
           <span id="storyPos" class="text-xs font-bold text-slate-700"></span>
@@ -3522,13 +3527,15 @@ const htmlContent = `<!DOCTYPE html>
         story: {
           title: '故事屋',
           open: '聽故事、英文小耳朵、更多好故事',
-          tabs: '故事類別', tabZh: '華語故事', tabEn: '英文小耳朵', tabMore: '更多好故事',
+          tabs: '故事類別', tabZh: '華語故事', tabTale: '童話', tabEn: '英文小耳朵', tabMore: '更多好故事',
           queue: '播放列表（{n} 則）', start: '依序播放', clear: '清空', remove: '移除', addTo: '加入播放列表', addAll: '全部加入', pos: '第 {i}／{n} 則', prev: '上一則', next: '下一則',
           queueDone: '播放列表播完了！', skipped: '這則暫時播不出來，先跳過',
           zhTitle: '點「播放」直接聽，或按「＋」加入播放列表',
           esTitle: '英文短故事（適合初學）',
           enTitle: '伊索寓言（比較長）',
           enNote: '英文朗讀，每段約 4～7 分鐘，有好幾則寓言',
+          readTitle: '經典童話（手機朗讀）', readNote: '用這台裝置內建的中文語音朗讀，播放時請讓螢幕開著。也可以看著文字，自己唸給孩子聽。', readNoVoice: '這個瀏覽器不能朗讀，可以看著文字，自己唸給孩子聽。', readCredit: '{src}，本站改寫；由裝置內建語音朗讀', readPause: '暫停', readGo: '繼續唸', readAgain: '再聽一次', readText: '故事文字',
+          taleTitle: '華語童話動畫（文化部兒童文化館）', taleNote: '點了會另開新分頁，在文化館網站看動畫（免費、免註冊），不能加入播放列表。', min: '約 {n} 分鐘',
           moreTitle: '文化部兒童文化館',
           mocNote: '點了會另開新分頁，到文化部「兒童文化館」網站聽故事（免費、免註冊）。',
           play: '播放',
@@ -4045,13 +4052,15 @@ const htmlContent = `<!DOCTYPE html>
         story: {
           title: 'Story house',
           open: 'Stories, English fables and more',
-          tabs: 'Story types', tabZh: 'Mandarin', tabEn: 'English', tabMore: 'More stories',
+          tabs: 'Story types', tabZh: 'Mandarin', tabTale: 'Fairy tales', tabEn: 'English', tabMore: 'More stories',
           queue: 'Playlist ({n})', start: 'Play in order', clear: 'Clear', remove: 'Remove', addTo: 'Add to playlist', addAll: 'Add all', pos: '{i} of {n}', prev: 'Previous', next: 'Next',
           queueDone: 'The playlist is finished!', skipped: 'This story cannot play now, skipping',
           zhTitle: 'Tap Play to listen, or + to add to the playlist',
           esTitle: 'Short English stories (easy)',
           enTitle: 'Aesop fables (longer)',
           enNote: 'Read in English, about 4 to 7 minutes each, with several fables',
+          readTitle: 'Classic tales (read aloud in Mandarin)', readNote: 'Read by the Chinese voice built into this device. Please keep the screen on. You can also read the text to your child.', readNoVoice: 'This browser cannot read aloud. You can read the text to your child.', readCredit: '{src}, retold by this site and read by the voice on your device', readPause: 'Pause', readGo: 'Continue', readAgain: 'Listen again', readText: 'Story text',
+          taleTitle: 'Animated tales in Mandarin (Children Culture Hall)', taleNote: 'Opens the Children Culture Hall site in a new tab (free, no sign-up). These cannot join the playlist.', min: 'About {n} min',
           moreTitle: 'Children Culture Hall (Ministry of Culture)',
           mocNote: 'Opens the Ministry of Culture Children Culture Hall site in a new tab (free, no sign-up).',
           play: 'Play',
@@ -15953,7 +15962,9 @@ const htmlContent = `<!DOCTYPE html>
       const list = (voices || []).filter(function(v) { return v && v.lang; });
       const norm = function(v) { return String(v.lang).replace('_', '-').toLowerCase(); };
       const L = String(lang).toLowerCase();
-      const exact = list.filter(function(v) { return norm(v) === L; })[0];
+      const same = list.filter(function(v) { return norm(v) === L; });
+      // 蘋果裝置的台灣中文：「美佳」最自然；Eddy、Grandma 等機械感較重，有別的就不用
+      const exact = (L === 'zh-tw' && (same.filter(function(v) { return /美佳|mei-?jia/i.test(v.name); })[0] || same.filter(function(v) { return !/^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\\b/i.test(v.name); })[0])) || same[0];
       if (exact) return exact;
       if (L.indexOf('zh') === 0) { const hk = list.filter(function(v) { return norm(v) === 'zh-hk'; })[0]; if (hk) return hk; }
       return list.filter(function(v) { return norm(v).slice(0, 2) === L.slice(0, 2); })[0] || null;
@@ -15972,6 +15983,7 @@ const htmlContent = `<!DOCTYPE html>
     }
     function speakText(key, text) {
       if (!speechSupported()) return;
+      try { storyReadStop(); } catch (e) {}
       const synth = window.speechSynthesis;
       const same = SPEAK.key === key;
       synth.cancel();
@@ -16040,6 +16052,224 @@ const htmlContent = `<!DOCTYPE html>
       { n: '25', zh: '擠牛奶的女孩、驢子和小狗（共 4 則）', en: 'The Milkmaid and Her Pail; The Ass and the Lap Dog (4 fables)', len: '5:20', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_25_aesop_64kb.mp3' },
       { n: '29', zh: '兩個旅人和熊（共 4 則）', en: 'Two Travelers and a Bear (4 fables)', len: '5:11', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_29_aesop_64kb.mp3' }
     ];
+    // 經典童話：情節是公共領域的民間故事與童話，文字由本站改寫給幼兒聽（2026-12-25），由裝置內建中文語音逐句朗讀。
+    // 改文字直接改這裡；每句 45 字以內、不用嚇人的字眼，由 tests/storyread.test.js 檢查。
+    const STORY_READ = [
+      { id: "pigs", zh: "三隻小豬", en: "The Three Little Pigs", icon: "home", src: "英國民間故事", lines: [
+        "從前，有三隻小豬，他們長大了，要自己蓋房子。",
+        "豬大哥說：「我用稻草蓋，一下子就好了！」",
+        "豬二哥說：「我用木頭蓋，蓋好就可以去玩！」",
+        "豬小弟說：「我要用磚頭蓋。慢慢來，才會很堅固。」",
+        "豬小弟搬呀搬，疊呀疊，流了好多汗。",
+        "有一天，大野狼來了。他走到稻草屋前面，說：「小豬小豬，開開門！」",
+        "豬大哥說：「不開，不開，我不開！」",
+        "大野狼深深吸一口氣，呼！稻草屋被吹倒了。豬大哥趕快跑到豬二哥家。",
+        "大野狼又來了。呼！呼！木頭屋也倒了。兩隻小豬趕快跑到豬小弟家。",
+        "大野狼追過來，用力吹。呼！呼！呼！",
+        "咦？磚頭屋一動也不動。",
+        "大野狼吹呀吹，吹得頭昏昏，臉紅紅，一屁股坐在地上。",
+        "他說：「哎喲，我沒力氣了，我要回家睡覺。」大野狼就走掉了。",
+        "三隻小豬好開心，抱在一起，轉圈圈。",
+        "豬大哥和豬二哥說：「弟弟，謝謝你！下次，我們也要慢慢做，好好做。」",
+        "從此，三隻小豬一起住在堅固的磚頭屋裡，每天都很快樂。"
+      ] },
+      { id: "race", zh: "龜兔賽跑", en: "The Tortoise and the Hare", icon: "flag", src: "伊索寓言", lines: [
+        "森林裡，有一隻兔子，他跑得好快好快。還有一隻烏龜，他走得好慢好慢。",
+        "兔子笑著說：「烏龜，你走路怎麼這麼慢呀？」",
+        "烏龜說：「我慢慢走，也會走到喔。我們來比賽，好不好？」",
+        "兔子說：「好哇！跑到大樹那邊，就贏了。」",
+        "小鳥說：「預備，跑！」",
+        "咻！兔子一下子就跑得好遠。",
+        "烏龜一步，一步，慢慢往前走。",
+        "兔子回頭看一看，看不到烏龜。他說：「還早還早，我先睡一下。」",
+        "兔子躺在草地上，呼嚕，呼嚕，睡著了。",
+        "烏龜一步，一步，一直走。",
+        "太陽好大，他沒有停。腳好痠，他說：「加油，加油，再走一步！」",
+        "烏龜走過兔子旁邊，繼續往前走。",
+        "兔子醒來了。哎呀！烏龜快要到大樹了！",
+        "兔子趕快跑，跑呀跑，跑呀跑。",
+        "可是，烏龜已經摸到大樹了！",
+        "小鳥大聲說：「烏龜贏了！烏龜好棒！」",
+        "兔子不好意思的說：「對不起，我不應該笑你。你真的很努力。」",
+        "烏龜笑咪咪的說：「沒關係，下次我們一起走。」",
+        "兩個好朋友手牽手，一起回家了。"
+      ] },
+      { id: "duck", zh: "醜小鴨", en: "The Ugly Duckling", icon: "sparkle", src: "安徒生童話", lines: [
+        "鴨媽媽孵蛋，孵了好多天。",
+        "啵！啵！啵！小鴨子一隻一隻出來了，黃黃的，毛茸茸的。",
+        "最後一顆蛋好大好大。啵！出來一隻灰灰的小鴨子。",
+        "哥哥姐姐說：「你長得跟我們不一樣。」",
+        "灰灰的小鴨子低下頭，心裡酸酸的。",
+        "鴨媽媽抱抱他，說：「不一樣，也很好呀。」",
+        "可是，小鴨子還是很難過。他一個人走到湖邊。",
+        "秋天來了，葉子一片一片掉下來。",
+        "小鴨子看到天上有白白的大鳥，飛得好高。他說：「哇，好漂亮喔！」",
+        "冬天來了，好冷好冷。有一位老爺爺看到小鴨子，帶他回家，給他溫暖的小窩。",
+        "春天來了，花開了。小鴨子走到湖邊，低頭看一看。",
+        "咦？水裡有一隻白白的大鳥，脖子長長的，好漂亮！",
+        "小鴨子說：「這是誰呀？啊，是我！」",
+        "原來，他不是小鴨子，他是一隻天鵝。",
+        "天鵝們游過來，說：「歡迎你，跟我們一起玩吧！」",
+        "小天鵝張開翅膀，飛呀飛，飛到鴨媽媽的家。",
+        "鴨媽媽笑著說：「我就知道，你很特別。」"
+      ] },
+      { id: "turnip", zh: "拔蘿蔔", en: "The Enormous Turnip", icon: "bag", src: "俄羅斯民間故事", lines: [
+        "老爺爺種了一顆小小的蘿蔔。",
+        "他每天澆水，說：「蘿蔔蘿蔔，快長大！」",
+        "蘿蔔長呀長，長得好大好大，比老爺爺還要大！",
+        "老爺爺去拔蘿蔔。嘿喲，嘿喲！拔不起來。",
+        "老爺爺說：「老奶奶，快來幫忙！」",
+        "老奶奶拉著老爺爺。嘿喲，嘿喲！還是拔不起來。",
+        "老奶奶說：「小妹妹，快來幫忙！」",
+        "小妹妹拉著老奶奶。嘿喲，嘿喲！還是拔不起來。",
+        "小妹妹說：「小狗，快來幫忙！」",
+        "汪汪汪！小狗也來了。嘿喲，嘿喲！還是拔不起來。",
+        "小狗說：「小貓，快來幫忙！」",
+        "喵喵喵！小貓也來了。嘿喲，嘿喲！還是拔不起來。",
+        "小貓說：「小老鼠，快來幫忙！」",
+        "吱吱吱！小老鼠說：「我小小的，可是我也會幫忙！」",
+        "大家一起，一，二，三！嘿喲，嘿喲！",
+        "啵！蘿蔔拔起來了！大家都坐在地上，哈哈大笑。",
+        "老奶奶煮了一大鍋蘿蔔湯，每個人都喝一碗。",
+        "好香，好甜。謝謝大家一起幫忙！"
+      ] },
+      { id: "red", zh: "小紅帽", en: "Little Red Riding Hood", icon: "hearts", src: "格林童話", lines: [
+        "有一個小女孩，她每天都戴著紅紅的帽子。大家都叫她小紅帽。",
+        "媽媽說：「奶奶感冒了，你帶蛋糕去看她。路上不要跟不認識的人走喔。」",
+        "小紅帽說：「好，我知道！」",
+        "森林裡，大野狼走過來，說：「小紅帽，你要去哪裡呀？」",
+        "小紅帽說：「我要去奶奶家。」",
+        "大野狼說：「那邊有好多花，你去摘一些吧！」",
+        "小紅帽去摘花。大野狼趕快跑到奶奶家。",
+        "奶奶從窗戶看到大野狼，趕快躲進衣櫃裡。",
+        "大野狼戴上奶奶的帽子，躺在床上，蓋好被子。",
+        "叩，叩，叩！小紅帽來了。",
+        "小紅帽說：「奶奶，你的耳朵怎麼這麼大？」",
+        "大野狼說：「因為我要聽你說話呀。」",
+        "小紅帽說：「奶奶，你的手怎麼毛毛的？」",
+        "大野狼說：「因為，因為天氣很冷呀。」",
+        "小紅帽想一想，說：「你不是我奶奶！」她跑到門口，大聲喊：「救命呀！」",
+        "隔壁的叔叔聽到了，趕快跑過來。大野狼嚇一跳，從窗戶跳出去，跑得好遠好遠。",
+        "奶奶從衣櫃裡出來，抱抱小紅帽，說：「你好勇敢，也好聰明。」",
+        "小紅帽說：「下次，我不會跟不認識的人說我要去哪裡。」",
+        "大家坐下來，一起吃蛋糕。"
+      ] },
+      { id: "wind", zh: "北風和太陽", en: "The North Wind and the Sun", icon: "globe", src: "伊索寓言", lines: [
+        "北風和太陽在天上聊天。",
+        "北風說：「我的力氣最大！」",
+        "太陽笑咪咪的說：「真的嗎？我們來比一比。」",
+        "路上有一位叔叔，他穿著一件厚厚的外套。",
+        "北風說：「誰能讓他脫下外套，誰就贏了。」",
+        "太陽說：「好，你先來。」",
+        "北風吸一口氣，呼！呼！呼！",
+        "風好大，樹葉都飛起來了。",
+        "叔叔說：「好冷，好冷！」他把外套抓得緊緊的。",
+        "北風更用力吹。呼！呼！呼！",
+        "叔叔把外套包得更緊了。",
+        "北風吹得好累，他說：「我不行了，換你吧。」",
+        "太陽慢慢走出來，暖暖的，亮亮的。",
+        "叔叔說：「哇，好舒服喔。」他打開一顆扣子。",
+        "太陽再亮一點點。叔叔說：「好熱喔！」",
+        "叔叔脫下外套，坐在大樹下，喝一口水。",
+        "北風說：「太陽，你贏了！你沒有用力，可是你好厲害。」",
+        "太陽說：「你也很厲害呀。夏天的時候，大家最喜歡你了！」"
+      ] },
+      { id: "lion", zh: "獅子和老鼠", en: "The Lion and the Mouse", icon: "together", src: "伊索寓言", lines: [
+        "大獅子在樹下睡午覺。呼嚕，呼嚕。",
+        "小老鼠跑呀跑，不小心跑到大獅子的鼻子上。",
+        "大獅子醒來了，一把抓住小老鼠。",
+        "小老鼠說：「對不起，對不起！請你放開我。以後，我也會幫你的忙。」",
+        "大獅子哈哈大笑，說：「你這麼小，怎麼幫我呢？」",
+        "可是，大獅子還是把手打開，說：「好吧，你走吧。下次要小心喔。」",
+        "小老鼠說：「謝謝你，大獅子！」",
+        "過了幾天，大獅子走在森林裡。",
+        "唰！一張大網子掉下來，把大獅子蓋住了。",
+        "大獅子拉呀拉，拉不開。他大聲叫：「吼！誰來幫幫我？」",
+        "小老鼠聽到了，趕快跑過來，說：「大獅子，我來了！」",
+        "小老鼠用小小的牙齒咬網子。喀滋，喀滋，喀滋。",
+        "咬呀咬，咬呀咬，網子破了一個大洞！",
+        "大獅子走出來了。他說：「小老鼠，謝謝你！你雖然小，可是你好厲害！」",
+        "小老鼠說：「不客氣，我們是好朋友呀！」",
+        "從此，小老鼠常常坐在大獅子的背上，一起去散步。"
+      ] },
+      { id: "bears", zh: "金髮女孩和三隻熊", en: "Goldilocks and the Three Bears", icon: "teddy", src: "英國民間故事", lines: [
+        "森林裡有一間小房子，住著熊爸爸，熊媽媽，還有小小熊。",
+        "熊媽媽煮了三碗粥。粥好燙，三隻熊先去散步。",
+        "有一個金色頭髮的小女孩走過來。她看到門開開的，就走進去了。",
+        "桌上有三碗粥。大碗的，太燙。中碗的，太冰。小碗的，剛剛好！",
+        "小女孩把小碗的粥吃光光。",
+        "旁邊有三張椅子。大椅子，太硬。中椅子，太軟。小椅子，剛剛好！",
+        "小女孩坐下去。啪！小椅子壞掉了。",
+        "小女孩想睡覺。大床，太高。中床，太低。小床，剛剛好！",
+        "她蓋上被子，睡著了。",
+        "三隻熊回來了。",
+        "熊爸爸用大大的聲音說：「誰吃了我的粥？」",
+        "熊媽媽用溫柔的聲音說：「誰坐了我的椅子？」",
+        "小小熊用小小的聲音說：「誰睡在我的床上？她還在這裡！」",
+        "小女孩醒來了，嚇一跳。她說：「對不起，我沒有先問，就進來了。」",
+        "熊媽媽說：「下次要先敲門喔。」",
+        "小女孩幫小小熊把椅子修好，還幫忙洗碗。",
+        "熊爸爸笑了，說：「明天，歡迎你來玩。記得要敲門喔！」",
+        "叩，叩，叩！第二天，小女孩真的來敲門了。"
+      ] },
+      { id: "ginger", zh: "薑餅人", en: "The Gingerbread Man", icon: "chef", src: "美國民間故事", lines: [
+        "老奶奶烤了一個薑餅人。有圓圓的眼睛，還有三顆扣子。",
+        "叮！烤好了。薑餅人跳起來，從門口跑出去！",
+        "他說：「跑，跑，跑！你追不到我，我是薑餅人！」",
+        "老奶奶在後面追。追不到！",
+        "小牛看到了，說：「薑餅人，等等我！」",
+        "薑餅人說：「跑，跑，跑！你追不到我，我是薑餅人！」",
+        "小馬看到了，說：「薑餅人，等等我！」",
+        "薑餅人說：「跑，跑，跑！你追不到我，我是薑餅人！」",
+        "跑呀跑，前面有一條河。薑餅人不會游泳。",
+        "狐狸走過來，笑咪咪的說：「坐在我的尾巴上，我帶你過河。」",
+        "薑餅人坐上去了。水越來越深。",
+        "狐狸說：「坐到我的背上吧。」過一下，又說：「坐到我的鼻子上吧。」",
+        "薑餅人想一想，說：「不對喔，你是不是想吃我？」",
+        "薑餅人用力一跳，咻！跳到草地上了。",
+        "老奶奶，小牛，還有小馬也來了。他們說：「我們不是要吃你，我們想跟你做朋友！」",
+        "薑餅人說：「真的嗎？那我們一起跑步吧！」",
+        "跑，跑，跑！大家笑哈哈，一起跑回家。"
+      ] },
+      { id: "ants", zh: "螞蟻和蚱蜢", en: "The Ants and the Grasshopper", icon: "bag", src: "伊索寓言", lines: [
+        "夏天到了，太陽好大。",
+        "小螞蟻們排排站，搬東西。嘿咻，嘿咻！",
+        "蚱蜢坐在葉子上，拉小提琴。啦啦啦，啦啦啦。",
+        "蚱蜢說：「小螞蟻，來跟我一起唱歌吧！」",
+        "小螞蟻說：「我們要先搬食物，冬天才不會餓肚子。」",
+        "蚱蜢說：「冬天還很久呢！」他繼續唱歌。啦啦啦，啦啦啦。",
+        "秋天到了，葉子變黃了。小螞蟻還在搬。嘿咻，嘿咻！",
+        "冬天到了，下雪了，外面白白的。",
+        "蚱蜢找不到東西吃。他好冷，肚子咕嚕咕嚕叫。",
+        "叩，叩，叩！蚱蜢去敲小螞蟻的門。",
+        "他小小聲說：「我好餓，可以幫幫我嗎？」",
+        "小螞蟻說：「快進來，外面好冷！」",
+        "小螞蟻給他熱熱的湯，還有軟軟的麵包。",
+        "蚱蜢說：「謝謝你們。明年夏天，我也要一起搬食物。」",
+        "小螞蟻說：「好哇！那你現在可以拉小提琴給我們聽嗎？」",
+        "啦啦啦，啦啦啦。蚱蜢拉小提琴，小螞蟻跳舞。",
+        "外面好冷，家裡好溫暖。"
+      ] }
+    ];
+    // 童話動畫：文化部兒童文化館的單篇故事頁（2026-12-25 逐頁確認有動畫、片長）。影音只能在該站播放，所以只放連結。
+    const STORY_TALES = [
+      { id: '214923', zh: '國王的新衣', en: 'The Emperor\\'s New Clothes', min: 4, icon: 'sparkle' },
+      { id: '218124', zh: '三隻熊', en: 'Three Bears', min: 8, icon: 'teddy' },
+      { id: '229651', zh: '十二生肖的故事', en: 'The Twelve Zodiac Animals', min: 4, icon: 'calMonth' },
+      { id: '215224', zh: '年獸來了', en: 'The Nian Beast Is Coming', min: 10, icon: 'lantern' },
+      { id: '219548', zh: '掉出書裡的大野狼', en: 'The Wolf Who Fell Out of a Book', min: 4, icon: 'bookOpen' },
+      { id: '219202', zh: '三隻母雞和孔雀', en: 'Three Hens and a Peacock', min: 9, icon: 'home' },
+      { id: '219108', zh: '好長好長的蛇', en: 'The Very Long Snake', min: 6, icon: 'puzzle' },
+      { id: '219176', zh: '小雲朵', en: 'Cloudette', min: 7, icon: 'globe' },
+      { id: '218121', zh: '三隻怪獸', en: 'Three Monsters', min: 9, icon: 'hearts' },
+      { id: '218108', zh: '小獅子多多', en: 'Little Lion Duoduo', min: 7, icon: 'flag' },
+      { id: '215276', zh: '稻草人', en: 'The Scarecrow', min: 6, icon: 'bag' },
+      { id: '231870', zh: '蘿蔔去哪裡', en: 'Where Are the Radishes Going?', min: 2, icon: 'magnifier' },
+      { id: '218110', zh: '小紅傘', en: 'The Little Red Umbrella', min: 8, icon: 'hearts' },
+      { id: '218106', zh: '小廚師阿諾', en: 'Arno the Little Chef', min: 6, icon: 'chef' },
+      { id: '229142', zh: '愛的小旅行', en: 'A Little Journey of Love', min: 4, icon: 'hearts' },
+      { id: '219434', zh: '小水滴，祝你旅行愉快！', en: 'Bon Voyage, Little Raindrop!', min: 3, icon: 'globe' }
+    ];
     const STORY_LINKS = [
       { url: 'https://children.moc.gov.tw/animate_list?page=1&authorId=&painterId=&bookCategory=&ageId=356&animateCategory=&type=1', zh: '學齡前繪本動畫', en: 'Picture books for preschoolers', icon: 'teddy' },
       { url: 'https://children.moc.gov.tw/animate_list?page=1&authorId=&painterId=&bookCategory=473&ageId=&animateCategory=&type=1', zh: '童話', en: 'Fairy tales', icon: 'sparkle' },
@@ -16054,13 +16284,14 @@ const htmlContent = `<!DOCTYPE html>
     ];
     function storyCreditHtml(kind, s) {
       const a = function(href, text) { return '<a href="' + escUrl(href) + '" target="_blank" rel="noopener noreferrer" class="underline">' + esc(text) + '</a>'; };
+      if (kind === 'read') return '<p class="m-0 text-xs text-slate-600 leading-relaxed">' + esc(t('story.readCredit').replace('{src}', s.src)) + '</p>';
       if (kind !== 'en') {
         return '<p class="m-0 text-xs text-slate-600 leading-relaxed">' + esc(t('story.by')) + esc(s.author) + '・' + esc(t('story.illus')) + esc(s.illustrator) + '・' + (kind === 'zh' ? esc(t('story.trans')) + esc(s.translator) + '・' : '') + esc(t('story.read')) + (kind === 'zh' ? esc(s.narrator) : esc(s.narratorEn)) + '<br>' +
           esc(t('story.source')) + a(s.page, 'Storybooks Canada') + '（African Storybook）・' + esc(t('story.license')) + a('https://creativecommons.org/licenses/by/' + s.lic + '/', 'CC BY ' + s.lic) + '・' + esc(t('story.changed')) + '</p>';
       }
       return '<p class="m-0 text-xs text-slate-600 leading-relaxed">' + esc(t('story.aesopRead')) + '・' + esc(t('story.source')) + a('https://librivox.org/', 'LibriVox') + '・' + esc(t('story.license')) + a('https://creativecommons.org/publicdomain/mark/1.0/', t('story.pd')) + '</p>';
     }
-    // 三個類別（膠囊）：zh 華語故事、en 英文小耳朵、more 更多好故事；開著網站期間記住上次選的
+    // 類別（膠囊）：zh 華語故事、tale 童話動畫、en 英文小耳朵、more 更多好故事；開著網站期間記住上次選的
     const storyState = { tab: 'zh' };
     // 有封面的故事卡片：kind＝zh 播華語、es 播英文短故事（同一批故事）
     function storyGrid(kind) {
@@ -16072,7 +16303,11 @@ const htmlContent = `<!DOCTYPE html>
           '<div class="p-2 flex-1 flex flex-wrap items-center justify-between gap-2"><span class="text-sm font-black text-slate-800 break-words min-w-0">' + esc(name) + (sub ? '<span class="block text-xs font-bold text-slate-600">' + esc(sub) + '</span>' : '') + '</span>' + storyPlayBtn(kind, i, name) + '</div></div>';
       }).join('') + '</div>';
     }
-    function storyPlayBtn(kind, i, label) { const item = (kind === 'en' ? STORY_AESOP : STORY_ZH)[i], key = kind + ':' + (item.id || item.n); return '<span class="min-w-0 inline-flex flex-wrap items-center gap-1.5"><button type="button" data-story-add="' + key + '" data-label="' + esc(label) + '" onclick="storyToggle(\\'' + key + '\\')" aria-pressed="false" class="tap-min"></button>' + '<button type="button" onclick="playStory(\\'' + kind + '\\', ' + i + ')" aria-label="' + esc(t('story.play') + '：' + label) + '" class="px-3 py-1.5 rounded-full bg-violet-700 hover:bg-violet-800 text-white text-xs font-black tap-bounce tap-min">' + esc(t('story.play')) + '</button></span>'; }
+    // 各類別的故事來源：zh 華語、es 英文短故事（同一批）、en 伊索寓言、read 經典童話（朗讀）
+    function storySrc(kind) {
+      return kind === 'en' ? STORY_AESOP : kind === 'read' ? STORY_READ : (kind === 'zh' || kind === 'es') ? STORY_ZH : [];
+    }
+    function storyPlayBtn(kind, i, label) { const item = storySrc(kind)[i], key = kind + ':' + (item.id || item.n); return '<span class="min-w-0 inline-flex flex-wrap items-center gap-1.5"><button type="button" data-story-add="' + key + '" data-label="' + esc(label) + '" onclick="storyToggle(\\'' + key + '\\')" aria-pressed="false" class="tap-min"></button>' + '<button type="button" onclick="playStory(\\'' + kind + '\\', ' + i + ')" aria-label="' + esc(t('story.play') + '：' + label) + '" class="px-3 py-1.5 rounded-full bg-violet-700 hover:bg-violet-800 text-white text-xs font-black tap-bounce tap-min">' + esc(t('story.play')) + '</button></span>'; }
     function renderStoryHouse() {
       const body = document.getElementById('storyBody');
       if (!body) return;
@@ -16083,8 +16318,21 @@ const htmlContent = `<!DOCTYPE html>
         b.className = 'shrink-0 whitespace-nowrap min-h-[44px] px-4 rounded-full border-2 text-sm font-black tap-bounce ' + (on ? 'bg-violet-700 border-violet-700 text-white' : 'bg-white border-violet-200 text-violet-900 hover:bg-violet-50');
       });
       const head = function(title, note, all) { return '<div class="mb-2 flex items-center justify-between gap-2 flex-wrap"><h3 class="m-0 text-sm font-black text-slate-800">' + esc(title) + '</h3>' + (all ? '<button type="button" onclick="storyAddAll(\\'' + all + '\\')" class="px-3 py-1 rounded-full bg-white border border-violet-300 text-violet-900 text-xs font-black tap-bounce tap-min">' + esc(t('story.addAll')) + '</button>' : '') + '</div>' + (note ? '<p class="m-0 mb-2 text-xs text-slate-600">' + esc(note) + '</p>' : ''); };
+      const logo = '<a href="https://children.moc.gov.tw/" target="_blank" rel="noopener noreferrer" class="inline-block mb-2"><img src="icons/moc-children.png" alt="兒童文化館" width="180" height="56" loading="lazy" class="h-12 w-auto"></a>';
       let h = '';
-      if (tab === 'zh') h = '<section>' + head(t('story.zhTitle'), '', 'zh') + storyGrid('zh') + '</section>';
+      if (tab === 'tale') {
+        h = '<section>' + head(t('story.readTitle'), t(speechSupported() ? 'story.readNote' : 'story.readNoVoice'), 'read') + '<ul class="list-none m-0 p-0 space-y-2">';
+        STORY_READ.forEach(function(s, i) {
+          const name = en ? s.en : s.zh;
+          h += '<li class="flex items-center gap-2 rounded-2xl bg-white border-2 border-violet-100 p-2"><span class="shrink-0" aria-hidden="true">' + stickerSvg(s.icon, 'w-7 h-7') + '</span><span class="flex-1 min-w-0 text-sm font-black text-slate-800 break-words">' + esc(name) + '<span class="block text-xs font-bold text-slate-600">' + esc(t('story.min').replace('{n}', 2)) + '</span></span>' + storyPlayBtn('read', i, name) + '</li>';
+        });
+        h += '</ul></section><section>' + head(t('story.taleTitle'), t('story.taleNote')) + logo + '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">';
+        STORY_TALES.forEach(function(s) {
+          h += '<a href="' + 'https://children.moc.gov.tw/book/' + s.id + '" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-2xl bg-white border-2 border-violet-100 hover:bg-violet-50 p-2 tap-bounce"><span class="shrink-0" aria-hidden="true">' + stickerSvg(s.icon, 'w-7 h-7') + '</span><span class="min-w-0 break-words text-sm font-black text-slate-800">' + esc(en ? s.en : s.zh) + ' ↗<span class="block text-xs font-bold text-slate-600">' + esc(t('story.min').replace('{n}', s.min)) + '</span></span></a>';
+        });
+        h += '</div></section>';
+      }
+      else if (tab === 'zh') h = '<section>' + head(t('story.zhTitle'), '', 'zh') + storyGrid('zh') + '</section>';
       else if (tab === 'en') {
         h = '<section>' + head(t('story.esTitle'), '', 'es') + storyGrid('es') + '</section><section>' + head(t('story.enTitle'), t('story.enNote'), 'en') + '<ul class="list-none m-0 p-0 space-y-2">';
         STORY_AESOP.forEach(function(s, i) {
@@ -16094,7 +16342,7 @@ const htmlContent = `<!DOCTYPE html>
         h += '</ul></section>';
       } else {
         h = '<section>' + head(t('story.moreTitle'), t('story.mocNote')) +
-          '<a href="https://children.moc.gov.tw/" target="_blank" rel="noopener noreferrer" class="inline-block mb-2"><img src="https://children.moc.gov.tw/images/er_pic.png" alt="兒童文化館" width="180" height="56" loading="lazy" class="h-12 w-auto"></a>' +
+          logo +
           '<div class="grid grid-cols-2 gap-2">';
         STORY_LINKS.forEach(function(l) {
           h += '<a href="' + escUrl(l.url) + '" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-2xl bg-white border-2 border-violet-100 hover:bg-violet-50 p-2 tap-bounce"><span class="shrink-0" aria-hidden="true">' + stickerSvg(l.icon, 'w-7 h-7') + '</span><span class="min-w-0 break-words text-sm font-black text-slate-800">' + esc(en ? l.en : l.zh) + ' ↗</span></a>';
@@ -16110,7 +16358,7 @@ const htmlContent = `<!DOCTYPE html>
       renderStoryHouse();
     }
     // ---------- 播放列表：多選故事、依加入順序播，一則播完自動接下一則（列表存在這台裝置，不上傳） ----------
-    // 編號：zh:0008 華語、es:0008 英文短故事、en:32 伊索寓言。pos＝列表中目前播到第幾則
+    // 編號：zh:0008 華語、es:0008 英文短故事、en:32 伊索寓言、read:pigs 朗讀童話。pos＝列表中目前播到第幾則
     const storyQ = { list: [], pos: -1, cur: '', on: false };
     const STORY_QUEUE_KEY = 'nobel_a_story_queue';
     function storySave() {
@@ -16126,7 +16374,7 @@ const htmlContent = `<!DOCTYPE html>
       storyQ.list = (Array.isArray(v) ? v : []).filter(function(k, i, a) { return typeof k === 'string' && a.indexOf(k) === i && !!storyFind(k); });
     }
     function storyFind(key) {
-      const p = String(key).split(':'), src = p[0] === 'en' ? STORY_AESOP : (p[0] === 'zh' || p[0] === 'es') ? STORY_ZH : [];
+      const p = String(key).split(':'), src = storySrc(p[0]);
       const i = src.findIndex(function(s) { return (s.id || s.n) === p[1]; });
       return i < 0 ? null : { kind: p[0], i: i, item: src[i] };
     }
@@ -16143,7 +16391,7 @@ const htmlContent = `<!DOCTYPE html>
       storySave(); storySync();
     }
     function storyAddAll(kind) {
-      (kind === 'en' ? STORY_AESOP : STORY_ZH).forEach(function(s) { const key = kind + ':' + (s.id || s.n); if (storyQ.list.indexOf(key) === -1) storyQ.list.push(key); });
+      storySrc(kind).forEach(function(s) { const key = kind + ':' + (s.id || s.n); if (storyQ.list.indexOf(key) === -1) storyQ.list.push(key); });
       storySave(); storySync();
     }
     function storyPlayAt(pos) {
@@ -16154,6 +16402,7 @@ const htmlContent = `<!DOCTYPE html>
       storySync();
     }
     function storyStart() {
+      try { storyPrime(); } catch (e) {}
       storyPlayAt(0);
     }
     function storyStep(d) {
@@ -16174,7 +16423,7 @@ const htmlContent = `<!DOCTYPE html>
     }
     // 原網站暫時連不上或改了網址：列表播放時跳過這則
     function storyFailed() {
-      if (!storyQ.on) return;
+      if (!storyQ.on || storyQ.cur.indexOf('read:') === 0) return;
       showToast(t('story.skipped'), '⚠️');
       if (storyQ.pos + 1 < storyQ.list.length) { storyPlayAt(storyQ.pos + 1); return; }
       storyQ.on = false; storyQ.cur = '';
@@ -16208,21 +16457,90 @@ const htmlContent = `<!DOCTYPE html>
       $('storyPos').textContent = inList ? t('story.pos').replace('{i}', storyQ.pos + 1).replace('{n}', n) : '';
       $('storyPrev').disabled = storyQ.pos <= 0; $('storyNext').disabled = storyQ.pos + 1 >= n;
     }
+    // ---------- 經典童話朗讀：一句一句唸，標亮目前這句；暫停後從同一句繼續 ----------
+    // run 每次開始或停止都加一：被取消的那句（瀏覽器仍可能送出結束或錯誤事件）就不會再往下接
+    const storyRead = { item: null, line: 0, on: false, run: 0, u: null };
+    function storyReadLines() {
+      return storyRead.item ? [storyRead.item.zh].concat(storyRead.item.lines) : [];
+    }
+    function storyReadSay(run) {
+      if (run !== storyRead.run) return;
+      const lines = storyReadLines();
+      if (storyRead.line >= lines.length) { storyRead.on = false; storyReadSync(); storyEnded(); return; }
+      storyReadSync();
+      const synth = window.speechSynthesis, u = new window.SpeechSynthesisUtterance(speechClean(lines[storyRead.line]));
+      u.lang = 'zh-TW'; u.rate = 0.85;
+      const v = speechPickVoice(synth.getVoices ? synth.getVoices() : [], 'zh-TW'); if (v) u.voice = v;
+      u.onend = function() { if (run === storyRead.run) { storyRead.line++; storyReadSay(run); } };
+      u.onerror = function() { if (run === storyRead.run) { storyRead.on = false; storyReadSync(); } };
+      storyRead.u = u;   // 留著參照：有些瀏覽器會把還沒唸完的語音物件回收，結束事件就不來了
+      synth.speak(u);
+    }
+    function storyReadGo() {
+      if (!speechSupported()) { storyRead.on = false; storyReadSync(); return; }
+      storyRead.run++; storyRead.on = true;
+      storyReadSay(storyRead.run);
+    }
+    function storyReadStop() {
+      if (!storyRead.on) return;
+      storyRead.run++; storyRead.on = false;
+      window.speechSynthesis.cancel();
+      storyReadSync();
+    }
+    function storyReadToggle() {
+      if (storyRead.on) { storyReadStop(); return; }
+      if (storyRead.line >= storyReadLines().length) storyRead.line = 0;
+      storyReadGo();
+    }
+    function storyReadOpen(item) {
+      storyReadStop();
+      storyRead.item = item; storyRead.line = 0;
+      storyReadGo();
+    }
+    function storyReadSync() {
+      const box = document.getElementById('storyReadText'), btn = document.getElementById('storyReadBtn');
+      if (!box || !btn || !storyRead.item) return;
+      if (box.getAttribute('data-id') !== storyRead.item.id) {
+        box.setAttribute('data-id', storyRead.item.id); box.textContent = '';
+        storyRead.item.lines.forEach(function(l) { const p = document.createElement('p'); p.className = 'm-0 px-2 py-1 rounded-xl'; p.textContent = l; box.appendChild(p); });
+        box.scrollTop = 0;
+      }
+      Array.prototype.forEach.call(box.children, function(p, i) {
+        const now = i === storyRead.line - 1;   // 第 0 句是題目
+        p.classList.toggle('bg-violet-100', now);
+        if (now) { p.setAttribute('aria-current', 'true'); box.scrollTop = Math.max(0, p.offsetTop - box.offsetTop - box.clientHeight / 3); } else p.removeAttribute('aria-current');
+      });
+      btn.classList.toggle('hidden', !speechSupported());
+      btn.textContent = t(storyRead.on ? 'story.readPause' : storyRead.line >= storyReadLines().length ? 'story.readAgain' : 'story.readGo');
+    }
+    // 手機規定「按鈕當下」才能開始出聲：列表同時有朗讀和音檔時，按下播放就先各自啟用一次，之後才能自動接續
+    function storyPrime() {
+      const kinds = storyQ.list.map(function(k) { return k.split(':')[0]; }), a = document.getElementById('storyAudio');
+      if (kinds[0] !== 'read' && kinds.indexOf('read') > 0 && speechSupported()) { const u = new window.SpeechSynthesisUtterance(' '); u.volume = 0; window.speechSynthesis.speak(u); }
+      const m = storyFind(storyQ.list.find(function(k) { return k.indexOf('read:') !== 0; }) || '');
+      if (kinds[0] === 'read' && m && a) {
+        a.src = m.kind === 'es' ? m.item.mp3en : m.item.mp3; a.muted = true;
+        const done = function() { if (storyQ.cur.indexOf('read:') === 0) a.pause(); a.muted = false; };
+        const pr = a.play(); if (pr && pr.then) pr.then(done, done); else done();
+      }
+    }
     function playStory(kind, i, fromQueue) {
       if (!fromQueue) { storyQ.on = false; storyQ.cur = ''; }
-      const item = (kind === 'en' ? STORY_AESOP : STORY_ZH)[i];
+      const item = storySrc(kind)[i];
       const audio = document.getElementById('storyAudio');
       if (!item || !audio) return;
-      try { speechStop(); } catch (e) {}
-      const name = storyName(kind, item);
-      audio.src = kind === 'es' ? item.mp3en : item.mp3;
+      try { speechStop(); storyReadStop(); } catch (e) {}
+      const name = storyName(kind, item), read = kind === 'read';
+      if (read) audio.pause(); else audio.src = kind === 'es' ? item.mp3en : item.mp3;
+      audio.classList.toggle('hidden', read); document.getElementById('storyReadBox').classList.toggle('hidden', !read);
       document.getElementById('storyNowTitle').textContent = name;
       const cv = document.getElementById('storyNowCover');
-      if (kind !== 'en') { cv.src = item.cover; cv.alt = name; cv.classList.remove('hidden'); } else { cv.removeAttribute('src'); cv.classList.add('hidden'); }
+      if (kind === 'zh' || kind === 'es') { cv.src = item.cover; cv.alt = name; cv.classList.remove('hidden'); } else { cv.removeAttribute('src'); cv.classList.add('hidden'); }
       document.getElementById('storyNowCredit').innerHTML = storyCreditHtml(kind, item);
       const box = document.getElementById('storyNow');
       box.classList.remove('hidden');
-      try { const pr = audio.play(); if (pr && pr.catch) pr.catch(function() {}); } catch (e) {}
+      if (kind === 'read') storyReadOpen(item);
+      else { try { const pr = audio.play(); if (pr && pr.catch) pr.catch(function() {}); } catch (e) {} }
       if (!fromQueue) { try { box.scrollIntoView({ behavior: smoothBehavior(), block: 'nearest' }); } catch (e) {} storySync(); }
     }
     function openStoryHouse() {
@@ -16234,6 +16552,7 @@ const htmlContent = `<!DOCTYPE html>
     function closeStoryHouse() {
       const a = document.getElementById('storyAudio');
       if (a) { try { a.pause(); } catch (e) {} }
+      try { storyReadStop(); } catch (e) {}
       const m = document.getElementById('storyModal');
       if (m) m.classList.add('hidden');
     }
@@ -17442,6 +17761,7 @@ const htmlContent = `<!DOCTYPE html>
     }
     try { document.documentElement.classList.toggle('can-speak', speechSupported()); } catch (e) {}
     try { storyLoad(); } catch (e) {}
+    document.addEventListener('visibilitychange', function() { if (!document.hidden && storyRead.on && !window.speechSynthesis.speaking) storyReadGo(); });   // 切到別的 App 時系統可能停掉朗讀，回來接著唸
     try { document.getElementById('storyAudio').addEventListener('ended', storyEnded); document.getElementById('storyAudio').addEventListener('error', storyFailed); } catch (e) {}
     initDialogFocus();
     startControlNames();

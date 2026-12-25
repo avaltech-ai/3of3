@@ -7,14 +7,14 @@ let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log('  ✓', m); } else { fail++; console.log('  ✗ FAIL:', m); } };
 function fn(name) { const i = html.indexOf('    function ' + name + '('); return i < 0 ? '' : html.slice(i, html.indexOf('\n    }\n', i) + 6); }
 function constBlock(name) { const i = html.indexOf('    const ' + name + ' = '); return html.slice(i, html.indexOf('];\n', i) + 3); }
-const names = ['storyFind', 'storyName', 'storyToggle', 'storyAddAll', 'storyPlayAt', 'storyStart', 'storyStep', 'storyClear', 'storyEnded', 'storyFailed', 'storySave', 'storyLoad'];
+const names = ['storySrc', 'storyFind', 'storyName', 'storyToggle', 'storyAddAll', 'storyPlayAt', 'storyStart', 'storyStep', 'storyClear', 'storyEnded', 'storyFailed', 'storySave', 'storyLoad'];
 if (names.some(n => !fn(n))) { console.log('  ✗ FAIL: 找不到 ' + names.filter(n => !fn(n)).join('、')); process.exit(1); }
 const mem = (o = {}) => ({ o, getItem: k => k in o ? o[k] : null, setItem: (k, v) => { o[k] = String(v); }, removeItem: k => { delete o[k]; } });
 const make = (store = mem()) => { const log = [], toasts = [];
-  const api = new Function('state', 'playStory', 'storySync', 'showToast', 't', 'gameAward', 'localStorage', 'STORY_QUEUE_KEY', 'STORY_ZH', 'STORY_AESOP',
+  const api = new Function('state', 'playStory', 'storySync', 'showToast', 't', 'gameAward', 'localStorage', 'STORY_QUEUE_KEY', 'STORY_ZH', 'STORY_AESOP', 'STORY_READ',
     'const storyQ = { list: [], pos: -1, cur: "", on: false };\n' + names.map(fn).join('\n') + '\nreturn { storyQ, ' + names.join(',') + ' };')(
     { lang: 'zh-TW' }, (k, i, q) => log.push(k + i + (q ? 'q' : '')), () => {}, m => toasts.push(m), k => k, () => null, store, 'q',
-    new Function(constBlock('STORY_ZH') + 'return STORY_ZH;')(), new Function(constBlock('STORY_AESOP') + 'return STORY_AESOP;')());
+    new Function(constBlock('STORY_ZH') + 'return STORY_ZH;')(), new Function(constBlock('STORY_AESOP') + 'return STORY_AESOP;')(), [{ id: 'pigs', zh: '三隻小豬', en: 'P' }, { id: 'race', zh: '龜兔賽跑', en: 'R' }]);
   return Object.assign(api, { log, toasts }); };
 
 console.log('A. 多選');
@@ -35,6 +35,11 @@ console.log('B. 依序播放');
   a.storyEnded(); a.storyEnded(); ok(a.log.join() === 'zh2q,es0q,en1q', '播完自動接下一則');
   a.storyEnded(); ok(!a.storyQ.on && a.log.length === 3 && a.toasts.indexOf('story.queueDone') >= 0 && a.storyQ.list.length === 3, '最後一則播完：停止並提示，列表保留');
   a.storyStart(); a.storyStep(1); a.storyStep(-1); a.storyStep(-1); ok(a.storyQ.pos === 0, '上一則、下一則；到頭不繞回');
+}
+
+{
+  const a = make(); a.storyToggle('read:pigs'); a.storyToggle('zh:0008'); a.storyStart(); a.storyFailed(); a.storyEnded();
+  ok(a.log.join() === 'read0q,zh0q', '朗讀童話可和音檔混選；朗讀時音檔出錯不會跳過');
 }
 
 console.log('C. 播放中更動列表');
