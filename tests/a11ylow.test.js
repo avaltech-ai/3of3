@@ -79,5 +79,18 @@ console.log('E. 觸控範圍');
   ok(/<label for="bottomBarSelectAllCheckbox"[^>]*tap-min/.test(html), '底部列全選勾選框的標籤');
 }
 
+console.log('網頁語言標記跟著介面語言（2026-12-25）');
+{
+  const s = html.indexOf('    function applyTranslations()'), f = html.slice(s, html.indexOf('\n    }\n', s) + 6);
+  const run = lang => { const root = { lang: 'zh-TW' }, tgl = {};
+    const doc = { documentElement: root, querySelectorAll: () => [], getElementById: id => id === 'langToggleText' ? tgl : null, title: '' };
+    try { new Function('document', 'state', 't', f + '\napplyTranslations();')(doc, { lang }, k => k); } catch (e) {}   // 後面的重畫函式在這裡沒有，不影響標記
+    return [root.lang, tgl.lang]; };
+  ok(run('en').join() === 'en,zh-TW', '英文介面：html lang="en"，「繁體中文」按鈕標成中文');
+  ok(run('zh-TW').join() === 'zh-TW,en', '中文介面：html lang="zh-TW"，「English」按鈕標成英文');
+  ok(run('怪值')[0] === 'zh-TW', '不認得的語言：當作中文');
+  ok(/<div id="adminDashboard"[^>]* lang="zh-TW"/.test(html), '後台內容固定標成中文（英文介面下仍以中文顯示）');
+}
+
 console.log('\n結果：' + pass + ' 通過，' + fail + ' 失敗');
 process.exit(fail ? 1 : 0);

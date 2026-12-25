@@ -150,7 +150,7 @@ console.log(await window.__nameMapFrontendTest());   // allPass 應為 true
 - `node tests/a11ykeyboard.test.js`（39 項；已納入 `tests/ci.sh`）：無障礙嚴重項（2026-11-16）：行事曆日期格與本週／本月列表、相簿卡片、主題卡標題列可用鍵盤操作（role=button、名稱、Enter／空白鍵），選日期後焦點留在原格；「放大查看」是按鈕；焦點輪播有暫停／繼續、鍵盤焦點在內暫停、減少動態效果時預設暫停。
 - `node tests/a11yhigh.test.js`（52 項；已納入 `tests/ci.sh`）：無障礙高優先（2026-11-16）：調色盤對比 ≥ 4.5:1、小字顏色、欄位都有名稱（`for`、`ensureControlNames`、歌曲勾選框）、提示框 role／時間、`friendlyErr` 白話錯誤。
 - `node tests/a11ymedium.test.js`（36 項；已納入 `tests/ci.sh`）：無障礙中優先（2026-11-16）：跳到主要內容連結、相簿／文件卡片標題層級、日曆類別形狀與 aria-label、11 個彈出視窗的 dialog 語意與開關時的焦點移動／還原。
-- `node tests/a11ylow.test.js`（34 項；已納入 `tests/ci.sh`）：無障礙低優先（2026-11-16）：視窗內 Tab 循環、Esc 關閉最上層視窗、輸入框鍵盤焦點框、減少動態效果（動畫與平滑捲動）、小按鈕 24px 觸控範圍。
+- `node tests/a11ylow.test.js`（41 項；已納入 `tests/ci.sh`）：無障礙低優先（2026-11-16）：視窗內 Tab 循環、Esc 關閉最上層視窗、輸入框鍵盤焦點框、減少動態效果（動畫與平滑捲動）、小按鈕 24px 觸控範圍。
 - `node tests/songplayersize.test.js`（14 項；已納入 `tests/ci.sh`）：歌曲播放視窗盡量放大（2026-12-18）：拿掉 max-w-3xl，寬度依畫面高度以 16:9 計算，影片＋標題＋控制列整個放得進畫面。
 - `node tests/foresthome.test.js`（79 項；已納入 `tests/ci.sh`）：遊戲化第一階段森林首頁（2026-12-25）：位置與結構、公告板內容與「新」標記、桃子招呼、地圖站點去向、簡潔模式、捲動不被標頭蓋住、中英文字。
 - `node tests/stampbook.test.js`（76 項；已納入 `tests/ci.sh`）：遊戲化第二階段圖章冊（2026-12-25）：後端活動 stamp 欄（寫入、清除、舊版前端保留、getAppData 整理）、每日／節日／活動章的規則、隨機不重複、上限、本月與各月統計、圖章列與圖章冊視窗、後台勾選、中英文字。

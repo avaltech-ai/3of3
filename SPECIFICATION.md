@@ -158,6 +158,8 @@
 
 ### 1.4 雙語系 (i18n) 多語動態切換引擎
 
+- **網頁語言標記（2026-12-25）**：`applyTranslations()` 會同步 `<html lang>`（`en`／`zh-TW`），切換與重新整理還原都經過這裡；語言切換按鈕的文字標成另一種語言；`#adminDashboard` 固定 `lang="zh-TW"`（後台以中文為主）。新增寫死單一語言的區塊時請加上 `lang`。
+
 - **支援語系**：繁體中文 (`zh-TW`，預設) 與 英文 (`en`)。
 - **儲存位置**：`localStorage.getItem('nobel_a_lang') || 'zh'`。
 - **DOM 屬性標記**：

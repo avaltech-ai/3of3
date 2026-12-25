@@ -1642,7 +1642,7 @@ const htmlContent = `<!DOCTYPE html>
       </div>
 
       <!-- 已登入：後台主控制台 -->
-      <div id="adminDashboard" class="hidden space-y-3 sm:space-y-6">
+      <div id="adminDashboard" lang="zh-TW" class="hidden space-y-3 sm:space-y-6">
         
         <!-- 後台頂部列 -->
         <div class="bg-white px-4 py-2.5 sm:p-4 rounded-3xl border border-slate-200 shadow-sm flex items-center justify-between gap-3">
@@ -4576,6 +4576,8 @@ const htmlContent = `<!DOCTYPE html>
     }
 
     function applyTranslations() {
+      // 網頁語言標記跟著介面語言，報讀軟體才會用對應的發音
+      document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-TW';
       // 1. 靜態屬性元素更新
       document.querySelectorAll('[data-i18n]').forEach(function(el) {
         const key = el.getAttribute('data-i18n');
@@ -4614,6 +4616,7 @@ const htmlContent = `<!DOCTYPE html>
       // 2. 側邊欄切換鈕文字與提示
       const langToggleText = document.getElementById('langToggleText');
       if (langToggleText) {
+        langToggleText.lang = state.lang === 'en' ? 'zh-TW' : 'en';   // 按鈕上的字是另一種語言
         langToggleText.textContent = state.lang === 'en' ? '繁體中文' : 'English';
       }
       const langToggleBtn = document.getElementById('langToggleBtn');
