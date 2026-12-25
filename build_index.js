@@ -120,6 +120,7 @@ const STICKERS = {
   loveFace: '<circle cx="12" cy="12" r="8.8" fill="#FDE68A"/><path d="M8.8 15.4c.9 1.2 2 1.8 3.2 1.8s2.3-.6 3.2-1.8"/><path d="M6.6 9.6c.2-1.2 1.8-1.4 2.4-.4.6-1 2.2-.8 2.4.4.2 1.2-2.4 2.4-2.4 2.4s-2.6-1.2-2.4-2.4Zm6 0c.2-1.2 1.8-1.4 2.4-.4.6-1 2.2-.8 2.4.4.2 1.2-2.4 2.4-2.4 2.4s-2.6-1.2-2.4-2.4Z" fill="#FF7A85" stroke-width="1" class=""/>',
   palette: '<path d="M12 3C6.8 3 2.8 6.8 2.8 11.4c0 4 3 6.6 6.4 6.6 1.6 0 2-1 1.4-2.2-.6-1.2.2-2.4 1.6-2.4h3c2.6 0 4.2-1.4 4.2-3.8C19.4 6.2 16 3 12 3Z" fill="#FDE68A"/><g stroke="none"><circle cx="7.6" cy="10.4" r="1.4" fill="#FF7A85"/><circle cx="11" cy="7" r="1.4" fill="#34D399"/><circle cx="15.4" cy="8.2" r="1.4" fill="#60A5FA"/></g>',
   runner: '<path d="M14.4 9l3.6 2.4 2.2-1.6M13 9.4l-3.6 1.6-1.4 3.2M11.6 14.6l3.6 1.8.4 4.2M11 14.6l-3.2 2.6-3.4.6" stroke-width="2.2"/><path d="M12.4 7.4l3.8 1.6-2.8 6.4-3.8-1.6Z" fill="#34D399"/><circle cx="15.8" cy="4.4" r="2.5" fill="#FED7D7"/><path class="d" d="M3 7.4h3.4M2 10.4h3" stroke="#93C5FD"/>',
+  bubbles: '<circle cx="9" cy="13.6" r="6.2" fill="#BAE6FD"/><circle cx="17.4" cy="7.2" r="4" fill="#E0F2FE"/><circle cx="18" cy="17.6" r="2.7" fill="#7DD3FC"/><path class="d" d="M5.8 12.4a3.6 3.6 0 0 1 2.6-2.4M15.6 6.4a2 2 0 0 1 1.3-1.2" stroke="#FFFFFF"/>',
   soap: '<path d="M3 3.4h9a2.8 2.8 0 0 1 2.8 2.8v1.4h-3V6.4a.2.2 0 0 0-.2-.2H3Z" fill="#CBD5E1"/><path d="M14.2 9.4c.6 1 .4 1.8-.4 2.2-.8-.4-1-1.2-.4-2.2Z" fill="#60A5FA" stroke="none"/><path class="d" d="M14.2 12.6c.4.6.3 1.1-.2 1.4-.5-.3-.6-.8-.2-1.4Z" fill="#60A5FA" stroke="none"/><g transform="translate(6 10) scale(.66)"><path d="M8 12.4V6.2a1.4 1.4 0 0 1 2.8 0v4M10.8 10V4.6a1.4 1.4 0 0 1 2.8 0V10M13.6 10V5.6a1.4 1.4 0 0 1 2.8 0v6.2M16.4 9.4a1.4 1.4 0 0 1 2.8 0v5.2c0 3.6-2.6 6.4-6.2 6.4-2.4 0-4-1-5.4-2.6L3.8 14c-.8-1 .4-2.4 1.6-1.6L8 14.2" fill="#FED7AA" stroke-width="2.2"/></g><circle cx="5.4" cy="14.6" r="1.8" fill="#E0F2FE"/><circle cx="19.4" cy="11" r="2" fill="#E0F2FE"/><circle cx="20" cy="16.6" r="1.3" fill="#E0F2FE" class="d"/>',
   bouquet: '<path d="M12 21.4L4.8 11.2h14.4Z" fill="#FFF1E6"/><path class="d" d="M12 21.4V11.2M8.6 16.2l3.4 5.2M15.4 16.2L12 21.4" stroke="#FBCFE8"/><path d="M9.8 11.6L12 13.8l2.2-2.2" fill="#FF7A85" stroke-width="1.4"/><circle cx="8" cy="7.6" r="3.4" fill="#FF7A85"/><circle cx="16" cy="7.6" r="3.4" fill="#FDBA74"/><circle cx="12" cy="5" r="3.2" fill="#FECACA"/><g fill="#FBBF24" stroke="none"><circle cx="8" cy="7.6" r="1.2"/><circle cx="16" cy="7.6" r="1.2"/><circle cx="12" cy="5" r="1.1"/></g><path d="M5.4 12.4c-1.6-.2-2.6-1-2.8-2.4 1.8 0 2.8.8 2.8 2.4ZM18.6 12.4c1.6-.2 2.6-1 2.8-2.4-1.8 0-2.8.8-2.8 2.4Z" fill="#34D399" stroke-width="1.2"/>',
   pinwheel: '<path d="M12 10.4V21.4"/><g><path d="M12 9L12 2.6 18.2 5.8Z" fill="#FF7A85"/><path d="M12 9L12 2.6 18.2 5.8Z" fill="#FBBF24" transform="rotate(90 12 9)"/><path d="M12 9L12 2.6 18.2 5.8Z" fill="#34D399" transform="rotate(180 12 9)"/><path d="M12 9L12 2.6 18.2 5.8Z" fill="#60A5FA" transform="rotate(270 12 9)"/></g><circle cx="12" cy="9" r="1.5" fill="#FFFFFF"/>',
@@ -588,20 +589,27 @@ const htmlContent = `<!DOCTYPE html>
     .themes-kid .theme-photos > div { border-radius: 1.1rem; }
     /* 手機底部導覽列：目前頁面的圖示有桃色底 */
     .mnav-btn[aria-current="page"] .mnav-icon { background: #FFE4DE; border-radius: 9999px; padding: 0.1rem 0.7rem; box-sizing: content-box; }
-    /* 小遊戲（2026-12-25）：翻牌記憶、刷牙洗手計時器 */
+    /* 遊戲館（2026-12-25）：翻牌記憶、找一找、影子猜猜看、數一數、接下來是誰、戳泡泡 */
     .memory-card { aspect-ratio: 1 / 1; border-radius: 1rem; border: 3px solid #93C5FD; background: #DBEAFE; display: flex; align-items: center; justify-content: center; min-height: 32px; cursor: pointer; padding: 0; }
     .memory-card.memory-open { background: #FFFFFF; border-color: #F59E0B; animation: memory-pop 0.25s ease-out; }
     .memory-card.memory-done { background: #ECFDF5; border-color: #10B981; }
     .memory-back { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
     @keyframes memory-pop { 0% { transform: scale(0.85); } 100% { transform: scale(1); } }
     .stamp-game { background: #E0F2FE; border-color: #0369A1; box-shadow: 0 0 0 3px #BAE6FD; }
-    .timer-ring { width: 12rem; height: 12rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; background: conic-gradient(#F59E0B var(--p, 0%), #FDE7C7 0); }
-    .timer-ring-inner { width: 9.6rem; height: 9.6rem; border-radius: 9999px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    @keyframes timer-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    .timer-peach { animation: timer-bob 1s ease-in-out infinite; }
+    .quiz-grid { display: grid; gap: 0.6rem; margin: 0 auto; max-width: min(100%, calc((100vh - 21rem) * var(--quiz-ratio, 1))); max-width: min(100%, max(11rem, calc((100dvh - 21rem) * var(--quiz-ratio, 1)))); }
+    .quiz-opt { aspect-ratio: 1 / 1; border-radius: 1.1rem; border: 3px solid #93C5FD; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0; min-height: 44px; cursor: pointer; font-size: 2.2rem; font-weight: 900; color: #1E293B; }
+    .quiz-opt.quiz-right { background: #ECFDF5; border-color: #10B981; animation: memory-pop 0.25s ease-out; }
+    .quiz-opt.quiz-wrong { opacity: 0.35; }
+    .quiz-shadow svg { filter: brightness(0) opacity(0.75); }
+    .bubble-btn { aspect-ratio: 1 / 1; border-radius: 9999px; border: 3px solid #7DD3FC; background: radial-gradient(circle at 32% 28%, #FFFFFF 0 14%, #E0F2FE 40%, #BAE6FD 100%); display: flex; align-items: center; justify-content: center; padding: 0; min-height: 44px; cursor: pointer; animation: bubble-float 2.6s ease-in-out infinite; }
+    .bubble-btn:nth-child(3n) { animation-delay: -0.9s; }
+    .bubble-btn:nth-child(3n+1) { animation-delay: -1.7s; }
+    .bubble-btn.bubble-gone { visibility: hidden; }
+    @keyframes bubble-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @media (max-height: 480px) { .quiz-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 0.75rem; align-items: center; } .quiz-grid { max-width: min(100%, calc((100vh - 10.5rem) * var(--quiz-ratio, 1))); } }
     @media (prefers-reduced-motion: reduce) {
       .memory-card { animation: none !important; }
-      .timer-peach { animation: none; }
+      .bubble-btn, .quiz-opt { animation: none !important; }
     }
     /* 桃子唸給你聽（2026-12-25）：瀏覽器支援朗讀才顯示按鈕 */
     .speak-btn { display: none; }
@@ -917,19 +925,15 @@ const htmlContent = `<!DOCTYPE html>
                 <span id="stampBookBar" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" class="block h-2.5 rounded-full bg-amber-100 overflow-hidden"><span id="stampBookFill" class="block h-full rounded-full bg-peach-500" style="width:0%"></span></span>
               </button>
             </div>
-            <div id="gameRow" class="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
-              <button type="button" onclick="openGame('memory')" class="flex items-center gap-2 bg-white border-2 border-sky-200 rounded-2xl p-2 text-left tap-bounce min-w-0">
-                <span class="shrink-0 flex items-center justify-center w-10 h-10" aria-hidden="true">${stickerSvg('dice', 'w-8 h-8')}</span>
-                <span class="min-w-0 break-keep text-sm font-black text-slate-800 leading-tight" data-i18n="game.memory">翻牌記憶</span>
-              </button>
-              <button type="button" onclick="openGame('timer')" class="flex items-center gap-2 bg-white border-2 border-sky-200 rounded-2xl p-2 text-left tap-bounce min-w-0">
-                <span class="shrink-0 flex items-center justify-center w-10 h-10" aria-hidden="true">${stickerSvg('tooth', 'w-8 h-8')}</span>
-                <span class="min-w-0 break-keep text-sm font-black text-slate-800 leading-tight" data-i18n="game.timer">刷牙洗手</span>
+            <div id="gameRow">
+              <button type="button" onclick="openGame()" class="w-full flex items-center gap-2 bg-white border-2 border-sky-200 rounded-2xl p-2 text-left tap-bounce">
+                <span class="shrink-0 flex items-center justify-center w-10 h-10" aria-hidden="true">${stickerSvg('puzzle', 'w-8 h-8')}</span>
+                <span class="min-w-0"><span class="block text-sm font-black text-slate-800" data-i18n="game.hall">遊戲館</span><span class="block text-xs text-slate-600" data-i18n="game.hallOpen">翻牌、找一找、數一數、戳泡泡</span></span>
               </button>
             </div>
             <button type="button" onclick="openStoryHouse()" class="w-full flex items-center gap-2 bg-white border-2 border-violet-200 rounded-2xl p-2 text-left tap-bounce">
               <span class="shrink-0 flex items-center justify-center w-10 h-10" aria-hidden="true">${stickerSvg('bookOpen', 'w-8 h-8')}</span>
-              <span class="min-w-0"><span class="block text-sm font-black text-slate-800" data-i18n="story.title">故事屋</span><span class="block text-xs text-slate-600" data-i18n="story.open">聽故事、英文小耳朵、更多好故事</span></span>
+              <span class="min-w-0"><span class="block text-sm font-black text-slate-800" data-i18n="story.title">故事屋</span><span class="block text-xs text-slate-600" data-i18n="story.open">華語故事、童話、英文小耳朵</span></span>
             </button>
           </div>
           <nav id="forestMap" aria-label="森林小路地圖" data-i18n-aria="forest.mapLabel" class="forest-map rounded-2xl">
@@ -3143,13 +3147,13 @@ const htmlContent = `<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- 小遊戲（2026-12-25）：翻牌記憶、刷牙洗手計時器、每 5 局休息提示 -->
+  <!-- 遊戲館（2026-12-25）：六個小遊戲、每 5 回合休息提示 -->
   <div id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameTitle" class="fixed inset-0 z-60 modal-backdrop flex items-center justify-center p-3 sm:p-5 hidden" onclick="if(event.target===this)closeGame()">
     <div class="rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-sky-100 flex flex-col gap-3 max-h-[92vh] overflow-y-auto" style="background:#F6FBFF">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span aria-hidden="true">${stickerSvg('peachFace', 'w-8 h-8')}</span>
-          <h2 id="gameTitle" class="m-0 text-lg font-black text-slate-800">小遊戲</h2>
+          <h2 id="gameTitle" class="m-0 text-lg font-black text-slate-800">遊戲館</h2>
         </div>
         <button type="button" onclick="closeGame()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold tap-bounce shrink-0" title="關閉" data-i18n-title="ui.close" aria-label="關閉" data-i18n-aria="ui.close">✕</button>
       </div>
@@ -3526,7 +3530,7 @@ const htmlContent = `<!DOCTYPE html>
         },
         story: {
           title: '故事屋',
-          open: '聽故事、英文小耳朵、更多好故事',
+          open: '華語故事、童話、英文小耳朵',
           tabs: '故事類別', tabZh: '華語故事', tabTale: '童話', tabEn: '英文小耳朵', tabMore: '更多好故事',
           queue: '播放列表（{n} 則）', start: '依序播放', clear: '清空', remove: '移除', addTo: '加入播放列表', addAll: '全部加入', pos: '第 {i}／{n} 則', prev: '上一則', next: '下一則',
           queueDone: '播放列表播完了！', skipped: '這則暫時播不出來，先跳過',
@@ -3552,9 +3556,7 @@ const htmlContent = `<!DOCTYPE html>
           gotStamp: '聽完一個故事，拿到今天的故事章！'
         },
         game: {
-          title: '小遊戲',
           memory: '翻牌記憶',
-          timer: '刷牙洗手',
           pickLevel: '選一個難度',
           easy: '簡單（3 對）',
           normal: '普通（6 對）',
@@ -3566,37 +3568,39 @@ const htmlContent = `<!DOCTYPE html>
           gotStamp: '拿到今天的遊戲章，收進圖章冊囉！',
           again: '再玩一次',
           back: '換一個',
-          restTitle: '玩了 5 局囉！',
+          restTitle: '玩了 5 回合囉！',
           restBody: '讓眼睛休息一下，看看遠方、喝口水吧！',
           restOk: '好，休息一下',
           parentAsk: '家長同意再玩，請回答：{a} + {b} = ?',
           parentWrong: '答案不對喔，請家長再試一次',
-          pickTimer: '現在要做什麼？',
-          brush: '刷牙 2 分鐘',
-          wash: '洗手 30 秒',
-          start: '開始',
-          pause: '暫停',
-          resume: '繼續',
-          stop: '結束',
-          done: '完成了！好棒！',
-          stepOf: '第 {i} / {n} 步',
           name_memory: '翻牌記憶',
           name_brush: '刷牙',
           name_wash: '洗手',
           name_story: '聽故事',
-          b1: '刷上排牙齒的外面',
-          b2: '刷上排牙齒的裡面',
-          b3: '刷下排牙齒的外面',
-          b4: '刷下排牙齒的裡面',
-          b5: '刷咬東西的那一面',
-          b6: '輕輕刷刷舌頭',
-          w1: '內：手心對手心搓一搓',
-          w2: '外：手心搓手背',
-          w3: '夾：手指交叉搓一搓',
-          w4: '弓：手指彎起來搓',
-          w5: '大：握住大拇指轉一轉',
-          w6: '立：指尖在手心搓一搓',
-          w7: '腕：搓一搓手腕'
+          hall: '遊戲館',
+          hallOpen: '翻牌、找一找、數一數、戳泡泡',
+          hallPick: '想玩哪一個？',
+          find: '找一找',
+          shadow: '影子猜猜看',
+          count: '數一數',
+          pattern: '接下來是誰',
+          bubble: '戳泡泡',
+          askFind: '找出{x}',
+          askShadow: '這是誰的影子？',
+          askCount: '有幾個{x}？',
+          askPattern: '接下來是誰？',
+          askBubble: '把泡泡都戳破！',
+          tryAgain: '再試一次，加油！',
+          right: '答對了！',
+          quizNo: '第 {i} 題，共 {n} 題',
+          quizWin: '全部完成，好棒！',
+          bubbleLeft: '還有 {n} 個',
+          bubbleOne: '泡泡：{x}',
+          name_find: '找一找',
+          name_shadow: '影子猜猜看',
+          name_count: '數一數',
+          name_pattern: '接下來是誰',
+          name_bubble: '戳泡泡'
         },
         speak: {
           read: '唸給我聽',
@@ -4051,7 +4055,7 @@ const htmlContent = `<!DOCTYPE html>
         },
         story: {
           title: 'Story house',
-          open: 'Stories, English fables and more',
+          open: 'Stories, fairy tales and English',
           tabs: 'Story types', tabZh: 'Mandarin', tabTale: 'Fairy tales', tabEn: 'English', tabMore: 'More stories',
           queue: 'Playlist ({n})', start: 'Play in order', clear: 'Clear', remove: 'Remove', addTo: 'Add to playlist', addAll: 'Add all', pos: '{i} of {n}', prev: 'Previous', next: 'Next',
           queueDone: 'The playlist is finished!', skipped: 'This story cannot play now, skipping',
@@ -4077,9 +4081,7 @@ const htmlContent = `<!DOCTYPE html>
           gotStamp: 'You finished a story and got a story stamp!'
         },
         game: {
-          title: 'Mini games',
           memory: 'Memory cards',
-          timer: 'Brush and wash',
           pickLevel: 'Pick a level',
           easy: 'Easy (3 pairs)',
           normal: 'Normal (6 pairs)',
@@ -4096,32 +4098,34 @@ const htmlContent = `<!DOCTYPE html>
           restOk: 'OK, time to rest',
           parentAsk: 'Parents, to keep playing please answer: {a} + {b} = ?',
           parentWrong: 'Not quite. Parents, please try again',
-          pickTimer: 'What do you want to do?',
-          brush: 'Brush teeth, 2 minutes',
-          wash: 'Wash hands, 30 seconds',
-          start: 'Start',
-          pause: 'Pause',
-          resume: 'Resume',
-          stop: 'Stop',
-          done: 'All done! Great job!',
-          stepOf: 'Step {i} of {n}',
           name_memory: 'Memory cards',
           name_brush: 'Brushing',
           name_wash: 'Hand washing',
           name_story: 'Story time',
-          b1: 'Brush the outside of your top teeth',
-          b2: 'Brush the inside of your top teeth',
-          b3: 'Brush the outside of your bottom teeth',
-          b4: 'Brush the inside of your bottom teeth',
-          b5: 'Brush the chewing side',
-          b6: 'Gently brush your tongue',
-          w1: 'Rub palm to palm',
-          w2: 'Rub the back of each hand',
-          w3: 'Rub between your fingers',
-          w4: 'Rub with bent fingers',
-          w5: 'Twist each thumb',
-          w6: 'Rub fingertips on your palm',
-          w7: 'Rub your wrists'
+          hall: 'Game house',
+          hallOpen: 'Memory, find it, counting, bubbles',
+          hallPick: 'Which one do you want to play?',
+          find: 'Find it',
+          shadow: 'Guess the shadow',
+          count: 'Count them',
+          pattern: 'What comes next',
+          bubble: 'Pop the bubbles',
+          askFind: 'Find: {x}',
+          askShadow: 'Whose shadow is this?',
+          askCount: 'How many? {x}',
+          askPattern: 'What comes next?',
+          askBubble: 'Pop all the bubbles!',
+          tryAgain: 'Try again. You can do it!',
+          right: 'That is right!',
+          quizNo: 'Question {i} of {n}',
+          quizWin: 'All done! Great job!',
+          bubbleLeft: '{n} left',
+          bubbleOne: 'Bubble: {x}',
+          name_find: 'Find it',
+          name_shadow: 'Guess the shadow',
+          name_count: 'Count them',
+          name_pattern: 'What comes next',
+          name_bubble: 'Pop the bubbles'
         },
         speak: {
           read: 'Read to me',
@@ -15380,7 +15384,8 @@ const htmlContent = `<!DOCTYPE html>
       if (item.kind === 'fest') { const f = FESTIVALS[item.icon]; return f ? (en ? f.en : f.zh) : ''; }
       if (item.kind === 'event') return tx(item.title || '') || t('stamp.event');
       if (item.kind === 'task') return tx(item.title || '') || t('stamp.task');
-      if (item.kind === 'game') return ['memory', 'brush', 'wash', 'story'].indexOf(item.title) >= 0 ? t('game.name_' + item.title) : '';
+      // brush／wash：以前計時器發的章，計時器移除後仍要能顯示
+      if (item.kind === 'game') return ['memory', 'find', 'shadow', 'count', 'pattern', 'bubble', 'story', 'brush', 'wash'].indexOf(item.title) >= 0 ? t('game.name_' + item.title) : '';
       const p = STAMP_POOL.filter(function(x) { return x[0] === item.icon; })[0];
       return p ? (en ? p[2] : p[1]) : '';
     }
@@ -15686,16 +15691,16 @@ const htmlContent = `<!DOCTYPE html>
       if (on) playSound('tap');
     }
     // ==================== 小遊戲（2026-12-25）====================
-    // 翻牌記憶（用 24 款手繪圖示）、刷牙／洗手計時器。每天：翻牌過關 1 枚遊戲章、刷牙早晚各 1 枚、洗手 1 枚。
-    // 每玩 5 局翻牌提醒休息，家長答對簡單算術題才繼續。紀錄只存在這台裝置。
+    // 遊戲館：翻牌記憶、找一找、影子猜猜看、數一數、接下來是誰、戳泡泡。圖案都用網站的手繪圖示；不用認字、答錯不扣分、沒有時間限制。
+    // 每種遊戲每天最多 1 枚、合計每天最多 2 枚遊戲章。全部遊戲合計每玩 5 回合提醒休息，家長答對簡單算術題才繼續。紀錄只存在這台裝置。
     const MEMORY_LEVELS = { easy: { pairs: 3, cols: 3 }, normal: { pairs: 6, cols: 4 }, hard: { pairs: 8, cols: 4 } };
     const GAME_ROUNDS_KEY = 'nobel_a_game_rounds';
     const GAME_REST_EVERY = 5;
-    const TIMER_META = {
-      brush: { icon: 'tooth', steps: [{ key: 'b1', sec: 20 }, { key: 'b2', sec: 20 }, { key: 'b3', sec: 20 }, { key: 'b4', sec: 20 }, { key: 'b5', sec: 20 }, { key: 'b6', sec: 20 }] },
-      wash: { icon: 'soap', steps: [{ key: 'w1', sec: 4 }, { key: 'w2', sec: 4 }, { key: 'w3', sec: 4 }, { key: 'w4', sec: 4 }, { key: 'w5', sec: 4 }, { key: 'w6', sec: 4 }, { key: 'w7', sec: 4 }] }
-    };
-    let memoryGame = null, memoryLevel = 'easy', timerGame = null, gameGate = null;
+    const GAME_LIST = [['memory', 'dice'], ['find', 'magnifier'], ['shadow', 'moon'], ['count', 'apple'], ['pattern', 'puzzle'], ['bubble', 'bubbles']];
+    const QUIZ_LEN = 5;
+    const QUIZ_POOL = ['star', 'heart', 'sprout', 'apple', 'teddy', 'pinwheel', 'bouquet', 'cakeSlice', 'cookie', 'watermelon', 'fish', 'tree', 'blossom', 'maple', 'fullMoon', 'snowman', 'palette', 'gift', 'peach'];
+    const SHADOW_POOL = ['star', 'heart', 'apple', 'teddy', 'pinwheel', 'cakeSlice', 'fish', 'tree', 'snowman', 'gift'];   // 只看外形就分得出來的
+    let memoryGame = null, memoryLevel = 'easy', quiz = null, bubbles = null, gameGate = null;
     function memoryDeal(level, rnd) {
       const lv = MEMORY_LEVELS[level] || MEMORY_LEVELS.easy;
       const r = function() { return Math.min(0.999999, Math.max(0, Number(rnd()) || 0)); };
@@ -15743,20 +15748,31 @@ const htmlContent = `<!DOCTYPE html>
       for (let i = choices.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const x = choices[i]; choices[i] = choices[j]; choices[j] = x; }
       return { a: a, b: b, answer: answer, choices: choices };
     }
-    function timerStepAt(meta, sec) {
-      let acc = 0;
-      for (let i = 0; i < meta.steps.length; i++) { acc += meta.steps[i].sec; if (sec < acc) return i; }
-      return meta.steps.length - 1;
-    }
-    function brushSlot(hour) {
-      return hour < 15 ? 'am' : 'pm';
+    // 出題：i＝第幾題（0 起算），越後面稍微難一點；rnd 可代入固定亂數供測試
+    function quizMake(game, i, rnd) {
+      const r = function(n) { return Math.floor(Math.min(0.999999, Math.max(0, Number(rnd()) || 0)) * n); };
+      const pick = function(pool, n) { const a = pool.slice(), out = []; while (out.length < n) out.push(a.splice(r(a.length), 1)[0]); return out; };
+      if (game === 'find' || game === 'shadow') {
+        const options = game === 'find' ? pick(QUIZ_POOL, [4, 4, 6, 6, 9][i]) : pick(SHADOW_POOL, 3), answer = r(options.length);
+        return { game: game, icon: options[answer], options: options, answer: answer };
+      }
+      if (game === 'count') {
+        const n = 1 + r([3, 4, 5, 6, 8][i]), near = [n - 2, n - 1, n + 1, n + 2].filter(function(v) { return v >= 1; });
+        const options = [n].concat(pick(near, 2)).sort(function(a, b) { return a - b; });
+        return { game: game, icon: pick(QUIZ_POOL, 1)[0], n: n, options: options, answer: options.indexOf(n) };
+      }
+      const rule = [[[0, 1, 0, 1, 0], 1], [[0, 1, 0, 1], 0], [[0, 1, 2, 0, 1], 2], [[0, 0, 1, 0, 0], 1], [[0, 1, 2, 0, 1, 2], 0]][i];
+      const icons = pick(QUIZ_POOL, 3), options = pick(icons, 3);
+      return { game: 'pattern', seq: rule[0].map(function(x) { return icons[x]; }), options: options, answer: options.indexOf(icons[rule[1]]) };
     }
     function stampGameAward(data, game, today, slot) {
-      const ICON = { memory: 'dice', brush: 'tooth', wash: 'soap', story: 'bookOpen' };
+      const ICON = { memory: 'dice', find: 'magnifier', shadow: 'moon', count: 'apple', pattern: 'puzzle', bubble: 'bubbles', story: 'bookOpen' };
       const items = ((data && data.items) || []).slice();
       if (!Object.prototype.hasOwnProperty.call(ICON, game)) return { data: { items: items }, got: null };
       const id = 'g:' + game + ':' + today + (slot ? ':' + slot : '');
       if (items.some(function(x) { return x.id === id; })) return { data: { items: items }, got: null };
+      // 遊戲章每天最多 2 枚（故事章另計），不鼓勵為了集章一直玩
+      if (game !== 'story' && items.filter(function(x) { return x.kind === 'game' && x.date === today && x.title !== 'story'; }).length >= 2) return { data: { items: items }, got: null };
       const it = { id: id, kind: 'game', date: today, icon: ICON[game], title: game };
       items.push(it);
       return { data: { items: items }, got: it };
@@ -15773,34 +15789,115 @@ const htmlContent = `<!DOCTYPE html>
     function gameBtn(label, onclick, primary) {
       return '<button type="button" onclick="' + onclick + '" class="px-4 py-2.5 rounded-2xl text-sm font-black tap-bounce tap-min ' + (primary ? 'bg-peach-600 hover:bg-peach-700 text-white' : 'bg-white border-2 border-sky-200 text-slate-800 hover:bg-sky-50') + '">' + esc(label) + '</button>';
     }
-    function openGame(mode) {
+    function openGame() {
       const m = document.getElementById('gameModal');
       if (!m) return;
-      renderGameMenu(mode === 'timer' ? 'timer' : 'memory');
       m.classList.remove('hidden');
+      renderGameMenu();
     }
     function closeGame() {
-      stopTimer();
-      memoryGame = null; gameGate = null;
+      memoryGame = null; quiz = null; bubbles = null; gameGate = null;
+      try { speechStop(); } catch (e) {}
       const m = document.getElementById('gameModal');
       if (m) m.classList.add('hidden');
     }
+    // 遊戲館首頁；mode＝'memory' 時是翻牌記憶的難度選單
     function renderGameMenu(mode) {
-      stopTimer();
-      memoryGame = null;
+      memoryGame = null; quiz = null; bubbles = null;
+      try { speechStop(); } catch (e) {}
       const body = document.getElementById('gameBody'), title = document.getElementById('gameTitle');
       if (!body) return;
-      const big = function(icon, label, onclick) {
-        return '<button type="button" onclick="' + onclick + '" class="w-full flex items-center gap-3 bg-white border-2 border-sky-200 hover:bg-sky-50 rounded-2xl p-3 text-left tap-bounce"><span class="shrink-0" aria-hidden="true">' + stickerSvg(icon, 'w-10 h-10') + '</span><span class="text-base font-black text-slate-800">' + esc(label) + '</span></button>';
-      };
-      if (mode === 'timer') {
-        title.textContent = t('game.timer');
-        body.innerHTML = '<p class="m-0 mb-3 text-sm font-bold text-slate-700">' + esc(t('game.pickTimer')) + '</p><div class="space-y-2">' + big('tooth', t('game.brush'), "startTimer('brush')") + big('soap', t('game.wash'), "startTimer('wash')") + '</div>';
-      } else {
+      if (mode === 'memory') {
+        const big = function(icon, label, level) {
+          return '<button type="button" onclick="startMemory(\\'' + level + '\\')" class="w-full flex items-center gap-3 bg-white border-2 border-sky-200 hover:bg-sky-50 rounded-2xl p-3 text-left tap-bounce"><span class="shrink-0" aria-hidden="true">' + stickerSvg(icon, 'w-10 h-10') + '</span><span class="text-base font-black text-slate-800">' + esc(label) + '</span></button>';
+        };
         title.textContent = t('game.memory');
-        body.innerHTML = '<p class="m-0 mb-3 text-sm font-bold text-slate-700">' + esc(t('game.pickLevel')) + '</p><div class="space-y-2">' + big('star', t('game.easy'), "startMemory('easy')") + big('hearts', t('game.normal'), "startMemory('normal')") + big('confetti', t('game.hard'), "startMemory('hard')") + '</div>';
+        body.innerHTML = '<div class="flex items-center justify-between gap-2 mb-3"><p class="m-0 text-sm font-bold text-slate-700">' + esc(t('game.pickLevel')) + '</p>' + gameBtn(t('game.back'), 'renderGameMenu()', false) + '</div><div class="space-y-2">' + big('star', t('game.easy'), 'easy') + big('heart', t('game.normal'), 'normal') + big('confetti', t('game.hard'), 'hard') + '</div>';
+      } else {
+        title.textContent = t('game.hall');
+        body.innerHTML = '<p class="m-0 mb-3 text-sm font-bold text-slate-700">' + esc(t('game.hallPick')) + '</p><div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">' + GAME_LIST.map(function(g) {
+          return '<button type="button" onclick="startGame(\\'' + g[0] + '\\')" class="flex flex-col items-center justify-center gap-1.5 bg-white border-2 border-sky-200 hover:bg-sky-50 rounded-2xl p-3 text-center tap-bounce min-w-0"><span aria-hidden="true">' + stickerSvg(g[1], 'w-12 h-12') + '</span><span class="text-sm font-black text-slate-800 leading-tight">' + esc(t('game.' + g[0])) + '</span></button>';
+        }).join('') + '</div>';
       }
-      const first = body.querySelector('button'); if (first) first.focus();
+      const first = body.querySelector(mode === 'memory' ? '.space-y-2 button' : 'button'); if (first) first.focus();
+    }
+    function startGame(game) {
+      if (game === 'memory') { renderGameMenu('memory'); return; }
+      document.getElementById('gameTitle').textContent = t('game.' + game);
+      if (game === 'bubble') startBubbles(); else { quiz = { game: game, i: 0, q: quizMake(game, 0, Math.random), wrong: [], lock: false }; renderQuiz(); }
+    }
+    // 一回合結束（所有遊戲共用）：記回合數、給遊戲章；每 5 回合改顯示休息畫面
+    function gameFinish(game, msg, againCall) {
+      const today = getTodayDateStr(), rounds = gameRoundsAdd(localStorage, today), got = gameAward(game, '');
+      if (gameNeedRest(rounds)) showGameRest(); else showGameDone(msg, got, againCall, 'renderGameMenu()');
+    }
+    function gameIconName(icon) {
+      return stampName({ kind: 'daily', icon: icon });
+    }
+    function quizAsk() {
+      const q = quiz.q;
+      return t('game.ask' + q.game.charAt(0).toUpperCase() + q.game.slice(1), { x: q.icon ? gameIconName(q.icon) : '' });
+    }
+    function speakQuiz() {
+      if (quiz) speakText('game', quizAsk()); else if (bubbles) speakText('game', t('game.askBubble'));
+    }
+    function gameAskHtml(text) {
+      return '<div class="flex items-center justify-center gap-2 flex-wrap mb-3"><p class="m-0 text-xl font-black text-slate-800">' + esc(text) + '</p>' +
+        '<button type="button" class="speak-btn items-center gap-1 text-xs font-black text-sky-900 bg-white border-2 border-sky-200 px-3 py-1.5 rounded-full tap-bounce tap-min" data-speak-key="game" onclick="speakQuiz()" aria-pressed="false"><span aria-hidden="true">' + stickerSvg('speech', 'sticker-sm w-4 h-4') + '</span><span class="speak-label">' + esc(t('speak.read')) + '</span></button></div>';
+    }
+    function renderQuiz() {
+      const body = document.getElementById('gameBody');
+      if (!body || !quiz) return;
+      const q = quiz.q, n = q.options.length, cols = n === 4 ? 2 : 3;
+      const row = function(list, cls) { return '<div class="flex flex-wrap items-center justify-center gap-1.5 mb-3">' + list.map(function(k) { return '<span class="shrink-0">' + stickerSvg(k, cls) + '</span>'; }).join('') + '</div>'; };
+      let show = '';
+      if (q.game === 'find') show = row([q.icon], 'w-16 h-16');
+      if (q.game === 'shadow') show = '<div class="quiz-shadow">' + row([q.icon], 'w-28 h-28') + '</div>';
+      if (q.game === 'count') show = row(Array(q.n).fill(q.icon), 'w-12 h-12');
+      if (q.game === 'pattern') show = '<div class="flex items-center justify-center gap-1 mb-3">' + q.seq.map(function(k) { return '<span class="flex-1 min-w-0 max-w-[2.6rem]">' + stickerSvg(k, 'w-full h-auto') + '</span>'; }).join('') + '<span class="flex-1 min-w-0 max-w-[2.6rem] aspect-square rounded-xl border-2 border-dashed border-sky-500 flex items-center justify-center text-xl font-black text-sky-900">?</span></div>';
+      const opts = q.options.map(function(o, i) {
+        const right = quiz.lock && i === q.answer, wrong = quiz.wrong.indexOf(i) >= 0;
+        return '<button type="button" class="quiz-opt' + (right ? ' quiz-right' : wrong ? ' quiz-wrong' : '') + '" onclick="quizAnswer(' + i + ')" aria-label="' + esc(q.game === 'count' ? o : gameIconName(o)) + '"' + (wrong ? ' aria-disabled="true"' : '') + '>' + (q.game === 'count' ? o : stickerSvg(o, 'w-3/5 h-3/5')) + '</button>';
+      }).join('');
+      const msg = quiz.lock ? t('game.right') : quiz.wrong.length ? t('game.tryAgain') : '';
+      body.innerHTML = '<div class="flex items-center justify-between gap-2 mb-3"><span class="text-sm font-black text-slate-700">' + esc(t('game.quizNo', { i: quiz.i + 1, n: QUIZ_LEN })) + '</span>' + gameBtn(t('game.back'), 'renderGameMenu()', false) + '</div>' +
+        '<div class="quiz-wrap"><div>' + gameAskHtml(quizAsk()) + show + '<p class="m-0 mb-2 min-h-[1.5rem] text-center text-base font-black ' + (quiz.lock ? 'text-emerald-700' : 'text-peach-700') + '" aria-hidden="true">' + esc(msg) + '</p></div>' +
+        '<div class="quiz-grid" style="grid-template-columns: repeat(' + cols + ', minmax(0, 1fr)); --quiz-ratio:' + (cols / Math.ceil(n / cols)) + '">' + opts + '</div></div>';
+    }
+    function quizAnswer(i) {
+      if (!quiz || quiz.lock || quiz.wrong.indexOf(i) >= 0) return;
+      const cur = quiz;
+      if (i !== quiz.q.answer) {
+        quiz.wrong.push(i); playSound('tap'); renderQuiz(); gameStatus(t('game.tryAgain'));
+        const b = document.querySelectorAll('#gameBody .quiz-opt')[i]; if (b) b.focus();
+        return;
+      }
+      quiz.lock = true; playSound('done'); renderQuiz(); gameStatus(t('game.right'));
+      setTimeout(function() {
+        if (quiz !== cur) return;
+        if (quiz.i + 1 >= QUIZ_LEN) { const g = quiz.game; quiz = null; gameFinish(g, t('game.quizWin'), "startGame('" + g + "')"); return; }
+        quiz = { game: quiz.game, i: quiz.i + 1, q: quizMake(quiz.game, quiz.i + 1, Math.random), wrong: [], lock: false };
+        renderQuiz();
+        gameStatus(t('game.quizNo', { i: quiz.i + 1, n: QUIZ_LEN }) + '，' + quizAsk());
+        const b = document.querySelector('#gameBody .quiz-opt'); if (b) b.focus();
+      }, 900);
+    }
+    function startBubbles() {
+      const body = document.getElementById('gameBody'), icons = [];
+      while (icons.length < 12) icons.push(QUIZ_POOL[Math.floor(Math.random() * QUIZ_POOL.length)]);
+      bubbles = { left: icons.length };
+      body.innerHTML = '<div class="flex items-center justify-between gap-2 mb-3"><span id="bubbleLeft" class="text-sm font-black text-slate-700"></span>' + gameBtn(t('game.back'), 'renderGameMenu()', false) + '</div><div class="quiz-wrap"><div>' + gameAskHtml(t('game.askBubble')) + '</div>' +
+        '<div class="quiz-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); --quiz-ratio:1.33">' + icons.map(function(k) { return '<button type="button" class="bubble-btn" onclick="popBubble(this)" aria-label="' + esc(t('game.bubbleOne', { x: gameIconName(k) })) + '">' + stickerSvg(k, 'w-1/2 h-1/2') + '</button>'; }).join('') + '</div></div>';
+      document.getElementById('bubbleLeft').textContent = t('game.bubbleLeft', { n: bubbles.left });
+    }
+    function popBubble(b) {
+      if (!bubbles || b.classList.contains('bubble-gone')) return;
+      const cur = bubbles;
+      b.classList.add('bubble-gone'); bubbles.left--; playSound('tap');
+      document.getElementById('bubbleLeft').textContent = t('game.bubbleLeft', { n: bubbles.left }); gameStatus(t('game.bubbleLeft', { n: bubbles.left }));
+      const next = document.querySelector('#gameBody .bubble-btn:not(.bubble-gone)'); if (next) { next.focus(); return; }
+      playSound('done');
+      setTimeout(function() { if (bubbles !== cur) return; bubbles = null; gameFinish('bubble', t('game.quizWin'), "startGame('bubble')"); }, 500);
     }
     function startMemory(level) {
       memoryLevel = MEMORY_LEVELS[level] ? level : 'easy';
@@ -15819,7 +15916,7 @@ const htmlContent = `<!DOCTYPE html>
         cards += '<button type="button" class="memory-card' + (shown ? ' memory-open' : '') + (c.done ? ' memory-done' : '') + '" data-i="' + i + '" onclick="onMemoryCard(+this.dataset.i)" aria-label="' + esc(label) + '">' +
           (shown ? stickerSvg(c.icon, 'w-3/5 h-3/5') : '<span class="memory-back" aria-hidden="true">' + stickerSvg('peach', 'w-1/2 h-1/2') + '</span>') + '</button>';
       });
-      body.innerHTML = '<div class="flex items-center justify-between gap-2 mb-3"><span class="text-sm font-black text-slate-700">' + esc(t('game.moves', { n: memoryGame.moves })) + '</span>' + gameBtn(t('game.back'), "renderGameMenu('memory')", false) + '</div>' +
+      body.innerHTML = '<div class="flex items-center justify-between gap-2 mb-3"><span class="text-sm font-black text-slate-700">' + esc(t('game.moves', { n: memoryGame.moves })) + '</span>' + gameBtn(t('game.back'), 'renderGameMenu()', false) + '</div>' +
         '<div class="memory-grid grid gap-2" style="grid-template-columns: repeat(' + lv.cols + ', minmax(0, 1fr)); --memory-ratio:' + (lv.cols / Math.ceil(memoryGame.cards.length / lv.cols)) + '">' + cards + '</div>';
     }
     function onMemoryCard(i) {
@@ -15834,11 +15931,8 @@ const htmlContent = `<!DOCTYPE html>
       if (r.event === 'miss') setTimeout(function() { memoryGame = memoryCover(memoryGame); renderMemory(); }, 900);
       if (r.event === 'win') {
         playSound('done');
-        const today = getTodayDateStr();
-        const rounds = gameRoundsAdd(localStorage, today);
-        const got = gameAward('memory', '');
-        const moves = memoryGame.moves;
-        setTimeout(function() { if (gameNeedRest(rounds)) showGameRest(); else showGameDone(t('game.win', { n: moves }), got, "startMemory('" + memoryLevel + "')", "renderGameMenu('memory')"); }, 700);
+        const cur = memoryGame, moves = memoryGame.moves;
+        setTimeout(function() { if (memoryGame === cur) gameFinish('memory', t('game.win', { n: moves }), "startMemory('" + memoryLevel + "')"); }, 700);
       }
     }
     function showGameDone(msg, got, againCall, backCall) {
@@ -15854,7 +15948,7 @@ const htmlContent = `<!DOCTYPE html>
     function showGameRest() {
       const body = document.getElementById('gameBody');
       if (!body) return;
-      memoryGame = null;
+      memoryGame = null; quiz = null; bubbles = null;
       gameGate = parentGateQuestion(Math.random);
       body.innerHTML = '<div class="flex flex-col items-center gap-3 text-center py-2"><span class="peach-wave" aria-hidden="true">' + stickerSvg('peachFace', 'w-20 h-20') + '</span>' +
         '<p class="m-0 text-lg font-black text-slate-800">' + esc(t('game.restTitle')) + '</p><p class="m-0 text-sm text-slate-700">' + esc(t('game.restBody')) + '</p>' +
@@ -15867,70 +15961,9 @@ const htmlContent = `<!DOCTYPE html>
     }
     function parentGateAnswer(v) {
       if (!gameGate) return;
-      if (v === gameGate.answer) { gameGate = null; startMemory(memoryLevel); return; }
+      if (v === gameGate.answer) { gameGate = null; renderGameMenu(); return; }
       const msg = document.getElementById('gateMsg');
       if (msg) msg.textContent = t('game.parentWrong');
-    }
-    function startTimer(kind) {
-      stopTimer();
-      const k = TIMER_META[kind] ? kind : 'brush';
-      timerGame = { kind: k, elapsed: 0, step: 0, paused: false, iv: null };
-      renderTimer();
-      timerGame.iv = setInterval(timerTick, 1000);
-      gameStatus(t('game.' + TIMER_META[k].steps[0].key));
-    }
-    function stopTimer() {
-      if (timerGame && timerGame.iv) { clearInterval(timerGame.iv); timerGame.iv = null; }
-    }
-    function timerTotal(meta) {
-      return meta.steps.reduce(function(a, x) { return a + x.sec; }, 0);
-    }
-    function renderTimer() {
-      const body = document.getElementById('gameBody');
-      if (!body || !timerGame) return;
-      const meta = TIMER_META[timerGame.kind];
-      document.getElementById('gameTitle').textContent = t('game.' + timerGame.kind);
-      body.innerHTML = '<div class="flex flex-col items-center gap-3 text-center">' +
-        '<div id="timerRing" class="timer-ring"><div class="timer-ring-inner"><span class="timer-peach" aria-hidden="true">' + stickerSvg(meta.icon, 'w-12 h-12') + '</span><span id="timerClock" role="timer" class="text-3xl font-black text-slate-800 tabular-nums"></span></div></div>' +
-        '<p id="timerStepNo" class="m-0 text-xs font-bold text-slate-600"></p><p id="timerStep" class="m-0 text-lg font-black text-slate-800"></p>' +
-        '<div class="flex gap-2">' + '<button type="button" id="timerPauseBtn" onclick="toggleTimerPause()" class="px-4 py-2.5 rounded-2xl bg-peach-600 hover:bg-peach-700 text-white text-sm font-black tap-bounce tap-min">' + esc(t('game.pause')) + '</button>' + gameBtn(t('game.stop'), "renderGameMenu('timer')", false) + '</div></div>';
-      timerUpdate();
-      const pb = document.getElementById('timerPauseBtn'); if (pb) pb.focus();
-    }
-    function timerUpdate() {
-      if (!timerGame) return;
-      const meta = TIMER_META[timerGame.kind], total = timerTotal(meta);
-      const remain = Math.max(0, total - timerGame.elapsed), idx = timerStepAt(meta, timerGame.elapsed);
-      const clock = document.getElementById('timerClock'), ring = document.getElementById('timerRing'), step = document.getElementById('timerStep'), no = document.getElementById('timerStepNo');
-      if (clock) clock.textContent = Math.floor(remain / 60) + ':' + ('0' + (remain % 60)).slice(-2);
-      if (ring) ring.style.setProperty('--p', Math.round(timerGame.elapsed / total * 100) + '%');
-      if (step) step.textContent = t('game.' + meta.steps[idx].key);
-      if (no) no.textContent = t('game.stepOf', { i: idx + 1, n: meta.steps.length });
-    }
-    function timerTick() {
-      if (!timerGame || timerGame.paused) return;
-      const meta = TIMER_META[timerGame.kind];
-      timerGame.elapsed++;
-      if (timerGame.elapsed >= timerTotal(meta)) { finishTimer(); return; }
-      const idx = timerStepAt(meta, timerGame.elapsed);
-      if (idx !== timerGame.step) { timerGame.step = idx; playSound('tap'); gameStatus(t('game.' + meta.steps[idx].key)); }
-      timerUpdate();
-    }
-    function toggleTimerPause() {
-      if (!timerGame) return;
-      timerGame.paused = !timerGame.paused;
-      const b = document.getElementById('timerPauseBtn');
-      if (b) b.textContent = timerGame.paused ? t('game.resume') : t('game.pause');
-    }
-    function finishTimer() {
-      stopTimer();
-      playSound('done');
-      const today = getTodayDateStr();
-      const aw = stampGameAward(stampsRead(localStorage), timerGame.kind, today, timerGame.kind === 'brush' ? brushSlot(new Date().getHours()) : '');
-      if (aw.got) { stampsWrite(localStorage, aw.data); try { renderStampRow(); } catch (e) {} playSound('stamp'); }
-      const kind = timerGame.kind;
-      timerGame = null;
-      showGameDone(t('game.done'), aw.got, "startTimer('" + kind + "')", "renderGameMenu('timer')");
     }
     // ==================== 桃子唸給你聽（2026-12-25）====================
     // 瀏覽器內建朗讀（Web Speech API）：不用錄音、沒有版權問題。中文用台灣華語聲音、唸慢一點；再按一次停止；換頁時停止。
