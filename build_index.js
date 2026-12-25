@@ -616,6 +616,15 @@ const htmlContent = `<!DOCTYPE html>
     }
     /* 小按鈕的點擊範圍至少 24×24px（2.5.8） */
     .tap-min { min-height: 24px; min-width: 24px; }
+    /* 手機導覽列與頁首小字約 13px；大字模式會放大，但不超過畫面寬 4.1%（320px 時四個字剛好放得下） */
+    .mnav-label { font-size: min(0.6875rem, 4.1vw); }
+    /* 月曆格子最窄的時候（<360px，或 <400px＋大字）：左右留白縮小、日期旁的標記換到下一行，圖示才不會超出格子 */
+    @media (max-width: 359px) { #calendarGrid > div { padding-left: 2px; padding-right: 2px; } .cal-dayhead { flex-wrap: wrap; } #calendarGrid svg { max-width: 100%; } }
+    @media (max-width: 399px) { html.big-text #calendarGrid > div { padding-left: 2px; padding-right: 2px; } html.big-text .cal-dayhead { flex-wrap: wrap; } }
+    @media (max-width: 639px) {
+      .cal-prompt { font-size: min(0.6875rem, 4.1vw); }
+      #headerFoundation { font-size: min(0.6875rem, 4.1vw); padding-left: 0.4rem; padding-right: 0.4rem; letter-spacing: -0.02em; }
+    }
     .aspect-square {
       aspect-ratio: 1 / 1 !important;
     }
@@ -733,7 +742,7 @@ const htmlContent = `<!DOCTYPE html>
               </div>
               <div class="flex flex-col justify-center min-w-0">
                 <div class="flex items-center gap-x-2 gap-y-1 flex-wrap min-w-0 pr-11 md:pr-0">
-                  <span id="headerFoundation" data-site-title="headerFoundation" class="text-[11px] sm:text-xs font-bold text-rose-500 bg-rose-50/80 border border-rose-300 px-2.5 py-0.5 rounded-full whitespace-nowrap min-w-0 max-w-full truncate">三之三生命教育基金會</span>
+                  <span id="headerFoundation" data-site-title="headerFoundation" class="sm:text-xs font-bold text-rose-500 bg-rose-50/80 border border-rose-300 px-2.5 py-0.5 rounded-full whitespace-nowrap min-w-0 max-w-full truncate">三之三生命教育基金會</span>
                   <span id="headerSchool" data-site-title="headerSchool" class="text-xs sm:text-sm font-semibold text-slate-500 min-w-0 max-w-full truncate">新北市桃子腳非營利幼兒園</span>
                 </div>
                 <h1 class="text-xl sm:text-2xl font-black text-slate-800 tracking-tight flex flex-wrap items-center gap-x-2 gap-y-1 mt-0.5">
@@ -6214,7 +6223,7 @@ const htmlContent = `<!DOCTYPE html>
     function eventMinorBadgeHtml(ev) {
       const minor = String((ev && (ev.categoryMinor || ev['活動類別 (細項)'])) || '').trim();
       if (!minor) return '';
-      return '<span class="event-minor shrink-0 text-[0.625rem] font-bold px-1.5 py-0.5 rounded-full bg-white/80 border border-slate-300/80 text-slate-600 leading-none">' + esc(tn(minor)) + '</span>';
+      return '<span class="event-minor shrink-0 text-[0.6875rem] font-bold px-1.5 py-0.5 rounded-full bg-white/80 border border-slate-300/80 text-slate-600 leading-none">' + esc(tn(minor)) + '</span>';
     }
 
     function renderTargetBadges(targetStr, size = 'md') {
@@ -6225,7 +6234,7 @@ const htmlContent = `<!DOCTYPE html>
       if (targets.length === 0) targets.push('全園');
 
       const isSm = size !== 'md';
-      const sizeClasses = size === 'admin' ? 'text-[0.6875rem] px-2 py-0.5' : isSm ? 'text-[0.625rem] px-2 py-0.5' : 'text-xs px-2.5 py-0.5';
+      const sizeClasses = size === 'admin' ? 'text-[0.6875rem] px-2 py-0.5' : isSm ? 'text-[0.6875rem] px-2 py-0.5' : 'text-xs px-2.5 py-0.5';
 
       return targets.map(t => {
         const isNobelA = t.includes('諾貝爾A') || t.includes('諾貝爾 A') || t.includes('諾A');
@@ -6260,7 +6269,7 @@ const htmlContent = `<!DOCTYPE html>
           icon = '<span class="mr-0.5">💛</span>';
         }
 
-        return \`<span class="inline-flex items-center rounded-full font-bold shadow-2xs whitespace-nowrap transition-transform hover:scale-105 \${sizeClasses} \${colorClasses}">\${icon}\${esc(tn(t))}</span>\`;
+        return \`<span class="inline-flex items-center rounded-full font-bold shadow-2xs whitespace-nowrap max-[359px]:whitespace-normal transition-transform hover:scale-105 \${sizeClasses} \${colorClasses}">\${icon}\${esc(tn(t))}</span>\`;
       }).join('');
     }
 
@@ -7852,7 +7861,7 @@ const htmlContent = `<!DOCTYPE html>
         const festDay = festivalDayOf(dayStr);   // 節日當天加節慶圖示（例如中秋 🥮）
         if (festDay) calIcons.push(festDay.icon);
         if (calIcons.length) {
-          menuIcons = \`<span class="inline-flex items-center gap-1.5">\${calIcons.map(ic => emojiIconHtml(ic, 'w-4 h-4')).join('')}</span>\`;
+          menuIcons = \`<span class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 max-w-full">\${calIcons.map(ic => emojiIconHtml(ic, 'w-4 h-4')).join('')}</span>\`;
         }
 
         // 格子下方：若有填寫「行事曆提示」則顯示提示標籤；未填寫則不顯示（不另外顯示 [十月壽星..]、[幸福廚房..] 等常用標籤）
@@ -7863,7 +7872,7 @@ const htmlContent = `<!DOCTYPE html>
           const banners = promptEvents.map(pe => {
             const promptText = tx((pe.calendarPrompt || pe['行事曆提示']).trim());
             const isHighlight = (pe.target || '').includes('諾貝爾A') || (pe.target || '').includes('諾貝爾 A') || (pe.target || '').includes('諾A');
-            return \`<div class="text-[0.625rem] tracking-tight leading-tight px-1.5 py-0.5 rounded break-words \${isHighlight ? 'bg-peach-500 text-white font-black' : 'bg-rose-100/80 text-rose-700 font-medium'}" title="\${esc(promptText)}">\${esc(promptText)}</div>\`;
+            return \`<div class="cal-prompt sm:text-[0.6875rem] tracking-tight leading-tight px-0 sm:px-1.5 text-center sm:text-left py-0.5 rounded break-words \${isHighlight ? 'bg-peach-500 text-white font-black' : 'bg-rose-100/80 text-rose-700 font-medium'}" title="\${esc(promptText)}">\${esc(promptText)}</div>\`;
           });
           bannerHtml = banners.slice(0, 2).join('');
         }
@@ -7883,7 +7892,7 @@ const htmlContent = `<!DOCTYPE html>
         }
 
         cell.innerHTML = \`
-          <div class="flex items-center justify-between w-full">
+          <div class="cal-dayhead flex items-center justify-between w-full">
             <span class="\${dayNumColor}">\${day}</span>
             \${badgesHtml}
           </div>
@@ -8155,7 +8164,7 @@ const htmlContent = `<!DOCTYPE html>
           <div class="p-3.5 rounded-2xl border \${isToday ? 'bg-peach-50/80 border-peach-300' : 'bg-slate-50 border-slate-100'} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 cursor-pointer hover:bg-peach-50 transition-colors" tabindex="0" role="button" onclick="onDateClicked('\${dStr}')">
             <div class="flex items-center gap-2">
               <span class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex flex-col items-center justify-center font-bold text-xs shrink-0">
-                <span class="text-[0.625rem] text-slate-400">\${daysArr[i]}</span>
+                <span class="text-[0.6875rem] leading-tight text-slate-500">\${daysArr[i]}</span>
                 <span class="text-slate-800 font-black">\${d.getDate()}</span>
               </span>
               <div>
@@ -14700,7 +14709,7 @@ const htmlContent = `<!DOCTYPE html>
       b.className = 'mnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 min-w-0 tap-bounce ' + (active ? 'text-peach-600' : 'text-slate-500') + (extra ? ' ' + extra : '');
       if (active) b.setAttribute('aria-current', 'page');
       const i = iconNode(icon, 'mnav-icon w-[1.65rem] h-[1.65rem]'); i.className += ' text-xl leading-none ' + (active ? '' : 'opacity-80');
-      const l = document.createElement('span'); l.className = 'text-[11px] font-bold leading-tight max-w-full truncate px-1'; l.textContent = text;
+      const l = document.createElement('span'); l.className = 'mnav-label font-bold leading-tight max-w-full truncate px-0.5'; l.textContent = text;
       b.appendChild(i); b.appendChild(l);
       b.onclick = onclick;
       return b;

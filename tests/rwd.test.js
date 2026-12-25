@@ -83,5 +83,21 @@ console.log('H. 橫向手機播放器、幼小銜接英文、相簿編輯視窗'
   ok(/id="editAlbumModal"[\s\S]{0,300}max-h-\[92vh\] overflow-y-auto/.test(html), '編輯相簿視窗不高過畫面、可捲動');
 }
 
+console.log('I. 前台小字約 13px（導覽列、頁首、月曆）');
+{
+  ok(/\.mnav-label \{ font-size: min\(0\.6875rem, 4\.1vw\); \}/.test(html) && /l\.className = 'mnav-label /.test(html), '手機底部導覽列：約 13px，開大字會跟著放大，最窄的手機有上限');
+  ok(/#headerFoundation \{ font-size: min\(0\.6875rem, 4\.1vw\);/.test(html), '頁首基金會名稱：手機約 13px');
+  const cal = html.slice(html.indexOf('    function renderCalendar()'), html.indexOf('\n    }\n', html.indexOf('    function renderCalendar()')));
+  ok(/cal-prompt sm:text-\[0\.6875rem\] tracking-tight leading-tight px-0 sm:px-1\.5/.test(cal) && /\.cal-prompt \{ font-size: min\(0\.6875rem, 4\.1vw\); \}/.test(html) && !/text-\[0\.625rem\]/.test(cal), '月曆提示約 13px；手機收掉左右留白，一行放得下兩個字');
+  ok(/event-minor shrink-0 text-\[0\.6875rem\]/.test(html), '活動類別標籤約 13px');
+  const b = html.slice(html.indexOf('    function renderTargetBadges('), html.indexOf('    function renderTargetBadges(') + 900);
+  ok(!/0\.625rem/.test(b), '班級標籤約 13px');
+  ok(!/<span class="text-\[0\.625rem\][^>]*>\$\{daysArr\[i\]\}/.test(html) && /max-\[359px\]:whitespace-normal/.test(html), '本週列表的「週二」約 13px；最窄的手機上標籤可換行');
+}
+
+console.log('J. 手機月曆的圖示不被切掉');
+ok(/menuIcons = `<span class="inline-flex flex-wrap items-center gap-x-1\.5 gap-y-0\.5 max-w-full">/.test(html), '同一天有兩個以上圖示：格子放不下時換到下一行');
+ok(/@media \(max-width: 359px\) \{ #calendarGrid > div \{ padding-left: 2px;[^\n]*\.cal-dayhead \{ flex-wrap: wrap; \}/.test(html) && /html\.big-text \.cal-dayhead \{ flex-wrap: wrap; \}/.test(html) && /class="cal-dayhead flex/.test(html), '最窄的格子：日期旁的標記可換行');
+
 console.log('\n結果：' + pass + ' 通過，' + fail + ' 失敗');
 process.exit(fail ? 1 : 0);
