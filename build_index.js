@@ -580,6 +580,21 @@ const htmlContent = `<!DOCTYPE html>
       .peach-wave { animation: none; }
     }
     /* 主題活動「小朋友看」：藏起課程目標表格，主題一句話放大、照片兩欄大圖 */
+    .icon-on-dark svg { stroke: #FFFFFF; stroke-width: 2.4; width: 1.3em; height: 1.3em; }
+    .icon-on-dark svg path { fill: none; }
+    /* 唱跳音符「小朋友看」：小舞台與大封面 */
+    .song-view-btn { color: #475569; }
+    .song-view-btn[aria-pressed="true"] { background: #A21CAF; color: #FFFFFF; }
+    .songs-kid .songs-parent-only { display: none !important; }
+    #tabContent-songs:not(.songs-kid) #songsKid { display: none; }
+    .song-stage { position: relative; overflow: hidden; border-radius: 1.75rem; border: 3px solid #C084FC; padding: 3.1rem 1.9rem 1.2rem; background: radial-gradient(ellipse at 50% 0%, #FFF7D6 0 18%, #F5D0FE 55%, #D8B4FE 100%); }
+    .song-stage::before, .song-stage::after { content: ''; position: absolute; top: 0; bottom: 0; width: 1.1rem; background: repeating-linear-gradient(90deg, #BE123C 0 6px, #E11D48 6px 12px); }
+    .song-stage::before { left: 0; }
+    .song-stage::after { right: 0; }
+    .song-curtain { position: absolute; left: 0; right: 0; top: 0; height: 2.1rem; z-index: 1; background: repeating-linear-gradient(90deg, #BE123C 0 14px, #E11D48 14px 28px); -webkit-mask: radial-gradient(circle at 50% 0, #000 1.35rem, transparent 1.4rem) 0 0.55rem / 2.4rem 1.6rem repeat-x, linear-gradient(#000, #000) top / 100% 0.8rem no-repeat; mask: radial-gradient(circle at 50% 0, #000 1.35rem, transparent 1.4rem) 0 0.55rem / 2.4rem 1.6rem repeat-x, linear-gradient(#000, #000) top / 100% 0.8rem no-repeat; }
+    .song-stage-cover { border: 5px solid #FFFFFF; border-radius: 1.3rem; box-shadow: 0 8px 20px rgba(88, 28, 135, 0.25); }
+    .song-tile { border: 3px solid #F0ABFC; border-radius: 1.4rem; }
+    .song-tile:hover { border-color: #C026D3; }
     .theme-view-btn { color: #475569; }
     .theme-view-btn[aria-pressed="true"] { background: #BF3345; color: #FFFFFF; }
     .themes-kid .theme-goals { display: none; }
@@ -1335,7 +1350,7 @@ const htmlContent = `<!DOCTYPE html>
             <span>📂</span> <span data-i18n="albums.browseDrive">開啟 Google Drive 相簿</span>
           </a>
           <button onclick="refreshAlbums()" class="px-3 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700 shadow-sm tap-bounce flex items-center gap-1">
-            <span>🔄</span> <span class="head-btn-text" data-i18n="albums.refreshBtn">重新整理</span>
+            <span class="icon-on-dark">🔄</span> <span class="head-btn-text" data-i18n="albums.refreshBtn">重新整理</span>
           </button>
         </div>
       </div>
@@ -1388,7 +1403,7 @@ const htmlContent = `<!DOCTYPE html>
     </section>
 
     <!-- ==================== TAB: 唱跳音符 (SONGS) ==================== -->
-    <section id="tabContent-songs" class="space-y-6 hidden">
+    <section id="tabContent-songs" class="songs-kid space-y-6 hidden">
       <!-- 唱跳音符抬頭 -->
       <div class="page-head relative isolate overflow-hidden bg-gradient-to-r from-pink-50 via-fuchsia-50 to-violet-50 p-5 rounded-3xl border border-fuchsia-200/70 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div class="festival-shadow" aria-hidden="true"></div>
@@ -1406,15 +1421,22 @@ const htmlContent = `<!DOCTYPE html>
             <span>📂</span> <span data-i18n="songs.browseDrive">開啟 Google Drive 音樂資料夾</span>
           </a>
           <button onclick="refreshSongs()" class="px-3 py-2 rounded-xl bg-fuchsia-600 text-white text-xs font-bold hover:bg-fuchsia-700 shadow-sm tap-bounce flex items-center gap-1">
-            <span>🔄</span> <span class="head-btn-text" data-i18n="songs.refreshBtn">重新整理</span>
+            <span class="icon-on-dark">🔄</span> <span class="head-btn-text" data-i18n="songs.refreshBtn">重新整理</span>
           </button>
         </div>
       </div>
 
       ${skelSongs()}
 
+      <!-- 兩種看法：小朋友看（小舞台，預設）／家長看（可搜尋、勾選連播的清單） -->
+      <div role="group" aria-label="唱跳音符的看法" data-i18n-aria="songs.viewLabel" class="skel-data flex w-fit rounded-xl bg-white border border-slate-200 p-0.5 shadow-sm">
+        <button type="button" data-song-view="kid" onclick="setSongView('kid')" aria-pressed="true" data-i18n="themes.viewKid" class="song-view-btn px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap tap-bounce">小朋友看</button>
+        <button type="button" data-song-view="parent" onclick="setSongView('parent')" aria-pressed="false" data-i18n="themes.viewParent" class="song-view-btn px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap tap-bounce">家長看</button>
+      </div>
+      <div id="songsKid" class="skel-data space-y-5"><!-- JS：renderSongStage --></div>
+
       <!-- 歌曲快速篩選工具列 -->
-      <div class="skel-data bg-white p-4 sm:p-5 rounded-3xl border border-fuchsia-200/70 shadow-xs space-y-3.5">
+      <div class="songs-parent-only skel-data bg-white p-4 sm:p-5 rounded-3xl border border-fuchsia-200/70 shadow-xs space-y-3.5">
         <div class="relative">
           <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 text-xs">🔍</span>
           <input type="text" id="songFilter-keyword" placeholder="搜尋歌名或關鍵字..." data-i18n-placeholder="songs.searchPlaceholder" class="w-full pl-9 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-medium focus:bg-white focus:border-fuchsia-500 focus:outline-none transition-all" oninput="applySongFilters()">
@@ -1440,12 +1462,12 @@ const htmlContent = `<!DOCTYPE html>
       </div>
 
       <!-- 歌曲列表 -->
-      <div id="songsListContainer" class="skel-data space-y-3 pb-24 sm:pb-20">
+      <div id="songsListContainer" class="songs-parent-only skel-data space-y-3 pb-24 sm:pb-20">
         <!-- JS 動態插入歌曲 -->
       </div>
 
       <!-- 頁面下方固定播放控制列 (極簡自適應膠囊：選取統計 + 播放圖示按鈕) -->
-      <div id="songsBottomPlayBar" class="skel-data fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-6 left-1/2 -translate-x-1/2 z-40 transition-all duration-300">
+      <div id="songsBottomPlayBar" class="songs-parent-only skel-data fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-6 left-1/2 -translate-x-1/2 z-40 transition-all duration-300">
         <div class="bg-white/95 backdrop-blur-md border border-fuchsia-200/90 shadow-xl rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 flex items-center gap-3 sm:gap-3.5">
           <!-- 左側：勾選統計與核取方塊 -->
           <label for="bottomBarSelectAllCheckbox" class="flex items-center gap-2 cursor-pointer select-none tap-min">
@@ -3826,6 +3848,7 @@ const htmlContent = `<!DOCTYPE html>
         },
         songs: {
           title: '唱跳音符',
+          viewLabel: '唱跳音符的看法', stageToday: '今天跳這首', stagePick: '跳這首好不好？', stageGo: '開始跳', stageNext: '換一首', stageDone: '跳完了，好棒！',
           subtitle: '跟著旋律一起唱唱跳跳，在家也能複習幼兒園的歌曲與律動！',
           browseDrive: '開啟 Google Drive 音樂資料夾',
           refreshBtn: '重新整理',
@@ -4351,6 +4374,7 @@ const htmlContent = `<!DOCTYPE html>
         },
         songs: {
           title: 'Music & Songs',
+          viewLabel: 'How to view songs', stageToday: 'Dance to this one today', stagePick: 'How about this one?', stageGo: 'Start dancing', stageNext: 'Another song', stageDone: 'All done! Great dancing!',
           subtitle: 'Fun and energetic children songs & dances for school and home!',
           browseDrive: 'Open Google Drive Songs',
           refreshBtn: 'Refresh',
@@ -10655,7 +10679,75 @@ const htmlContent = `<!DOCTYPE html>
       });
     }
 
+    // ==================== 唱跳音符「小朋友看」歌曲小舞台（2026-12-25）====================
+    const SONG_VIEW_KEY = 'nobel_a_song_view';
+    const songStage = { day: '', id: '' };   // id＝按「換一首」選到的歌；空的＝今天的歌
+    function songViewRead(store) {
+      try { return store.getItem(SONG_VIEW_KEY) === 'parent' ? 'parent' : 'kid'; } catch (e) { return 'kid'; }
+    }
+    function setSongView(v, noSave) {
+      v = v === 'parent' ? 'parent' : 'kid';
+      const sec = document.getElementById('tabContent-songs');
+      if (sec) sec.classList.toggle('songs-kid', v === 'kid');
+      document.querySelectorAll('[data-song-view]').forEach(function(b) { b.setAttribute('aria-pressed', b.getAttribute('data-song-view') === v ? 'true' : 'false'); });
+      if (!noSave) { try { localStorage.setItem(SONG_VIEW_KEY, v); } catch (e) {} }
+    }
+    // 歌名多半是「英文 中文（說明）」：給孩子看時只留目前介面的語言，括號說明不顯示；只有一種語言就照原樣
+    function songKidTitle(title, en) {
+      const full = String(title === undefined || title === null ? '' : title).trim(), s = full.replace(/[（(][^）)]*[）)]/g, '').trim();
+      const at = s.search(/[\u4e00-\u9fff]/);
+      const part = at < 0 ? s : en ? s.slice(0, at).trim() : s.slice(at).trim();
+      return part || s || full;
+    }
+    function songOfDay(songs, day) {
+      const p = day.split('-').map(Number);
+      return songs.length ? songs[Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 86400000) % songs.length] : null;
+    }
+    function songRandomOther(songs, id, rnd) {
+      const list = songs.filter(function(s) { return String(s.id) !== String(id); });
+      return list.length ? list[Math.min(list.length - 1, Math.floor(rnd() * list.length))] : (songs[0] || null);
+    }
+    function songStageSong() {
+      const songs = state.songs || [], today = getTodayDateStr();
+      if (songStage.day !== today) { songStage.day = today; songStage.id = ''; }
+      return songs.filter(function(s) { return songStage.id !== '' && String(s.id) === songStage.id; })[0] || songOfDay(songs, today);
+    }
+    function renderSongStage() {
+      const box = document.getElementById('songsKid');
+      if (!box) return;
+      const songs = state.songs || [], en = state.lang === 'en', s = songStageSong();
+      if (!s) { box.innerHTML = peachEmptyHtml(en ? 'No songs available yet' : '目前還沒有歌曲', ''); return; }
+      const tri = '<svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+      const img = function(x, big) { const u = getSongThumbUrl(x); return u ? '<img src="' + escUrl(big ? u.replace('mqdefault', 'hqdefault') : u) + '" alt=""' + (big ? '' : ' loading="lazy"') + ' class="w-full h-full object-cover">' : '<span class="w-full h-full flex items-center justify-center">' + stickerSvg('song', 'w-12 h-12') + '</span>'; };
+      const name = songKidTitle(s.title, en);
+      box.innerHTML = '<div class="song-stage"><div class="song-curtain" aria-hidden="true"></div><div class="grid md:grid-cols-2 gap-4 md:gap-6 items-center">' +
+        '<div class="song-stage-cover aspect-video overflow-hidden bg-fuchsia-50 w-full max-w-xl mx-auto">' + img(s, true) + '</div>' +
+        '<div class="flex flex-col items-center gap-3 text-center min-w-0" id="songStageInfo"><div class="flex items-center gap-2 text-left"><span class="peach-wave shrink-0" aria-hidden="true">' + stickerSvg('peachFace', 'w-12 h-12') + '</span><div class="min-w-0" aria-live="polite"><div class="text-sm font-black text-fuchsia-900">' + esc(t(songStage.id ? 'songs.stagePick' : 'songs.stageToday')) + '</div><h3 class="m-0 text-2xl font-black text-slate-800 leading-tight break-words">' + esc(name) + '</h3></div></div>' +
+        '<div class="flex flex-wrap justify-center gap-2.5"><button type="button" data-song-id="' + esc(s.id) + '" onclick="playSongKid(this.dataset.songId)" class="inline-flex items-center gap-2 min-h-[52px] px-6 rounded-full bg-fuchsia-700 hover:bg-fuchsia-800 text-white text-lg font-black tap-bounce">' + tri + esc(t('songs.stageGo')) + '</button>' +
+        '<button type="button" id="songStageNextBtn" onclick="songStageNext()" class="inline-flex items-center gap-2 min-h-[52px] px-5 rounded-full bg-white border-2 border-fuchsia-500 text-fuchsia-900 text-base font-black tap-bounce"><span aria-hidden="true">' + stickerSvg('dice', 'w-6 h-6') + '</span>' + esc(t('songs.stageNext')) + '</button></div></div></div></div>' +
+        '<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 pb-6">' + songs.map(function(x) {
+          const nm = songKidTitle(x.title, en);
+          return '<button type="button" class="song-tile bg-white overflow-hidden text-left p-0 flex flex-col tap-bounce min-w-0" data-song-id="' + esc(x.id) + '" onclick="playSongKid(this.dataset.songId)" aria-label="' + esc(t('ui.songPlayAria', { title: nm })) + '"><span class="block w-full aspect-video bg-fuchsia-50 overflow-hidden">' + img(x) + '</span>' +
+            '<span class="w-full flex-1 flex items-center justify-between gap-2 px-2.5 py-2"><span class="min-w-0 break-words text-balance text-base font-black text-slate-800 leading-tight">' + esc(nm) + '</span><span class="shrink-0 w-8 h-8 rounded-full bg-fuchsia-700 text-white flex items-center justify-center" aria-hidden="true">' + tri + '</span></span></button>';
+        }).join('') + '</div>';
+    }
+    function songStageNext() {
+      const cur = songStageSong(), next = songRandomOther(state.songs || [], cur ? cur.id : '', Math.random);
+      if (!next) return;
+      songStage.id = String(next.id); playSound('tap');
+      renderSongStage();
+      const b = document.getElementById('songStageNextBtn'); if (b) b.focus();
+    }
+    // 一次一首：播完自動關閉播放器（不受「循環」影響，也不會停在推薦影片）
+    function playSongKid(id) {
+      const song = (state.songs || []).filter(function(x) { return String(x.id) === String(id); })[0];
+      if (!song) return;
+      songPlayerQueue = [song]; songPlayerQueueIndex = 0; songPlayerMode = 'kid';
+      openSongPlayerFromQueue(0);
+    }
+
     function applySongFilters() {
+      try { renderSongStage(); } catch (e) {}
       const kwInput = document.getElementById('songFilter-keyword');
       const kw = ((kwInput && kwInput.value) || '').trim().toLowerCase();
       const clearBtn = document.getElementById('songFilter-clearKeyword');
@@ -11129,7 +11221,7 @@ const htmlContent = `<!DOCTYPE html>
       if (!holder) return;
       holder.innerHTML = '';
       const f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0&playsinline=1' + (songRepeatList ? '&loop=1&playlist=' + vid : '');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0&playsinline=1' + (songRepeatList && songPlayerMode !== 'kid' ? '&loop=1&playlist=' + vid : '');
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.setAttribute('allowfullscreen', '');
       f.title = 'YouTube 播放器';
@@ -11196,6 +11288,7 @@ const htmlContent = `<!DOCTYPE html>
             onStateChange: function(e) {
               if (e.data === YT.PlayerState.PLAYING) fillSongDurationFromPlayer(e.target);
               if (e.data === YT.PlayerState.ENDED) {
+                if (songPlayerMode === 'kid') { closeSongPlayer(); showToast(t('songs.stageDone'), '🎉'); return; }
                 if (songPlayerQueue.length <= 1) {
                   if (songRepeatList) {
                     try { e.target.seekTo(0, true); e.target.playVideo(); } catch (err) {}
@@ -17793,6 +17886,7 @@ const htmlContent = `<!DOCTYPE html>
       }
     }
     try { document.documentElement.classList.toggle('can-speak', speechSupported()); } catch (e) {}
+    try { setSongView(songViewRead(localStorage), true); } catch (e) {}
     try { storyLoad(); } catch (e) {}
     document.addEventListener('visibilitychange', function() { if (!document.hidden && storyRead.on && !window.speechSynthesis.speaking) storyReadGo(); });   // 切到別的 App 時系統可能停掉朗讀，回來接著唸
     try { document.getElementById('storyAudio').addEventListener('ended', storyEnded); document.getElementById('storyAudio').addEventListener('error', storyFailed); } catch (e) {}
