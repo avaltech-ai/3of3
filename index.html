@@ -345,6 +345,21 @@
     .themes-kid .theme-photos > div { border-radius: 1.1rem; }
     /* 手機底部導覽列：目前頁面的圖示有桃色底 */
     .mnav-btn[aria-current="page"] .mnav-icon { background: #FFE4DE; border-radius: 9999px; padding: 0.1rem 0.7rem; box-sizing: content-box; }
+    /* 小遊戲（2026-12-25）：翻牌記憶、刷牙洗手計時器 */
+    .memory-card { aspect-ratio: 1 / 1; border-radius: 1rem; border: 3px solid #93C5FD; background: #DBEAFE; display: flex; align-items: center; justify-content: center; min-height: 44px; cursor: pointer; padding: 0; }
+    .memory-card.memory-open { background: #FFFFFF; border-color: #F59E0B; animation: memory-pop 0.25s ease-out; }
+    .memory-card.memory-done { background: #ECFDF5; border-color: #10B981; }
+    .memory-back { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+    @keyframes memory-pop { 0% { transform: scale(0.85); } 100% { transform: scale(1); } }
+    .stamp-game { background: #E0F2FE; border-color: #0369A1; box-shadow: 0 0 0 3px #BAE6FD; }
+    .timer-ring { width: 12rem; height: 12rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; background: conic-gradient(#F59E0B var(--p, 0%), #FDE7C7 0); }
+    .timer-ring-inner { width: 9.6rem; height: 9.6rem; border-radius: 9999px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    @keyframes timer-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .timer-peach { animation: timer-bob 1s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .memory-card { animation: none !important; }
+      .timer-peach { animation: none; }
+    }
     /* 小按鈕的點擊範圍至少 24×24px（2.5.8） */
     .tap-min { min-height: 24px; min-width: 24px; }
     .aspect-square {
@@ -1403,6 +1418,10 @@ video {
   height: 0.375rem;
 }
 
+.h-1\/2 {
+  height: 50%;
+}
+
 .h-10 {
   height: 2.5rem;
 }
@@ -1429,6 +1448,10 @@ video {
 
 .h-2\.5 {
   height: 0.625rem;
+}
+
+.h-20 {
+  height: 5rem;
 }
 
 .h-3 {
@@ -3691,6 +3714,11 @@ video {
   font-style: italic;
 }
 
+.tabular-nums {
+  --tw-numeric-spacing: tabular-nums;
+  font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction);
+}
+
 .leading-none {
   line-height: 1;
 }
@@ -4116,6 +4144,12 @@ video {
 
 .outline {
   outline-style: solid;
+}
+
+.ring {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
 }
 
 .ring-1 {
@@ -5546,6 +5580,16 @@ video {
               <button type="button" id="stampBookBtn" onclick="openStampBook()" class="flex flex-col justify-center gap-1.5 bg-white border-2 border-amber-200 rounded-2xl p-2 text-left tap-bounce min-w-0">
                 <span class="flex items-center justify-between gap-1 flex-wrap"><span class="text-sm font-black text-slate-800" data-i18n="stamp.bookBtn">我的圖章冊</span><span id="stampBookCount" class="text-xs font-bold text-slate-600">0 / 20</span></span>
                 <span id="stampBookBar" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" class="block h-2.5 rounded-full bg-amber-100 overflow-hidden"><span id="stampBookFill" class="block h-full rounded-full bg-peach-500" style="width:0%"></span></span>
+              </button>
+            </div>
+            <div id="gameRow" class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="openGame('memory')" class="flex items-center gap-2 bg-white border-2 border-sky-200 rounded-2xl p-2 text-left tap-bounce min-w-0">
+                <span class="shrink-0 flex items-center justify-center w-10 h-10" aria-hidden="true"><svg class="sticker w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#6B4A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="3.6" fill="#FFFFFF"/><g fill="#EF4444" stroke="none"><circle cx="8.6" cy="8.6" r="1.4"/><circle cx="15.4" cy="8.6" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="8.6" cy="15.4" r="1.4"/><circle cx="15.4" cy="15.4" r="1.4"/></g></svg></span>
+                <span class="text-sm font-black text-slate-800 whitespace-nowrap" data-i18n="game.memory">翻牌記憶</span>
+              </button>
+              <button type="button" onclick="openGame('timer')" class="flex items-center gap-2 bg-white border-2 border-sky-200 rounded-2xl p-2 text-left tap-bounce min-w-0">
+                <span class="shrink-0 flex items-center justify-center w-10 h-10" aria-hidden="true"><svg class="sticker w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#6B4A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.6 4.2c-2.6 0-4 2.2-3.6 4.8.4 2.6 1.4 3.6 1.8 6 .3 2 .6 5 2 5 1.8 0 1.4-4.4 3.2-4.4h1.6c1.8 0 1.4 4.4 3.2 4.4 1.4 0 1.7-3 2-5 .4-2.4 1.4-3.4 1.8-6 .4-2.6-1-4.8-3.6-4.8-1.6 0-2.4.8-4.2.8S9.2 4.2 7.6 4.2Z" fill="#FFFFFF"/><path class="d" d="M7.6 7.4a2 2 0 0 1 1.6-1.4" stroke="#BFDBFE"/></svg></span>
+                <span class="text-sm font-black text-slate-800 whitespace-nowrap" data-i18n="game.timer">刷牙洗手</span>
               </button>
             </div>
           </div>
@@ -7685,6 +7729,21 @@ video {
     </div>
   </div>
 
+  <!-- 小遊戲（2026-12-25）：翻牌記憶、刷牙洗手計時器、每 5 局休息提示 -->
+  <div id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameTitle" class="fixed inset-0 z-60 modal-backdrop flex items-center justify-center p-3 sm:p-5 hidden" onclick="if(event.target===this)closeGame()">
+    <div class="rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-sky-100 flex flex-col gap-3 max-h-[92vh] overflow-y-auto" style="background:#F6FBFF">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span aria-hidden="true"><svg class="sticker w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#6B4A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7.4C8 4.6 2.8 7.6 3.4 13 3.9 17.6 7.6 20.8 12 20.8s8.1-3.2 8.6-7.8C21.2 7.6 16 4.6 12 7.4Z" fill="#FDA4AF"/><path d="M13.2 5.4c1.6-1.8 4.2-2 5.6-.8-.8 2.2-3.6 3-5.6.8Z" fill="#34D399"/><path d="M11 6c-1.4-1.6-3.6-1.8-5-.6.6 2 3.2 2.8 5 .6Z" fill="#34D399"/><g class="d" fill="#6B4A44" stroke="none"><circle cx="9" cy="14.2" r=".9"/><circle cx="15" cy="14.2" r=".9"/></g><path class="d" d="M10.8 16.4q1.2 1 2.4 0" stroke-width="1.3"/><g class="d" fill="#FF7A85" stroke="none" opacity=".6"><circle cx="7.4" cy="16" r="1.3"/><circle cx="16.6" cy="16" r="1.3"/></g></svg></span>
+          <h2 id="gameTitle" class="m-0 text-lg font-black text-slate-800">小遊戲</h2>
+        </div>
+        <button type="button" onclick="closeGame()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold tap-bounce shrink-0" title="關閉" data-i18n-title="ui.close" aria-label="關閉" data-i18n-aria="ui.close">✕</button>
+      </div>
+      <p id="gameStatus" class="sr-only" aria-live="polite"></p>
+      <div id="gameBody"></div>
+    </div>
+  </div>
+
   <!-- 圖章冊（遊戲化第二階段，2026-12-25）：今天拿到的、本月進度、特別圖章、以前各月。紀錄只存在這台裝置 -->
   <div id="stampBookModal" role="dialog" aria-modal="true" aria-labelledby="stampBookTitle" class="fixed inset-0 z-60 modal-backdrop flex items-center justify-center p-3 sm:p-5 hidden" onclick="if(event.target===this)closeStampBook()">
     <div class="rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-amber-100 flex flex-col gap-4 max-h-[88vh] overflow-y-auto" style="background:#FFFCF5">
@@ -8049,6 +8108,52 @@ video {
           task: '任務章',
           unit: '枚',
           note: '圖章只存在這台手機或電腦，換裝置會重新開始。'
+        },
+        game: {
+          title: '小遊戲',
+          memory: '翻牌記憶',
+          timer: '刷牙洗手',
+          pickLevel: '選一個難度',
+          easy: '簡單（3 對）',
+          normal: '普通（6 對）',
+          hard: '困難（8 對）',
+          cardHidden: '第 {n} 張，蓋著',
+          moves: '翻了 {n} 次',
+          matched: '找到一對了！',
+          win: '過關了！一共翻了 {n} 次',
+          gotStamp: '拿到今天的遊戲章，收進圖章冊囉！',
+          again: '再玩一次',
+          back: '換一個',
+          restTitle: '玩了 5 局囉！',
+          restBody: '讓眼睛休息一下，看看遠方、喝口水吧！',
+          restOk: '好，休息一下',
+          parentAsk: '家長同意再玩，請回答：{a} + {b} = ?',
+          parentWrong: '答案不對喔，請家長再試一次',
+          pickTimer: '現在要做什麼？',
+          brush: '刷牙 2 分鐘',
+          wash: '洗手 30 秒',
+          start: '開始',
+          pause: '暫停',
+          resume: '繼續',
+          stop: '結束',
+          done: '完成了！好棒！',
+          stepOf: '第 {i} / {n} 步',
+          name_memory: '翻牌記憶',
+          name_brush: '刷牙',
+          name_wash: '洗手',
+          b1: '刷上排牙齒的外面',
+          b2: '刷上排牙齒的裡面',
+          b3: '刷下排牙齒的外面',
+          b4: '刷下排牙齒的裡面',
+          b5: '刷咬東西的那一面',
+          b6: '輕輕刷刷舌頭',
+          w1: '內：手心對手心搓一搓',
+          w2: '外：手心搓手背',
+          w3: '夾：手指交叉搓一搓',
+          w4: '弓：手指彎起來搓',
+          w5: '大：握住大拇指轉一轉',
+          w6: '立：指尖在手心搓一搓',
+          w7: '腕：搓一搓手腕'
         },
         sound: {
           on: '音效：開',
@@ -8489,6 +8594,52 @@ video {
           task: 'Mission stamp',
           unit: 'stamps',
           note: 'Stamps are saved only on this phone or computer. A new device starts over.'
+        },
+        game: {
+          title: 'Mini games',
+          memory: 'Memory cards',
+          timer: 'Brush and wash',
+          pickLevel: 'Pick a level',
+          easy: 'Easy (3 pairs)',
+          normal: 'Normal (6 pairs)',
+          hard: 'Hard (8 pairs)',
+          cardHidden: 'Card {n}, face down',
+          moves: 'Moves: {n}',
+          matched: 'You found a pair!',
+          win: 'You did it! {n} moves in all',
+          gotStamp: 'You got a game stamp for today!',
+          again: 'Play again',
+          back: 'Choose another',
+          restTitle: 'You played 5 rounds!',
+          restBody: 'Rest your eyes. Look far away and have some water!',
+          restOk: 'OK, time to rest',
+          parentAsk: 'Parents, to keep playing please answer: {a} + {b} = ?',
+          parentWrong: 'Not quite. Parents, please try again',
+          pickTimer: 'What do you want to do?',
+          brush: 'Brush teeth, 2 minutes',
+          wash: 'Wash hands, 30 seconds',
+          start: 'Start',
+          pause: 'Pause',
+          resume: 'Resume',
+          stop: 'Stop',
+          done: 'All done! Great job!',
+          stepOf: 'Step {i} of {n}',
+          name_memory: 'Memory cards',
+          name_brush: 'Brushing',
+          name_wash: 'Hand washing',
+          b1: 'Brush the outside of your top teeth',
+          b2: 'Brush the inside of your top teeth',
+          b3: 'Brush the outside of your bottom teeth',
+          b4: 'Brush the inside of your bottom teeth',
+          b5: 'Brush the chewing side',
+          b6: 'Gently brush your tongue',
+          w1: 'Rub palm to palm',
+          w2: 'Rub the back of each hand',
+          w3: 'Rub between your fingers',
+          w4: 'Rub with bent fingers',
+          w5: 'Twist each thumb',
+          w6: 'Rub fingertips on your palm',
+          w7: 'Rub your wrists'
         },
         sound: {
           on: 'Sound: on',
@@ -19560,6 +19711,7 @@ video {
       if (item.kind === 'fest') { const f = FESTIVALS[item.icon]; return f ? (en ? f.en : f.zh) : ''; }
       if (item.kind === 'event') return tx(item.title || '') || t('stamp.event');
       if (item.kind === 'task') return tx(item.title || '') || t('stamp.task');
+      if (item.kind === 'game') return ['memory', 'brush', 'wash'].indexOf(item.title) >= 0 ? t('game.name_' + item.title) : '';
       const p = STAMP_POOL.filter(function(x) { return x[0] === item.icon; })[0];
       return p ? (en ? p[2] : p[1]) : '';
     }
@@ -19577,6 +19729,8 @@ video {
         inner = stickerSvg(idx >= 0 ? item.icon : 'star', 'w-3/5 h-3/5'); cls = 'stamp-c' + (idx >= 0 ? idx % 6 : 0);
       } else if (item.kind === 'task') {
         inner = stickerSvg('flag', 'w-3/5 h-3/5'); cls = 'stamp-task';
+      } else if (item.kind === 'game') {
+        inner = stickerSvg(['dice', 'tooth', 'soap'].indexOf(item.icon) >= 0 ? item.icon : 'dice', 'w-3/5 h-3/5'); cls = 'stamp-game';
       } else {
         inner = stickerSvg('star', 'w-3/5 h-3/5'); cls = 'stamp-gold';
       }
@@ -19861,6 +20015,253 @@ video {
       try { localStorage.setItem(SOUND_KEY, on ? '1' : '0'); } catch (e) {}
       syncSoundBtn();
       if (on) playSound('tap');
+    }
+    // ==================== 小遊戲（2026-12-25）====================
+    // 翻牌記憶（用 24 款手繪圖示）、刷牙／洗手計時器。每天：翻牌過關 1 枚遊戲章、刷牙早晚各 1 枚、洗手 1 枚。
+    // 每玩 5 局翻牌提醒休息，家長答對簡單算術題才繼續。紀錄只存在這台裝置。
+    const MEMORY_LEVELS = { easy: { pairs: 3, cols: 3 }, normal: { pairs: 6, cols: 4 }, hard: { pairs: 8, cols: 4 } };
+    const GAME_ROUNDS_KEY = 'nobel_a_game_rounds';
+    const GAME_REST_EVERY = 5;
+    const TIMER_META = {
+      brush: { icon: 'tooth', steps: [{ key: 'b1', sec: 20 }, { key: 'b2', sec: 20 }, { key: 'b3', sec: 20 }, { key: 'b4', sec: 20 }, { key: 'b5', sec: 20 }, { key: 'b6', sec: 20 }] },
+      wash: { icon: 'soap', steps: [{ key: 'w1', sec: 4 }, { key: 'w2', sec: 4 }, { key: 'w3', sec: 4 }, { key: 'w4', sec: 4 }, { key: 'w5', sec: 4 }, { key: 'w6', sec: 4 }, { key: 'w7', sec: 4 }] }
+    };
+    let memoryGame = null, memoryLevel = 'easy', timerGame = null, gameGate = null;
+    function memoryDeal(level, rnd) {
+      const lv = MEMORY_LEVELS[level] || MEMORY_LEVELS.easy;
+      const r = function() { return Math.min(0.999999, Math.max(0, Number(rnd()) || 0)); };
+      const shuffle = function(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
+      const picked = shuffle(STAMP_POOL.map(function(p) { return p[0]; })).slice(0, lv.pairs);
+      return shuffle(picked.concat(picked));
+    }
+    function memoryFlip(state, idx) {
+      const s = { cards: state.cards.map(function(c) { return { icon: c.icon, open: c.open, done: c.done }; }), first: state.first === undefined ? null : state.first, moves: state.moves || 0, lock: !!state.lock };
+      const c = s.cards[idx];
+      if (!c || s.lock || c.done || c.open) return { state: s, event: 'ignore' };
+      c.open = true;
+      if (s.first === null) { s.first = idx; return { state: s, event: 'first' }; }
+      const f = s.cards[s.first];
+      s.moves++;
+      if (f.icon === c.icon) {
+        f.done = true; c.done = true; s.first = null;
+        return { state: s, event: s.cards.every(function(x) { return x.done; }) ? 'win' : 'match' };
+      }
+      s.lock = true;
+      return { state: s, event: 'miss' };
+    }
+    function memoryCover(state) {
+      if (!state) return state;
+      return { cards: state.cards.map(function(c) { return { icon: c.icon, open: c.done ? c.open : false, done: c.done }; }), first: null, moves: state.moves, lock: false };
+    }
+    function gameRoundsRead(store, today) {
+      try { const v = JSON.parse(store.getItem(GAME_ROUNDS_KEY) || '{}'); return v && v.d === today && typeof v.n === 'number' ? v.n : 0; } catch (e) { return 0; }
+    }
+    function gameRoundsAdd(store, today) {
+      const n = gameRoundsRead(store, today) + 1;
+      try { store.setItem(GAME_ROUNDS_KEY, JSON.stringify({ d: today, n: n })); } catch (e) {}
+      return n;
+    }
+    function gameNeedRest(n) {
+      return n > 0 && n % GAME_REST_EVERY === 0;
+    }
+    function parentGateQuestion(rnd) {
+      const r = function() { return Math.min(0.999999, Math.max(0, Number(rnd()) || 0)); };
+      const a = 3 + Math.floor(r() * 7), b = 3 + Math.floor(r() * 7), answer = a + b;
+      const offs = [-2, -1, 1, 2, 3];
+      const i1 = Math.floor(r() * offs.length); const o1 = offs.splice(i1, 1)[0];
+      const o2 = offs[Math.floor(r() * offs.length)];
+      const choices = [answer, answer + o1, answer + o2];
+      for (let i = choices.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const x = choices[i]; choices[i] = choices[j]; choices[j] = x; }
+      return { a: a, b: b, answer: answer, choices: choices };
+    }
+    function timerStepAt(meta, sec) {
+      let acc = 0;
+      for (let i = 0; i < meta.steps.length; i++) { acc += meta.steps[i].sec; if (sec < acc) return i; }
+      return meta.steps.length - 1;
+    }
+    function brushSlot(hour) {
+      return hour < 15 ? 'am' : 'pm';
+    }
+    function stampGameAward(data, game, today, slot) {
+      const ICON = { memory: 'dice', brush: 'tooth', wash: 'soap' };
+      const items = ((data && data.items) || []).slice();
+      if (!Object.prototype.hasOwnProperty.call(ICON, game)) return { data: { items: items }, got: null };
+      const id = 'g:' + game + ':' + today + (slot ? ':' + slot : '');
+      if (items.some(function(x) { return x.id === id; })) return { data: { items: items }, got: null };
+      const it = { id: id, kind: 'game', date: today, icon: ICON[game], title: game };
+      items.push(it);
+      return { data: { items: items }, got: it };
+    }
+    function gameStatus(msg) {
+      const el = document.getElementById('gameStatus');
+      if (el) el.textContent = msg;
+    }
+    function gameAward(game, slot) {
+      const aw = stampGameAward(stampsRead(localStorage), game, getTodayDateStr(), slot);
+      if (aw.got) { stampsWrite(localStorage, aw.data); try { renderStampRow(); } catch (e) {} playSound('stamp'); }
+      return aw.got;
+    }
+    function gameBtn(label, onclick, primary) {
+      return '<button type="button" onclick="' + onclick + '" class="px-4 py-2.5 rounded-2xl text-sm font-black tap-bounce tap-min ' + (primary ? 'bg-peach-600 hover:bg-peach-700 text-white' : 'bg-white border-2 border-sky-200 text-slate-800 hover:bg-sky-50') + '">' + esc(label) + '</button>';
+    }
+    function openGame(mode) {
+      const m = document.getElementById('gameModal');
+      if (!m) return;
+      renderGameMenu(mode === 'timer' ? 'timer' : 'memory');
+      m.classList.remove('hidden');
+    }
+    function closeGame() {
+      stopTimer();
+      memoryGame = null; gameGate = null;
+      const m = document.getElementById('gameModal');
+      if (m) m.classList.add('hidden');
+    }
+    function renderGameMenu(mode) {
+      stopTimer();
+      memoryGame = null;
+      const body = document.getElementById('gameBody'), title = document.getElementById('gameTitle');
+      if (!body) return;
+      const big = function(icon, label, onclick) {
+        return '<button type="button" onclick="' + onclick + '" class="w-full flex items-center gap-3 bg-white border-2 border-sky-200 hover:bg-sky-50 rounded-2xl p-3 text-left tap-bounce"><span class="shrink-0" aria-hidden="true">' + stickerSvg(icon, 'w-10 h-10') + '</span><span class="text-base font-black text-slate-800">' + esc(label) + '</span></button>';
+      };
+      if (mode === 'timer') {
+        title.textContent = t('game.timer');
+        body.innerHTML = '<p class="m-0 mb-3 text-sm font-bold text-slate-700">' + esc(t('game.pickTimer')) + '</p><div class="space-y-2">' + big('tooth', t('game.brush'), "startTimer('brush')") + big('soap', t('game.wash'), "startTimer('wash')") + '</div>';
+      } else {
+        title.textContent = t('game.memory');
+        body.innerHTML = '<p class="m-0 mb-3 text-sm font-bold text-slate-700">' + esc(t('game.pickLevel')) + '</p><div class="space-y-2">' + big('star', t('game.easy'), "startMemory('easy')") + big('hearts', t('game.normal'), "startMemory('normal')") + big('confetti', t('game.hard'), "startMemory('hard')") + '</div>';
+      }
+      const first = body.querySelector('button'); if (first) first.focus();
+    }
+    function startMemory(level) {
+      memoryLevel = MEMORY_LEVELS[level] ? level : 'easy';
+      memoryGame = { cards: memoryDeal(memoryLevel, Math.random).map(function(icon) { return { icon: icon, open: false, done: false }; }), first: null, moves: 0, lock: false };
+      renderMemory();
+      const first = document.querySelector('#gameBody .memory-card'); if (first) first.focus();
+    }
+    function renderMemory() {
+      const body = document.getElementById('gameBody');
+      if (!body || !memoryGame) return;
+      const lv = MEMORY_LEVELS[memoryLevel];
+      let cards = '';
+      memoryGame.cards.forEach(function(c, i) {
+        const shown = c.open || c.done;
+        const label = shown ? stampName({ kind: 'daily', icon: c.icon }) : t('game.cardHidden', { n: i + 1 });
+        cards += '<button type="button" class="memory-card' + (shown ? ' memory-open' : '') + (c.done ? ' memory-done' : '') + '" data-i="' + i + '" onclick="onMemoryCard(+this.dataset.i)" aria-label="' + esc(label) + '">' +
+          (shown ? stickerSvg(c.icon, 'w-3/5 h-3/5') : '<span class="memory-back" aria-hidden="true">' + stickerSvg('peach', 'w-1/2 h-1/2') + '</span>') + '</button>';
+      });
+      body.innerHTML = '<div class="flex items-center justify-between gap-2 mb-3"><span class="text-sm font-black text-slate-700">' + esc(t('game.moves', { n: memoryGame.moves })) + '</span>' + gameBtn(t('game.back'), "renderGameMenu('memory')", false) + '</div>' +
+        '<div class="grid gap-2" style="grid-template-columns: repeat(' + lv.cols + ', minmax(0, 1fr))">' + cards + '</div>';
+    }
+    function onMemoryCard(i) {
+      if (!memoryGame) return;
+      const r = memoryFlip(memoryGame, i);
+      if (r.event === 'ignore') return;
+      memoryGame = r.state;
+      renderMemory();
+      const btn = document.querySelector('#gameBody .memory-card[data-i="' + i + '"]'); if (btn) btn.focus();
+      if (r.event === 'first' || r.event === 'miss') playSound('tap');
+      if (r.event === 'match') { playSound('done'); gameStatus(t('game.matched')); }
+      if (r.event === 'miss') setTimeout(function() { memoryGame = memoryCover(memoryGame); renderMemory(); }, 900);
+      if (r.event === 'win') {
+        playSound('done');
+        const today = getTodayDateStr();
+        const rounds = gameRoundsAdd(localStorage, today);
+        const got = gameAward('memory', '');
+        const moves = memoryGame.moves;
+        setTimeout(function() { if (gameNeedRest(rounds)) showGameRest(); else showGameDone(t('game.win', { n: moves }), got, "startMemory('" + memoryLevel + "')", "renderGameMenu('memory')"); }, 700);
+      }
+    }
+    function showGameDone(msg, got, againCall, backCall) {
+      const body = document.getElementById('gameBody');
+      if (!body || !document.getElementById('gameModal') || document.getElementById('gameModal').classList.contains('hidden')) return;
+      body.innerHTML = '<div class="flex flex-col items-center gap-3 text-center py-2"><span class="stamp-pop" aria-hidden="true">' + stickerSvg('peachFace', 'w-20 h-20') + '</span>' +
+        '<p class="m-0 text-lg font-black text-slate-800">' + esc(msg) + '</p>' +
+        (got ? '<div class="flex items-center gap-2"><span class="stamp-pop">' + stampBadgeHtml(got) + '</span><span class="text-sm font-bold text-slate-700">' + esc(t('game.gotStamp')) + '</span></div>' : '') +
+        '<div class="flex flex-wrap justify-center gap-2 mt-1">' + gameBtn(t('game.again'), againCall, true) + gameBtn(t('game.back'), backCall, false) + '</div></div>';
+      gameStatus(msg);
+      const b = body.querySelector('button'); if (b) b.focus();
+    }
+    function showGameRest() {
+      const body = document.getElementById('gameBody');
+      if (!body) return;
+      memoryGame = null;
+      gameGate = parentGateQuestion(Math.random);
+      body.innerHTML = '<div class="flex flex-col items-center gap-3 text-center py-2"><span class="peach-wave" aria-hidden="true">' + stickerSvg('peachFace', 'w-20 h-20') + '</span>' +
+        '<p class="m-0 text-lg font-black text-slate-800">' + esc(t('game.restTitle')) + '</p><p class="m-0 text-sm text-slate-700">' + esc(t('game.restBody')) + '</p>' +
+        '<button type="button" onclick="closeGame()" class="px-5 py-2.5 rounded-2xl bg-peach-600 hover:bg-peach-700 text-white text-sm font-black tap-bounce">' + esc(t('game.restOk')) + '</button>' +
+        '<div class="w-full mt-2 pt-3 border-t border-dashed border-sky-200"><p class="m-0 mb-2 text-xs font-bold text-slate-700">' + esc(t('game.parentAsk', { a: gameGate.a, b: gameGate.b })) + '</p>' +
+        '<div class="flex justify-center gap-2">' + gameGate.choices.map(function(v) { return '<button type="button" onclick="parentGateAnswer(' + v + ')" class="w-14 h-11 rounded-xl bg-white border-2 border-sky-200 hover:bg-sky-50 text-base font-black text-slate-800 tap-bounce">' + v + '</button>'; }).join('') + '</div>' +
+        '<p id="gateMsg" class="m-0 mt-2 text-xs font-bold text-peach-700" aria-live="polite"></p></div></div>';
+      gameStatus(t('game.restTitle'));
+      const b = body.querySelector('button'); if (b) b.focus();
+    }
+    function parentGateAnswer(v) {
+      if (!gameGate) return;
+      if (v === gameGate.answer) { gameGate = null; startMemory(memoryLevel); return; }
+      const msg = document.getElementById('gateMsg');
+      if (msg) msg.textContent = t('game.parentWrong');
+    }
+    function startTimer(kind) {
+      stopTimer();
+      const k = TIMER_META[kind] ? kind : 'brush';
+      timerGame = { kind: k, elapsed: 0, step: 0, paused: false, iv: null };
+      renderTimer();
+      timerGame.iv = setInterval(timerTick, 1000);
+      gameStatus(t('game.' + TIMER_META[k].steps[0].key));
+    }
+    function stopTimer() {
+      if (timerGame && timerGame.iv) { clearInterval(timerGame.iv); timerGame.iv = null; }
+    }
+    function timerTotal(meta) {
+      return meta.steps.reduce(function(a, x) { return a + x.sec; }, 0);
+    }
+    function renderTimer() {
+      const body = document.getElementById('gameBody');
+      if (!body || !timerGame) return;
+      const meta = TIMER_META[timerGame.kind];
+      document.getElementById('gameTitle').textContent = t('game.' + timerGame.kind);
+      body.innerHTML = '<div class="flex flex-col items-center gap-3 text-center">' +
+        '<div id="timerRing" class="timer-ring"><div class="timer-ring-inner"><span class="timer-peach" aria-hidden="true">' + stickerSvg(meta.icon, 'w-12 h-12') + '</span><span id="timerClock" role="timer" class="text-3xl font-black text-slate-800 tabular-nums"></span></div></div>' +
+        '<p id="timerStepNo" class="m-0 text-xs font-bold text-slate-600"></p><p id="timerStep" class="m-0 text-lg font-black text-slate-800"></p>' +
+        '<div class="flex gap-2">' + '<button type="button" id="timerPauseBtn" onclick="toggleTimerPause()" class="px-4 py-2.5 rounded-2xl bg-peach-600 hover:bg-peach-700 text-white text-sm font-black tap-bounce tap-min">' + esc(t('game.pause')) + '</button>' + gameBtn(t('game.stop'), "renderGameMenu('timer')", false) + '</div></div>';
+      timerUpdate();
+      const pb = document.getElementById('timerPauseBtn'); if (pb) pb.focus();
+    }
+    function timerUpdate() {
+      if (!timerGame) return;
+      const meta = TIMER_META[timerGame.kind], total = timerTotal(meta);
+      const remain = Math.max(0, total - timerGame.elapsed), idx = timerStepAt(meta, timerGame.elapsed);
+      const clock = document.getElementById('timerClock'), ring = document.getElementById('timerRing'), step = document.getElementById('timerStep'), no = document.getElementById('timerStepNo');
+      if (clock) clock.textContent = Math.floor(remain / 60) + ':' + ('0' + (remain % 60)).slice(-2);
+      if (ring) ring.style.setProperty('--p', Math.round(timerGame.elapsed / total * 100) + '%');
+      if (step) step.textContent = t('game.' + meta.steps[idx].key);
+      if (no) no.textContent = t('game.stepOf', { i: idx + 1, n: meta.steps.length });
+    }
+    function timerTick() {
+      if (!timerGame || timerGame.paused) return;
+      const meta = TIMER_META[timerGame.kind];
+      timerGame.elapsed++;
+      if (timerGame.elapsed >= timerTotal(meta)) { finishTimer(); return; }
+      const idx = timerStepAt(meta, timerGame.elapsed);
+      if (idx !== timerGame.step) { timerGame.step = idx; playSound('tap'); gameStatus(t('game.' + meta.steps[idx].key)); }
+      timerUpdate();
+    }
+    function toggleTimerPause() {
+      if (!timerGame) return;
+      timerGame.paused = !timerGame.paused;
+      const b = document.getElementById('timerPauseBtn');
+      if (b) b.textContent = timerGame.paused ? t('game.resume') : t('game.pause');
+    }
+    function finishTimer() {
+      stopTimer();
+      playSound('done');
+      const today = getTodayDateStr();
+      const aw = stampGameAward(stampsRead(localStorage), timerGame.kind, today, timerGame.kind === 'brush' ? brushSlot(new Date().getHours()) : '');
+      if (aw.got) { stampsWrite(localStorage, aw.data); try { renderStampRow(); } catch (e) {} playSound('stamp'); }
+      const kind = timerGame.kind;
+      timerGame = null;
+      showGameDone(t('game.done'), aw.got, "startTimer('" + kind + "')", "renderGameMenu('timer')");
     }
     // ==================== 後台「待辦提醒」====================
     function renderAdminReminders() {

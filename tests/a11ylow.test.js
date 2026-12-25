@@ -49,7 +49,7 @@ console.log('B. Esc 關閉最上層視窗');
   e = E('Escape'); const noBtn = mkDlg('activityPickerModal', false, null); ok(keydown(e, mkDoc([noBtn])) === false && e.prevented === 0, '找不到關閉鈕：不攔 Esc');
   ok(/document\.addEventListener\('keydown', function\(e\) \{ dialogKeydown\(e, document\); \}\);/.test(fn('initDialogFocus')), '頁面載入時掛上全域按鍵處理');
   // 每個一般視窗都有可被找到的關閉鈕（onclick 含 close）
-  ['themeModal', 'activityPickerModal', 'spotlightModal', 'trPrintModal', 'calendarSubscribeModal', 'songPlayerModal', 'editAlbumModal', 'mobileMoreSheet', 'stampBookModal'].forEach(id => {
+  ['themeModal', 'activityPickerModal', 'spotlightModal', 'trPrintModal', 'calendarSubscribeModal', 'songPlayerModal', 'editAlbumModal', 'mobileMoreSheet', 'stampBookModal', 'gameModal'].forEach(id => {
     const i = html.indexOf('<div id="' + id + '"'); let seg = html.slice(i, i + 9000);
     ok(/onclick="[^"]*close[A-Za-z]*\(/i.test(seg) || /data-close/.test(seg), id + '：有關閉鈕可讓 Esc 觸發');
   });
