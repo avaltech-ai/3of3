@@ -850,6 +850,10 @@ const htmlContent = `<!DOCTYPE html>
                 <span class="text-sm font-black text-slate-800 whitespace-nowrap" data-i18n="game.timer">刷牙洗手</span>
               </button>
             </div>
+            <button type="button" onclick="openStoryHouse()" class="w-full flex items-center gap-2 bg-white border-2 border-violet-200 rounded-2xl p-2 text-left tap-bounce">
+              <span class="shrink-0 flex items-center justify-center w-10 h-10" aria-hidden="true">${stickerSvg('bookOpen', 'w-8 h-8')}</span>
+              <span class="min-w-0"><span class="block text-sm font-black text-slate-800" data-i18n="story.title">故事屋</span><span class="block text-xs text-slate-600" data-i18n="story.open">聽故事、英文小耳朵、更多好故事</span></span>
+            </button>
           </div>
           <nav id="forestMap" aria-label="森林小路地圖" data-i18n-aria="forest.mapLabel" class="forest-map rounded-2xl">
             <svg class="forest-path md:hidden absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -2987,6 +2991,28 @@ const htmlContent = `<!DOCTYPE html>
     </div>
   </div>
 
+  <!-- 故事屋（2026-12-25）：內建華語有聲故事（CC BY 3.0）、英文伊索寓言（LibriVox 公共領域）、兒童文化館連結。音檔都放在原網站 -->
+  <div id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyTitle" class="fixed inset-0 z-60 modal-backdrop flex items-center justify-center p-3 sm:p-5 hidden" onclick="if(event.target===this)closeStoryHouse()">
+    <div class="rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-violet-100 flex flex-col gap-4 max-h-[92vh] overflow-y-auto" style="background:#FBF8FF">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span aria-hidden="true">${stickerSvg('bookOpen', 'w-8 h-8')}</span>
+          <h2 id="storyTitle" data-i18n="story.title" class="m-0 text-lg font-black text-slate-800">故事屋</h2>
+        </div>
+        <button type="button" onclick="closeStoryHouse()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold tap-bounce shrink-0" title="關閉" data-i18n-title="ui.close" aria-label="關閉" data-i18n-aria="ui.close">✕</button>
+      </div>
+      <div id="storyNow" class="hidden rounded-2xl bg-white border-2 border-violet-200 p-3 space-y-2">
+        <div class="flex items-center gap-3">
+          <img id="storyNowCover" alt="" class="hidden w-16 h-16 rounded-xl object-cover">
+          <div class="min-w-0"><div class="text-xs font-bold text-violet-800" data-i18n="story.nowPlaying">正在播放</div><div id="storyNowTitle" class="text-base font-black text-slate-800 break-words"></div></div>
+        </div>
+        <audio id="storyAudio" controls preload="none" class="w-full"></audio>
+        <div id="storyNowCredit"></div>
+      </div>
+      <div id="storyBody" class="space-y-5"></div>
+    </div>
+  </div>
+
   <!-- 小遊戲（2026-12-25）：翻牌記憶、刷牙洗手計時器、每 5 局休息提示 -->
   <div id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameTitle" class="fixed inset-0 z-60 modal-backdrop flex items-center justify-center p-3 sm:p-5 hidden" onclick="if(event.target===this)closeGame()">
     <div class="rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border border-sky-100 flex flex-col gap-3 max-h-[92vh] overflow-y-auto" style="background:#F6FBFF">
@@ -3367,6 +3393,27 @@ const htmlContent = `<!DOCTYPE html>
           unit: '枚',
           note: '圖章只存在這台手機或電腦，換裝置會重新開始。'
         },
+        story: {
+          title: '故事屋',
+          open: '聽故事、英文小耳朵、更多好故事',
+          zhTitle: '華語故事（直接播放）',
+          enTitle: '英文小耳朵：伊索寓言',
+          enNote: '英文朗讀，每段約 4～7 分鐘，有好幾則寓言',
+          moreTitle: '更多好故事：文化部兒童文化館',
+          mocNote: '點了會另開新分頁，到文化部「兒童文化館」網站聽故事（免費、免註冊）。',
+          play: '播放',
+          nowPlaying: '正在播放',
+          changed: '標題改為繁體字',
+          by: '文：',
+          illus: '圖：',
+          trans: '譯：',
+          read: '朗讀：',
+          source: '來源：',
+          license: '授權：',
+          aesopRead: 'LibriVox 志工朗讀',
+          pd: '公共領域',
+          gotStamp: '聽完一個故事，拿到今天的故事章！'
+        },
         game: {
           title: '小遊戲',
           memory: '翻牌記憶',
@@ -3399,6 +3446,7 @@ const htmlContent = `<!DOCTYPE html>
           name_memory: '翻牌記憶',
           name_brush: '刷牙',
           name_wash: '洗手',
+          name_story: '聽故事',
           b1: '刷上排牙齒的外面',
           b2: '刷上排牙齒的裡面',
           b3: '刷下排牙齒的外面',
@@ -3859,6 +3907,27 @@ const htmlContent = `<!DOCTYPE html>
           unit: 'stamps',
           note: 'Stamps are saved only on this phone or computer. A new device starts over.'
         },
+        story: {
+          title: 'Story house',
+          open: 'Stories, English fables and more',
+          zhTitle: 'Mandarin stories (play here)',
+          enTitle: 'English ears: Aesop for Children',
+          enNote: 'Read in English, about 4 to 7 minutes each, with several fables',
+          moreTitle: 'More stories: Children Culture Hall (Ministry of Culture)',
+          mocNote: 'Opens the Ministry of Culture Children Culture Hall site in a new tab (free, no sign-up).',
+          play: 'Play',
+          nowPlaying: 'Now playing',
+          changed: 'Title shown in Traditional Chinese',
+          by: 'Text: ',
+          illus: 'Art: ',
+          trans: 'Translation: ',
+          read: 'Read by: ',
+          source: 'Source: ',
+          license: 'License: ',
+          aesopRead: 'Read by LibriVox volunteers',
+          pd: 'Public domain',
+          gotStamp: 'You finished a story and got a story stamp!'
+        },
         game: {
           title: 'Mini games',
           memory: 'Memory cards',
@@ -3891,6 +3960,7 @@ const htmlContent = `<!DOCTYPE html>
           name_memory: 'Memory cards',
           name_brush: 'Brushing',
           name_wash: 'Hand washing',
+          name_story: 'Story time',
           b1: 'Brush the outside of your top teeth',
           b2: 'Brush the inside of your top teeth',
           b3: 'Brush the outside of your bottom teeth',
@@ -14989,7 +15059,7 @@ const htmlContent = `<!DOCTYPE html>
       if (item.kind === 'fest') { const f = FESTIVALS[item.icon]; return f ? (en ? f.en : f.zh) : ''; }
       if (item.kind === 'event') return tx(item.title || '') || t('stamp.event');
       if (item.kind === 'task') return tx(item.title || '') || t('stamp.task');
-      if (item.kind === 'game') return ['memory', 'brush', 'wash'].indexOf(item.title) >= 0 ? t('game.name_' + item.title) : '';
+      if (item.kind === 'game') return ['memory', 'brush', 'wash', 'story'].indexOf(item.title) >= 0 ? t('game.name_' + item.title) : '';
       const p = STAMP_POOL.filter(function(x) { return x[0] === item.icon; })[0];
       return p ? (en ? p[2] : p[1]) : '';
     }
@@ -15008,7 +15078,7 @@ const htmlContent = `<!DOCTYPE html>
       } else if (item.kind === 'task') {
         inner = stickerSvg('flag', 'w-3/5 h-3/5'); cls = 'stamp-task';
       } else if (item.kind === 'game') {
-        inner = stickerSvg(['dice', 'tooth', 'soap'].indexOf(item.icon) >= 0 ? item.icon : 'dice', 'w-3/5 h-3/5'); cls = 'stamp-game';
+        inner = stickerSvg(['dice', 'tooth', 'soap', 'bookOpen'].indexOf(item.icon) >= 0 ? item.icon : 'dice', 'w-3/5 h-3/5'); cls = 'stamp-game';
       } else {
         inner = stickerSvg('star', 'w-3/5 h-3/5'); cls = 'stamp-gold';
       }
@@ -15361,7 +15431,7 @@ const htmlContent = `<!DOCTYPE html>
       return hour < 15 ? 'am' : 'pm';
     }
     function stampGameAward(data, game, today, slot) {
-      const ICON = { memory: 'dice', brush: 'tooth', wash: 'soap' };
+      const ICON = { memory: 'dice', brush: 'tooth', wash: 'soap', story: 'bookOpen' };
       const items = ((data && data.items) || []).slice();
       if (!Object.prototype.hasOwnProperty.call(ICON, game)) return { data: { items: items }, got: null };
       const id = 'g:' + game + ':' + today + (slot ? ':' + slot : '');
@@ -15621,6 +15691,96 @@ const htmlContent = `<!DOCTYPE html>
       const lunch = menu ? [menu.lunchStaple, menu.lunchMain, menu.lunchSide1, menu.lunchSide2, menu.lunchSoup].map(function(v) { return String(v || '').trim(); }).filter(Boolean).map(function(v) { return tx(v); }) : [];
       const snacks = menu ? [['today.snackMorning', menu.morningSnack], ['today.snackFruit', menu.fruit], ['today.snackAfternoon', menu.afternoonSnack]].filter(function(p) { return String(p[1] || '').trim(); }).map(function(p) { return t(p[0]) + ' ' + tx(p[1]); }) : [];
       speakText('day:' + key, speechDayText({ label: label, date: speechDateLabel(key, state.lang), events: events.map(function(e) { return tx(e.title); }).filter(Boolean), offDay: off, lunch: lunch, snacks: snacks, hasMenu: !!menu }));
+    }
+    // ==================== 故事屋（2026-12-25）====================
+    // 華語故事：Storybooks Canada（African Storybook），朗讀 Zhuo Sun，CC BY 3.0（逐則在故事頁確認過；標題改為繁體字）。
+    // 英文：LibriVox《The Aesop for Children》（Public Domain Mark 1.0）。音檔都放在原網站播放，不複製到本站。
+    // 兒童文化館：著作權宣告允許自由超連結並請使用其標誌；有聲書只能在該站播放，所以另開新分頁。
+    const STORY_ZH = [
+      { id: '0008', zh: '你在做什麼？', en: 'What are you doing?', author: 'Nina Orange', illustrator: 'Wiehan de Jager', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0008/zh-0008_what.mp3', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0008/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0008/' },
+      { id: '0087', zh: '我喜歡看書', en: 'I like to read', author: 'Letta Machoga', illustrator: 'Wiehan de Jager', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0087/zh-0087_read.mp3', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0087/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0087/' },
+      { id: '0156', zh: '很餓的鱷魚', en: 'The hungry crocodile', author: 'Christian G.', illustrator: 'Wiehan de Jager', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0156/zh-0156_hungry.mp3', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0156/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0156/' },
+      { id: '0302', zh: '火', en: 'Fire', author: 'Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano', illustrator: 'Rob Owen', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0302/zh-0302_fire.mp3', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0302/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0302/' },
+      { id: '0327', zh: '數數動物', en: 'Counting animals', author: 'Zanele Buthelezi, Thembani Dladla, Clare Verbeek', illustrator: 'Rob Owen', translator: 'dohliam', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0327/zh-0327_counting.mp3', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0327/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0327/' },
+      { id: '0210', zh: '丁吉和奶牛', en: 'Tingi and the cows', author: 'Ingrid Schechter', illustrator: 'Ingrid Schechter', translator: 'Vicky Liu', narrator: 'Zhuo Sun', mp3: 'https://www.storybookscanada.globalstorybooks.net/audio/zh/0210/zh-0210_tingi.mp3', cover: 'https://www.storybookscanada.globalstorybooks.net/images/0210/01.jpg', page: 'https://www.storybookscanada.globalstorybooks.net/stories/zh/0210/' }
+    ];
+    const STORY_AESOP = [
+      { n: '05', zh: '獅子與老鼠、放羊的孩子（共 4 則）', en: 'The Lion and the Mouse; The Shepherd Boy and the Wolf (4 fables)', len: '6:22', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_05_aesop_64kb.mp3' },
+      { n: '32', zh: '龜兔賽跑（共 4 則）', en: 'The Hare and the Tortoise (4 fables)', len: '7:04', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_32_aesop_64kb.mp3' },
+      { n: '03', zh: '城市老鼠和鄉下老鼠、狐狸和葡萄（共 4 則）', en: 'The Town Mouse and the Country Mouse; The Fox and the Grapes (4 fables)', len: '5:24', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_03_aesop_64kb.mp3' },
+      { n: '08', zh: '烏鴉喝水、螞蟻和蚱蜢（共 4 則）', en: 'The Crow and the Pitcher; The Ants and the Grasshopper (4 fables)', len: '4:11', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_08_aesop_64kb.mp3' },
+      { n: '33', zh: '狐狸和烏鴉、螞蟻和鴿子（共 4 則）', en: 'The Fox and the Crow; The Ant and the Dove (4 fables)', len: '6:20', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_33_aesop_64kb.mp3' },
+      { n: '35', zh: '北風和太陽（共 4 則）', en: 'The North Wind and the Sun (4 fables)', len: '4:43', mp3: 'https://archive.org/download/aesopforchildren_1308_librivox/theaesopforchildren_35_aesop_64kb.mp3' }
+    ];
+    const STORY_LINKS = [
+      { url: 'https://children.moc.gov.tw/animate_list?page=1&authorId=&painterId=&bookCategory=&ageId=356&animateCategory=&type=1', zh: '學齡前繪本動畫', en: 'Picture books for preschoolers', icon: 'teddy' },
+      { url: 'https://children.moc.gov.tw/animate_list?page=1&authorId=&painterId=&bookCategory=473&ageId=&animateCategory=&type=1', zh: '童話', en: 'Fairy tales', icon: 'sparkle' },
+      { url: 'https://children.moc.gov.tw/animate_list?page=1&authorId=&painterId=&bookCategory=474&ageId=&animateCategory=&type=1', zh: '民間故事', en: 'Folk tales', icon: 'lantern' },
+      { url: 'https://children.moc.gov.tw/animate_list?type=3', zh: '聽書（只有聲音）', en: 'Audio books (listen only)', icon: 'headphones' }
+    ];
+    function storyCreditHtml(kind, s) {
+      const a = function(href, text) { return '<a href="' + escUrl(href) + '" target="_blank" rel="noopener noreferrer" class="underline">' + esc(text) + '</a>'; };
+      if (kind === 'zh') {
+        return '<p class="m-0 text-xs text-slate-600 leading-relaxed">' + esc(t('story.by')) + esc(s.author) + '・' + esc(t('story.illus')) + esc(s.illustrator) + '・' + esc(t('story.trans')) + esc(s.translator) + '・' + esc(t('story.read')) + esc(s.narrator) + '<br>' +
+          esc(t('story.source')) + a(s.page, 'Storybooks Canada') + '（African Storybook）・' + esc(t('story.license')) + a('https://creativecommons.org/licenses/by/3.0/', 'CC BY 3.0') + '・' + esc(t('story.changed')) + '</p>';
+      }
+      return '<p class="m-0 text-xs text-slate-600 leading-relaxed">' + esc(t('story.aesopRead')) + '・' + esc(t('story.source')) + a('https://librivox.org/', 'LibriVox') + '・' + esc(t('story.license')) + a('https://creativecommons.org/publicdomain/mark/1.0/', t('story.pd')) + '</p>';
+    }
+    function renderStoryHouse() {
+      const body = document.getElementById('storyBody');
+      if (!body) return;
+      const en = state.lang === 'en';
+      const playBtn = function(kind, i, label) { return '<button type="button" onclick="playStory(\\'' + kind + '\\', ' + i + ')" aria-label="' + esc(t('story.play') + '：' + label) + '" class="shrink-0 px-3 py-1.5 rounded-full bg-violet-700 hover:bg-violet-800 text-white text-xs font-black tap-bounce tap-min">' + esc(t('story.play')) + '</button>'; };
+      let h = '<section><h3 class="m-0 mb-2 text-sm font-black text-slate-800">' + esc(t('story.zhTitle')) + '</h3><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">';
+      STORY_ZH.forEach(function(s, i) {
+        const name = en ? s.en : s.zh;
+        h += '<div class="rounded-2xl bg-white border-2 border-violet-100 overflow-hidden flex flex-col">' +
+          '<img src="' + escUrl(s.cover) + '" alt="' + esc(name) + '" loading="lazy" class="w-full aspect-[4/3] object-cover bg-violet-50">' +
+          '<div class="p-2 flex items-center justify-between gap-2"><span class="text-sm font-black text-slate-800 break-words min-w-0">' + esc(name) + '</span>' + playBtn('zh', i, name) + '</div></div>';
+      });
+      h += '</div></section>';
+      h += '<section><h3 class="m-0 mb-1 text-sm font-black text-slate-800">' + esc(t('story.enTitle')) + '</h3><p class="m-0 mb-2 text-xs text-slate-600">' + esc(t('story.enNote')) + '</p><ul class="list-none m-0 p-0 space-y-2">';
+      STORY_AESOP.forEach(function(s, i) {
+        const name = en ? s.en : s.zh;
+        h += '<li class="flex items-center gap-2 rounded-2xl bg-white border-2 border-violet-100 p-2"><span class="shrink-0" aria-hidden="true">' + stickerSvg('headphones', 'w-7 h-7') + '</span><span class="flex-1 min-w-0 text-sm font-bold text-slate-800 break-words">' + esc(name) + '<span class="text-xs font-normal text-slate-600">（' + esc(s.len) + '）</span></span>' + playBtn('en', i, name) + '</li>';
+      });
+      h += '</ul></section>';
+      h += '<section><h3 class="m-0 mb-1 text-sm font-black text-slate-800">' + esc(t('story.moreTitle')) + '</h3><p class="m-0 mb-2 text-xs text-slate-600">' + esc(t('story.mocNote')) + '</p>' +
+        '<a href="https://children.moc.gov.tw/" target="_blank" rel="noopener noreferrer" class="inline-block mb-2"><img src="https://children.moc.gov.tw/images/er_pic.png" alt="兒童文化館" width="180" height="56" loading="lazy" class="h-12 w-auto"></a>' +
+        '<div class="grid grid-cols-2 gap-2">';
+      STORY_LINKS.forEach(function(l) {
+        h += '<a href="' + escUrl(l.url) + '" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-2xl bg-white border-2 border-violet-100 hover:bg-violet-50 p-2 tap-bounce"><span class="shrink-0" aria-hidden="true">' + stickerSvg(l.icon, 'w-7 h-7') + '</span><span class="text-sm font-black text-slate-800">' + esc(en ? l.en : l.zh) + ' ↗</span></a>';
+      });
+      h += '</div></section>';
+      body.innerHTML = h;
+    }
+    function playStory(kind, i) {
+      const item = (kind === 'zh' ? STORY_ZH : STORY_AESOP)[i];
+      const audio = document.getElementById('storyAudio');
+      if (!item || !audio) return;
+      try { speechStop(); } catch (e) {}
+      const name = state.lang === 'en' ? item.en : item.zh;
+      audio.src = item.mp3;
+      document.getElementById('storyNowTitle').textContent = name;
+      const cv = document.getElementById('storyNowCover');
+      if (kind === 'zh') { cv.src = item.cover; cv.alt = name; cv.classList.remove('hidden'); } else { cv.removeAttribute('src'); cv.classList.add('hidden'); }
+      document.getElementById('storyNowCredit').innerHTML = storyCreditHtml(kind, item);
+      const box = document.getElementById('storyNow');
+      box.classList.remove('hidden');
+      try { const pr = audio.play(); if (pr && pr.catch) pr.catch(function() {}); } catch (e) {}
+      try { box.scrollIntoView({ behavior: smoothBehavior(), block: 'nearest' }); } catch (e) {}
+    }
+    function openStoryHouse() {
+      const m = document.getElementById('storyModal');
+      if (!m) return;
+      renderStoryHouse();
+      m.classList.remove('hidden');
+    }
+    function closeStoryHouse() {
+      const a = document.getElementById('storyAudio');
+      if (a) { try { a.pause(); } catch (e) {} }
+      const m = document.getElementById('storyModal');
+      if (m) m.classList.add('hidden');
     }
     // ==================== 後台「待辦提醒」====================
     function renderAdminReminders() {
@@ -16813,6 +16973,7 @@ const htmlContent = `<!DOCTYPE html>
       }
     }
     try { document.documentElement.classList.toggle('can-speak', speechSupported()); } catch (e) {}
+    try { document.getElementById('storyAudio').addEventListener('ended', function() { const got = gameAward('story', ''); if (got) showToast(t('story.gotStamp'), '🎉'); }); } catch (e) {}
     initDialogFocus();
     startControlNames();
     startStickerize();
