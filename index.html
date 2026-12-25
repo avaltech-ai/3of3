@@ -293,6 +293,7 @@
     #adminEventsTableContainer .bg-peach-500 { background-color: #BF3345; }
     /* 森林首頁（遊戲化第一階段）：簡潔模式整塊收起；站點位置用百分比，手機是直向彎曲小路、電腦版是橫向小路 */
     html.forest-simple #forestHome { display: none !important; }
+    html.forest-simple #talkCard { display: none !important; }
     #forestRestore { display: none; }
     html.forest-simple #forestRestore { display: flex; }
     .forest-home { background: #FBF4E6; border: 2px solid #EAD9BC; }
@@ -1612,6 +1613,10 @@ video {
 
 .min-h-\[38px\] {
   min-height: 38px;
+}
+
+.min-h-\[44px\] {
+  min-height: 44px;
 }
 
 .min-h-\[5\.5rem\] {
@@ -5742,6 +5747,25 @@ video {
       <!-- 0. 今天／明天小卡（家長最常看的：活動、提示、午餐與點心）；晚上 6 點後或放假日把「下一個上課日」放前面 -->
       <div id="todayCard" class="skel-data hidden grid grid-cols-1 md:grid-cols-2 gap-3" aria-live="polite"></div>
 
+      <!-- 親子聊天卡：每天一題，給家長問孩子（題庫 TALK_BANK） -->
+      <section id="talkCard" aria-labelledby="talkTitle" class="skel-data hidden bg-sky-50 border-2 border-sky-200 rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h2 id="talkTitle" class="m-0 text-base font-black text-sky-900 flex items-center gap-1.5"><span aria-hidden="true"><svg class="sticker w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#6B4A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4.5h16A1.5 1.5 0 0 1 21.5 6v9.5A1.5 1.5 0 0 1 20 17h-8.5l-4.8 3.6V17H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5Z" fill="#EDE9FE"/><g fill="#8B5CF6" stroke="none"><circle cx="8" cy="10.8" r="1.2"/><circle cx="12" cy="10.8" r="1.2"/><circle cx="16" cy="10.8" r="1.2"/></g></svg></span><span data-i18n="talk.title">今天聊什麼</span></h2>
+          <span id="talkKindLabel" class="text-xs font-bold text-sky-900 bg-white border border-sky-200 px-2.5 py-0.5 rounded-full"></span>
+        </div>
+        <div id="talkBubble" aria-live="polite" class="space-y-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="shrink-0" aria-hidden="true"><svg class="sticker w-14 h-14" viewBox="0 0 24 24" fill="none" stroke="#6B4A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7.4C8 4.6 2.8 7.6 3.4 13 3.9 17.6 7.6 20.8 12 20.8s8.1-3.2 8.6-7.8C21.2 7.6 16 4.6 12 7.4Z" fill="#FDA4AF"/><path d="M13.2 5.4c1.6-1.8 4.2-2 5.6-.8-.8 2.2-3.6 3-5.6.8Z" fill="#34D399"/><path d="M11 6c-1.4-1.6-3.6-1.8-5-.6.6 2 3.2 2.8 5 .6Z" fill="#34D399"/><g class="d" fill="#6B4A44" stroke="none"><circle cx="9" cy="14.2" r=".9"/><circle cx="15" cy="14.2" r=".9"/></g><path class="d" d="M10.8 16.4q1.2 1 2.4 0" stroke-width="1.3"/><g class="d" fill="#FF7A85" stroke="none" opacity=".6"><circle cx="7.4" cy="16" r="1.3"/><circle cx="16.6" cy="16" r="1.3"/></g></svg></span>
+            <p id="talkAsk" class="m-0 flex-1 min-w-0 bg-white border-2 border-sky-200 rounded-2xl px-4 py-3 text-lg font-black text-slate-800 leading-snug break-words"></p>
+          </div>
+          <p class="m-0 text-sm font-bold text-slate-700 leading-relaxed"><span class="text-sky-900 font-black"><span data-i18n="talk.act">一起做</span>：</span><span id="talkAct"></span></p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" onclick="talkNext()" data-i18n="talk.next" class="min-h-[44px] px-5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-sm font-black tap-bounce">換一題</button>
+          <button type="button" class="speak-btn min-h-[44px] items-center gap-1.5 px-4 rounded-full bg-white border border-sky-200 text-sky-900 text-sm font-black tap-bounce" data-speak-key="talk" onclick="speakTalk()" aria-pressed="false"><span aria-hidden="true"><svg class="sticker sticker-sm w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#6B4A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4.5h16A1.5 1.5 0 0 1 21.5 6v9.5A1.5 1.5 0 0 1 20 17h-8.5l-4.8 3.6V17H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5Z" fill="#EDE9FE"/><g fill="#8B5CF6" stroke="none"><circle cx="8" cy="10.8" r="1.2"/><circle cx="12" cy="10.8" r="1.2"/><circle cx="16" cy="10.8" r="1.2"/></g></svg></span><span class="speak-label" data-i18n="speak.read">唸給我聽</span></button>
+        </div>
+      </section>
+
       <!-- 1. SPOTLIGHT 重點活動焦點卡片 -->
       <div id="spotlightContainer" class="skel-data bg-gradient-to-br from-rose-50 via-amber-50 to-teal-50 rounded-3xl p-4 sm:p-5 border-2 border-rose-200/80 shadow-md relative overflow-hidden transition-all" onmouseenter="pauseSpotlightTimer()" onmouseleave="resumeSpotlightTimer()" ontouchstart="pauseSpotlightTimer()" ontouchend="resumeSpotlightTimer()" onfocusin="spotlightFocusChanged(true, event)" onfocusout="spotlightFocusChanged(false, event)">
         <!-- 裝飾背景符號 -->
@@ -8352,6 +8376,10 @@ video {
           stopSongs: '音樂島',
           stopTasks: '學期任務'
         },
+        talk: {
+          title: '今天聊什麼', act: '一起做', next: '換一題',
+          kitchen: '幸福廚房', birthday: '慶生會', outing: '戶外踏訪', fun: '好玩的活動', teeth: '牙齒檢查', book: '故事書', daily: '在學校', holiday: '在家時光'
+        },
         today: {
           today: '今天',
           tomorrow: '明天',
@@ -8866,6 +8894,10 @@ video {
           stopAlbums: 'Photo box',
           stopSongs: 'Music isle',
           stopTasks: 'Missions'
+        },
+        talk: {
+          title: 'Talk with me', act: 'Do it together', next: 'Another one',
+          kitchen: 'Happy Kitchen', birthday: 'Birthday party', outing: 'Outing', fun: 'Fun day', teeth: 'Teeth check', book: 'Story books', daily: 'At school', holiday: 'At home'
         },
         today: {
           today: 'Today',
@@ -19757,6 +19789,136 @@ video {
       return box;
     }
 
+    // ==================== 親子聊天卡「今天聊什麼」（2026-12-25）====================
+    // 給家長問幼兒園孩子的小題目：[問題, 一起做, 英文問題, 英文一起做]。句子短、問做過看過的事，孩子用一兩個詞、指一指或動作就能回答。
+    // 改題目直接改這裡；字數與用詞規則由 tests/talkcard.test.js 檢查。不記錄任何回答。
+    const TALK_BANK = {
+      kitchen: [
+        ["今天吃了什麼好吃的？", "做給我看，你怎麼攪一攪？", "What yummy food did you eat today?", "Show me how you stir!"],
+        ["是甜甜的還是鹹鹹的？", "做一個好好吃的表情", "Was it sweet or salty?", "Make a yummy face!"],
+        ["你摸到軟軟的東西嗎？", "用手捏一捏，假裝做菜", "Did you touch something soft?", "Pinch, pinch! Pretend to cook!"],
+        ["你有幫忙攪一攪嗎？", "一起攪一鍋假裝的湯", "Did you help to stir?", "Stir a pretend soup together!"],
+        ["聞起來香不香？", "用鼻子聞一聞，嗯～", "Did it smell good?", "Take a big sniff. Mmm!"],
+        ["你今天吃了幾口？", "用手指比給我看", "How many bites did you eat?", "Show me with your fingers!"],
+        ["你還想再吃一次嗎？", "點點頭或搖搖頭", "Do you want to eat it again?", "Nod or shake your head!"]
+      ],
+      birthday: [
+        ["今天誰過生日？", "一起唱生日快樂歌", "Who had a birthday today?", "Sing Happy Birthday together!"],
+        ["蛋糕是什麼顏色？", "在家裡找一樣的顏色", "What color was the cake?", "Find the same color at home!"],
+        ["你有唱生日歌嗎？", "假裝吹蠟燭，呼～", "Did you sing the birthday song?", "Pretend to blow out candles!"],
+        ["你現在幾歲？", "用手指比出來", "How old are you now?", "Show me with your fingers!"],
+        ["你有拍拍手嗎？", "一起拍手五下", "Did you clap your hands?", "Clap five times together!"],
+        ["你想對壽星說什麼？", "大聲說：生日快樂！", "What do you want to say to the birthday friends?", "Say it out loud: Happy birthday!"],
+        ["你喜歡什麼蛋糕？", "用手畫一個大蛋糕", "What cake do you like?", "Draw a big cake in the air!"]
+      ],
+      outing: [
+        ["你在路上看到什麼？", "學一個你聽到的聲音", "What did you see on the way?", "Make a sound that you heard!"],
+        ["你牽誰的手？", "我們牽手走一圈", "Whose hand did you hold?", "Hold hands and walk in a circle!"],
+        ["有看到小動物嗎？", "學小動物走路", "Did you see any animals?", "Walk like that animal!"],
+        ["有看到車子嗎？", "假裝開車，叭叭！", "Did you see any cars?", "Pretend to drive. Beep beep!"],
+        ["你有看到花和樹嗎？", "變成一棵高高的樹", "Did you see flowers or trees?", "Stand tall like a tree!"],
+        ["外面熱熱的還是涼涼的？", "用動作演給我看", "Was it hot or cool outside?", "Act it out for me!"],
+        ["你走了好多路嗎？", "幫小腳捏一捏", "Did you walk a lot?", "Give your little feet a rub!"]
+      ],
+      fun: [
+        ["你今天玩了什麼？", "做一個剛剛玩的動作", "What did you play today?", "Show me one move!"],
+        ["哪一個最好玩？", "比一個「我好棒」", "Which one was the most fun?", "Give a big thumbs up!"],
+        ["你和誰一起玩？", "跟我擊掌五下", "Who did you play with?", "Give me five high fives!"],
+        ["你有跑一跑嗎？", "原地跑，數到十", "Did you run around?", "Run on the spot and count to ten!"],
+        ["你有大聲笑嗎？", "一起哈哈大笑", "Did you laugh out loud?", "Laugh out loud together!"],
+        ["你還想再玩一次嗎？", "開心就跳三下", "Do you want to play again?", "Jump three times if you are happy!"]
+      ],
+      teeth: [
+        ["今天有張開嘴巴嗎？", "說一聲「啊～」", "Did you open your mouth today?", "Say a big Ahh!"],
+        ["誰幫你看牙齒？", "一起照鏡子看牙齒", "Who looked at your teeth?", "Look at your teeth in the mirror!"],
+        ["牙齒要怎麼刷？", "用手指假裝刷一刷", "How do you brush your teeth?", "Pretend to brush with your finger!"],
+        ["你的牙刷是什麼顏色？", "去把牙刷找出來", "What color is your toothbrush?", "Go and find your toothbrush!"],
+        ["你有幾顆牙齒？", "張開嘴巴，一起數", "How many teeth do you have?", "Open wide and count together!"]
+      ],
+      book: [
+        ["今天聽了什麼故事？", "學故事裡的人說話", "What story did you hear today?", "Talk like someone in the story!"],
+        ["故事裡有誰？", "學他走路的樣子", "Who was in the story?", "Walk like them!"],
+        ["故事裡有小動物嗎？", "學牠叫一聲", "Was there an animal in the story?", "Make its sound!"],
+        ["你最喜歡哪一本書？", "一起找一本書來看", "Which book do you like best?", "Pick a book to read together!"],
+        ["書是大大的還是小小的？", "用手比給我看", "Was the book big or small?", "Show me with your hands!"],
+        ["書上有什麼顏色？", "找一個一樣的顏色", "What colors were in the book?", "Find the same color!"],
+        ["你想聽哪一個故事？", "抱抱我，一起聽故事", "Which story do you want to hear?", "Give me a hug and listen together!"]
+      ],
+      daily: [
+        ["今天和誰一起玩？", "做一個開心的臉", "Who did you play with today?", "Make a happy face!"],
+        ["午餐你最喜歡吃什麼？", "摸摸肚子，飽了嗎？", "What did you like best at lunch?", "Rub your tummy. Are you full?"],
+        ["今天唱了什麼歌？", "一起唱一句", "What song did you sing today?", "Sing one line together!"],
+        ["你今天玩了什麼玩具？", "用手比比看有多大", "What toy did you play with?", "Show me how big it was!"],
+        ["今天有溜滑梯嗎？", "假裝溜下來，咻～", "Did you go down the slide?", "Pretend to slide. Whee!"],
+        ["今天有睡午覺嗎？", "假裝睡著，呼～呼～", "Did you take a nap?", "Pretend to sleep. Zzz!"],
+        ["今天有畫畫嗎？", "用手指在空中畫圓圈", "Did you draw today?", "Draw a circle in the air!"],
+        ["今天誰讓你笑了？", "做一個好笑的臉", "Who made you laugh today?", "Make a funny face!"],
+        ["你今天有幫忙嗎？", "一起收一個玩具", "Did you help someone today?", "Put one toy away together!"],
+        ["今天穿什麼顏色？", "找一個一樣的顏色", "What color are you wearing?", "Find the same color!"],
+        ["老師今天說了什麼？", "學老師說一句話", "What did your teacher say today?", "Say it like your teacher!"],
+        ["今天有跳一跳嗎？", "像小兔子跳三下", "Did you jump today?", "Hop three times like a bunny!"],
+        ["你現在開心嗎？", "給我一個大抱抱", "Are you happy now?", "Give me a big hug!"]
+      ],
+      holiday: [
+        ["今天想和我玩什麼？", "一起跳五下", "What do you want to play with me?", "Jump five times together!"],
+        ["窗戶外面有什麼？", "找三個紅色的東西", "What is outside the window?", "Find three red things!"],
+        ["你今天早上吃了什麼？", "用動作演給我看", "What did you eat this morning?", "Act it out for me!"],
+        ["你最喜歡哪個玩具？", "去把它拿來給我看", "What is your favorite toy?", "Go and bring it to me!"],
+        ["你想聽什麼歌？", "一起跳舞", "What song do you want to hear?", "Dance together!"],
+        ["今天有太陽嗎？", "用手比一個大太陽", "Is it sunny today?", "Make a big sun with your arms!"],
+        ["你想當哪一種動物？", "學牠叫一聲", "Which animal do you want to be?", "Make its sound!"],
+        ["家裡誰最高？", "站在一起比比看", "Who is the tallest at home?", "Stand together and see!"],
+        ["你可以幫我一個忙嗎？", "一起摺一件小衣服", "Can you help me?", "Fold one little shirt together!"],
+        ["今天最好玩的是什麼？", "抱一下，說晚安", "What was the most fun today?", "Have a hug and say good night!"]
+      ]
+    };
+    // 只算諾貝爾 A 或全園的活動：幸福廚房等活動每個月分三天給不同班級，別班的不能算
+    function talkForOurClass(e) {
+      const s = String((e && e.target) || '').replace(/\s+/g, '');
+      return !s || s.indexOf('諾貝爾A') !== -1 || s.indexOf('全園') !== -1;
+    }
+    // 今天用哪一類題目：放假日 → 當天活動 → 本週主題 → 一般；親職講座、親師座談是給大人的，不出題
+    function talkKind(day, events, themes) {
+      if (isNonSchoolDay(day, events)) return 'holiday';
+      const text = eventsOnDay(events, day).filter(talkForOurClass).map(function(e) { return [e.title, e.categoryMajor, e.categoryMinor].join(' '); }).join(' ');
+      if (/慶生|壽星/.test(text)) return 'birthday';
+      if (/幸福廚房/.test(text)) return 'kitchen';
+      if (/戶外踏訪/.test(text)) return 'outing';
+      if (/牙/.test(text)) return 'teeth';
+      if (/闖關|高峰活動|歲末/.test(text)) return 'fun';
+      const book = (themes || []).some(function(th) { const a = ymdKey(th.startDate), b = ymdKey(th.endDate) || a; return a && day >= a && day <= b && /書|繪本|故事/.test(String(th.themeName || '')); });
+      return book ? 'book' : 'daily';
+    }
+    // 以日期決定題目：同一天每個人看到同一題，隔天換下一題；step＝按了幾次「換一題」
+    function talkPick(day, kind, step) {
+      const list = TALK_BANK[kind] || TALK_BANK.daily, p = day.split('-').map(Number);
+      return list[(Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 86400000) + step) % list.length];
+    }
+    const talkState = { day: '', kind: '', step: 0 };
+    function talkCurrent() {
+      const q = talkPick(talkState.day, talkState.kind, talkState.step), en = state.lang === 'en';
+      return { ask: en ? q[2] : q[0], act: en ? q[3] : q[1] };
+    }
+    function renderTalkCard() {
+      const card = document.getElementById('talkCard');
+      if (!card) return;
+      const day = ymdOfLocal(new Date()), kind = talkKind(day, state.events || [], state.themes || []);
+      if (day !== talkState.day || kind !== talkState.kind) { talkState.day = day; talkState.kind = kind; talkState.step = 0; }
+      const c = talkCurrent();
+      // 文字沒變就不重寫，避免每 10 分鐘重畫時報讀軟體重複唸
+      [['talkAsk', c.ask], ['talkAct', c.act], ['talkKindLabel', t('talk.' + kind)]].forEach(function(x) { const el = document.getElementById(x[0]); if (el && el.textContent !== x[1]) el.textContent = x[1]; });
+      card.classList.remove('hidden');
+    }
+    function talkNext() {
+      if (SPEAK.key === 'talk') speechStop();
+      talkState.step++;
+      renderTalkCard();
+    }
+    function speakTalk() {
+      const c = talkCurrent();
+      speakText('talk', c.ask + ' ' + t('talk.act') + '，' + c.act);
+    }
+
     function renderTodayCard() {
       const box = document.getElementById('todayCard');
       if (!box) return;
@@ -19766,6 +19928,7 @@ video {
       const nextPanel = todayPanelEl(plan.next, plan.nextIsTomorrow ? t('today.tomorrow') : t('today.nextSchool'), plan.nextFirst);
       if (plan.nextFirst) { box.appendChild(nextPanel); box.appendChild(todayPanel); } else { box.appendChild(todayPanel); box.appendChild(nextPanel); }
       box.classList.remove('hidden');
+      try { renderTalkCard(); } catch (e) {}
       if (!todayCardTimer) {
         todayCardTimer = setInterval(renderTodayCard, 10 * 60 * 1000);   // 開著頁面跨過晚上 6 點或午夜時自動更新
         document.addEventListener('visibilitychange', function() { if (!document.hidden) renderTodayCard(); });

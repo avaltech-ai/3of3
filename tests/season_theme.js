@@ -4,6 +4,7 @@
   const res = []; const ok = (c, m) => res.push((c ? '✓ ' : '✗ FAIL: ') + m);
   await new Promise(r => setTimeout(r, 1500));
   const html = document.documentElement, $ = id => document.getElementById(id);
+  html.removeAttribute('data-festival'); html.removeAttribute('data-festival-phase');   // 節慶優先於季節：在節慶期間執行時先拿掉，才量得到季節外觀
   const months = { spring: [3, 4, 5], summer: [6, 7, 8], autumn: [9, 10, 11], winter: [12, 1, 2] };
 
   // A. 月份對應

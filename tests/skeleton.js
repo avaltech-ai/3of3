@@ -37,7 +37,7 @@
   handleDataLoaded(raw);
   ok(!html.classList.contains('app-loading') && !html.classList.contains('app-load-failed'), 'handleDataLoaded：載入狀態變成「完成」');
   switchTab('home');
-  ok(!shown(document.querySelector('#tabContent-home .app-skel')) && shown($('calendarGrid')) && shown($('spotlightContainer')), '完成後：首頁骨架消失、月曆與焦點活動出現');
+  ok(!shown(document.querySelector('#tabContent-home .app-skel')) && shown($('calendarGrid')) && shown($('talkCard')) && shown($('spotlightContainer')) === (filterActiveSpotlights(state.spotlights).length > 0), '完成後：首頁骨架消失、月曆與聊天卡出現；焦點活動有播映中的才出現');
   switchTab('songs'); ok(shown($('songsListContainer')) && !shown(document.querySelector('#tabContent-songs .app-skel')), '完成後：唱跳音符列表出現');
 
   // D. 第一次開啟就連線失敗

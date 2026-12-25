@@ -160,6 +160,7 @@ console.log(await window.__nameMapFrontendTest());   // allPass 應為 true
 - `node tests/minigames.test.js`（86 項；已納入 `tests/ci.sh`）：小遊戲（2026-12-25）：翻牌記憶發牌與翻牌規則、每 5 局休息與家長算術題、刷牙／洗手計時步驟、每天遊戲章上限、遊戲視窗與鍵盤操作、關閉時停止計時、中英文字。
 - `node tests/speak.test.js`（37 項；已納入 `tests/ci.sh`）：桃子唸給你聽（2026-12-25）：朗讀前整理文字、日期唸法、小卡要唸的內容、選台灣華語聲音、開始／停止與按鈕狀態、換頁停止、不支援時不顯示、中英文字。
 - `node tests/storyhouse.test.js`（88 項；已納入 `tests/ci.sh`）：故事屋（2026-12-25）：6 則 CC BY 3.0 華語故事（音檔、封面、出處、繁體標題）、6 段 LibriVox 伊索寓言（公共領域）、兒童文化館連結與標誌、播放與關閉停止、故事章每天上限、中英文字。
+- `node tests/talkcard.test.js`（30 項；已納入 `tests/ci.sh`）：親子聊天卡的題庫規則（字數、用詞、中英齊全）、當天搭配（只算自己班、放假日、主題）、每天輪換、畫面（2026-12-25）。
 - `node tests/adminpolish.test.js`（29 項；已納入 `tests/ci.sh`）：後台小項——焦點表單狀態文字、320px＋大字、小字與點擊範圍、子頁籤狀態、欄位名稱、標題層級、表頭（2026-12-25）。
 - **瀏覽器測試比對圖示**：畫面上的圖示是 SVG（2026-10-23 起），不要比對 Emoji 文字；用 `iconNode(代號, '').querySelector('svg').innerHTML` 比對圖形。
 - `node tests/adminmobile.test.js`（29 項；已納入 `tests/ci.sh`）：森林地圖方案 B（站點順序與高度、小路對齊、裝飾）、過期焦點不回到首頁、後台手機卡片列表、待辦提醒收合、按鈕對比、鍵盤選檔、換頁與開表單後的焦點位置（2026-12-25）。

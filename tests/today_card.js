@@ -24,7 +24,7 @@
 
   // A. 平日白天
   usePlan(at('2026-10-21', 10)); renderTodayCard();
-  ok(!$('todayCard').classList.contains('hidden') && panels().length === 2 && $('todayCard').parentElement.id === 'tabContent-home' && $('todayCard').nextElementSibling.id === 'spotlightContainer', '小卡在首頁最上方（焦點活動之前），兩格');
+  ok(!$('todayCard').classList.contains('hidden') && panels().length === 2 && $('todayCard').parentElement.id === 'tabContent-home' && $('todayCard').nextElementSibling.id === 'talkCard' && $('talkCard').nextElementSibling.id === 'spotlightContainer', '小卡在首頁最上方（聊天卡、焦點活動之前），兩格');
   ok(panels()[0].getAttribute('data-date') === '2026-10-21' && /今天/.test(panels()[0].querySelector('.today-label').textContent) && /10\/21（三）/.test(panels()[0].textContent) && panels()[1].getAttribute('data-date') === '2026-10-22' && /明天/.test(panels()[1].querySelector('.today-label').textContent), '平日白天：今天在前（10/21（三））、明天在後');
   ok(/border-peach-300/.test(panels()[0].className) && !/border-peach-300/.test(panels()[1].className), '前面那格是醒目的主卡');
   // 圖示已改成自己畫的 SVG（2026-10-23），所以比對圖形本身，不比對 Emoji 文字
