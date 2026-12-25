@@ -20961,9 +20961,22 @@ video {
       storyState.tab = tab;
       renderStoryHouse();
     }
-    // ---------- 播放列表：多選故事、依加入順序播，一則播完自動接下一則（只留在這次開啟網站期間） ----------
+    // ---------- 播放列表：多選故事、依加入順序播，一則播完自動接下一則（列表存在這台裝置，不上傳） ----------
     // 編號：zh:0008 華語、es:0008 英文短故事、en:32 伊索寓言。pos＝列表中目前播到第幾則
     const storyQ = { list: [], pos: -1, cur: '', on: false };
+    const STORY_QUEUE_KEY = 'nobel_a_story_queue';
+    function storySave() {
+      try {
+        if (storyQ.list.length) localStorage.setItem(STORY_QUEUE_KEY, JSON.stringify(storyQ.list));
+        else localStorage.removeItem(STORY_QUEUE_KEY);
+      } catch (e) {}   // 私密瀏覽等不能存的情況：照常使用，只是不記住
+    }
+    // 開啟網站時還原列表（不自動播放）；已下架或重複的略過
+    function storyLoad() {
+      let v = null;
+      try { v = JSON.parse(localStorage.getItem(STORY_QUEUE_KEY) || '[]'); } catch (e) {}
+      storyQ.list = (Array.isArray(v) ? v : []).filter(function(k, i, a) { return typeof k === 'string' && a.indexOf(k) === i && !!storyFind(k); });
+    }
     function storyFind(key) {
       const p = String(key).split(':'), src = p[0] === 'en' ? STORY_AESOP : (p[0] === 'zh' || p[0] === 'es') ? STORY_ZH : [];
       const i = src.findIndex(function(s) { return (s.id || s.n) === p[1]; });
@@ -20979,11 +20992,11 @@ video {
         storyQ.list.splice(i, 1);
         if (i <= storyQ.pos) storyQ.pos--;   // 前面少一則，位置往前移；移除正在播的那則時，下一則就是它後面那則
       }
-      storySync();
+      storySave(); storySync();
     }
     function storyAddAll(kind) {
       (kind === 'en' ? STORY_AESOP : STORY_ZH).forEach(function(s) { const key = kind + ':' + (s.id || s.n); if (storyQ.list.indexOf(key) === -1) storyQ.list.push(key); });
-      storySync();
+      storySave(); storySync();
     }
     function storyPlayAt(pos) {
       const f = storyFind(storyQ.list[pos]);
@@ -21001,7 +21014,7 @@ video {
     }
     function storyClear() {
       storyQ.list = []; storyQ.pos = -1; storyQ.cur = ''; storyQ.on = false;
-      storySync();
+      storySave(); storySync();
     }
     function storyEnded() {
       const got = gameAward('story', ''); if (got) showToast(t('story.gotStamp'), '🎉');
@@ -22280,6 +22293,7 @@ video {
       }
     }
     try { document.documentElement.classList.toggle('can-speak', speechSupported()); } catch (e) {}
+    try { storyLoad(); } catch (e) {}
     try { document.getElementById('storyAudio').addEventListener('ended', storyEnded); document.getElementById('storyAudio').addEventListener('error', storyFailed); } catch (e) {}
     initDialogFocus();
     startControlNames();

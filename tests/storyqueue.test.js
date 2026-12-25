@@ -1,5 +1,5 @@
 // 故事屋播放列表（2026-12-25 使用者：可以多選加入播放列表，一次播放）：
-// 華語、英文短故事、伊索寓言可混選；依加入的順序播，一則播完自動接下一則；播不出來的自動跳過；列表只留在這次開啟網站期間。
+// 華語、英文短故事、伊索寓言可混選；依加入的順序播，一則播完自動接下一則；播不出來的自動跳過；列表存在這台裝置（localStorage），重新整理後仍在。
 // 執行：node tests/storyqueue.test.js（已納入 tests/ci.sh）
 const fs = require('fs'), path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
@@ -7,12 +7,13 @@ let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log('  ✓', m); } else { fail++; console.log('  ✗ FAIL:', m); } };
 function fn(name) { const i = html.indexOf('    function ' + name + '('); return i < 0 ? '' : html.slice(i, html.indexOf('\n    }\n', i) + 6); }
 function constBlock(name) { const i = html.indexOf('    const ' + name + ' = '); return html.slice(i, html.indexOf('];\n', i) + 3); }
-const names = ['storyFind', 'storyName', 'storyToggle', 'storyAddAll', 'storyPlayAt', 'storyStart', 'storyStep', 'storyClear', 'storyEnded', 'storyFailed'];
+const names = ['storyFind', 'storyName', 'storyToggle', 'storyAddAll', 'storyPlayAt', 'storyStart', 'storyStep', 'storyClear', 'storyEnded', 'storyFailed', 'storySave', 'storyLoad'];
 if (names.some(n => !fn(n))) { console.log('  ✗ FAIL: 找不到 ' + names.filter(n => !fn(n)).join('、')); process.exit(1); }
-const make = () => { const log = [], toasts = [];
-  const api = new Function('state', 'playStory', 'storySync', 'showToast', 't', 'gameAward', 'STORY_ZH', 'STORY_AESOP',
+const mem = (o = {}) => ({ o, getItem: k => k in o ? o[k] : null, setItem: (k, v) => { o[k] = String(v); }, removeItem: k => { delete o[k]; } });
+const make = (store = mem()) => { const log = [], toasts = [];
+  const api = new Function('state', 'playStory', 'storySync', 'showToast', 't', 'gameAward', 'localStorage', 'STORY_QUEUE_KEY', 'STORY_ZH', 'STORY_AESOP',
     'const storyQ = { list: [], pos: -1, cur: "", on: false };\n' + names.map(fn).join('\n') + '\nreturn { storyQ, ' + names.join(',') + ' };')(
-    { lang: 'zh-TW' }, (k, i, q) => log.push(k + i + (q ? 'q' : '')), () => {}, m => toasts.push(m), k => k, () => null,
+    { lang: 'zh-TW' }, (k, i, q) => log.push(k + i + (q ? 'q' : '')), () => {}, m => toasts.push(m), k => k, () => null, store, 'q',
     new Function(constBlock('STORY_ZH') + 'return STORY_ZH;')(), new Function(constBlock('STORY_AESOP') + 'return STORY_AESOP;')());
   return Object.assign(api, { log, toasts }); };
 
@@ -54,6 +55,23 @@ console.log('D. 例外');
   const p = fn('playStory');
   ok(/if \(!fromQueue\) \{ storyQ\.on = false; storyQ\.cur = ''; \}/.test(p), '按單則「播放」：離開列表播放');
   ok(/if \(!fromQueue\) \{ try \{ box\.scrollIntoView/.test(p), '自動接下一則時不捲動畫面');
+}
+
+console.log('F. 記住播放列表（只存在這台裝置）');
+{
+  const st = mem(), a = make(st);
+  a.storyToggle('zh:0156'); a.storyToggle('en:32'); a.storyToggle('es:0008'); a.storyToggle('en:32');
+  const b = make(st); b.storyLoad();
+  ok(b.storyQ.list.join() === 'zh:0156,es:0008', '重新整理後：故事與順序都還在（含移除後的結果）');
+  ok(!b.storyQ.on && b.storyQ.pos === -1 && b.log.length === 0, '只還原列表，不會自己開始播');
+  b.storyAddAll('zh'); const c = make(st); c.storyLoad(); ok(c.storyQ.list.length === 14, '「全部加入」也會記住');
+  c.storyClear(); const d = make(st); d.storyLoad(); ok(d.storyQ.list.length === 0 && !('q' in st.o), '「清空」後不留資料');
+  const bad = v => { const x = make(mem({ q: v })); x.storyLoad(); return x.storyQ.list.join(); };
+  ok(bad('壞掉{') === '' && bad('{"a":1}') === '' && bad('null') === '', '資料壞掉：當作空的列表，不出錯');
+  ok(bad('["zh:0008","zh:9999","zh:0008",5,"en:32"]') === 'zh:0008,en:32', '已下架的故事、重複的項目會略過');
+  const no = make({ getItem() { throw new Error('x'); }, setItem() { throw new Error('x'); }, removeItem() { throw new Error('x'); } });
+  no.storyLoad(); no.storyToggle('zh:0008'); ok(no.storyQ.list.length === 1, '瀏覽器不給存（例如私密瀏覽）：照常使用，只是不記住');
+  ok(/try \{ storyLoad\(\); \} catch \(e\) \{\}/.test(html) && !/callBackend|fetch\(/.test(fn('storySave')), '開啟網站時還原；不上傳');
 }
 
 console.log('E. 畫面');
